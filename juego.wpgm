@@ -1,0 +1,13 @@
+import wollok.game.*
+import niveles.*
+
+program Burgers{
+    game.title("8-Burgers")
+    game.height(20)
+    game.width(20)
+    game.boardGround("oficina-prueba.jpg")
+
+    nivelPrueba.iniciar()
+
+    game.start()
+}
