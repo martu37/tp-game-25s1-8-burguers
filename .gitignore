@@ -4,3 +4,6 @@
 
 # Wollok Log
 *.log
+
+# Ignorar carpeta con pruebas de sprites
+experimentos-assets/

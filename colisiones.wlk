@@ -20,9 +20,9 @@ class BloqueInvisible {
 
 object zonaValida {
 	const maxAltura = 17
-	const minAltura = 0
-	const maxAncho = 17
-	const minAncho = 0
+	const minAltura = 1
+	const maxAncho = 18
+	const minAncho = 1
 	
 	method dentroDelLimite(position) = (((position.x() >= minAncho) && (position.x() <= maxAncho)) && (position.y() >= minAltura)) && (position.y() <= maxAltura)
 }
@@ -30,13 +30,13 @@ object zonaValida {
 object arriba {
 	method siguiente(position) = position.up(1)
 	
-	method orientacion() = "atras"
+	method orientacion() = "arriba"
 }
 
 object abajo {
 	method siguiente(position) = position.down(1)
 	
-	method orientacion() = "frente"
+	method orientacion() = "abajo"
 }
 
 object derecha {
