@@ -1,0 +1,1 @@
+// Sartén, tabla, plato, mostrador
