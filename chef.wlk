@@ -7,7 +7,7 @@ object chef1 {
     var property position = game.at(1,1)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "character_2.png"
+    var property image = "character_recortado_1.png"
 
     method irA(direccion){
         const nuevaPosicion = direccion.siguiente(position)

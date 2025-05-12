@@ -7,10 +7,14 @@ import utensilios.*
 
 object nivelPrueba {
     method iniciar(){
+        
         game.addVisual(chef1)
         config.configurarTeclas()
-        game.addVisual(hornalla)
+        game.addVisual(isla)
+        game.addVisual(tablaCortar)
         game.addVisual(tomate)
         posicionesMuebles.inicializar()
     }
 }
+
+//game.addVisual(hornalla)
