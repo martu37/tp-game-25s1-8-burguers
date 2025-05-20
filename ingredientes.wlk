@@ -16,6 +16,10 @@ class Ingrediente{
     method sePuedeServir(){
         // if(estado == listo){}
     }
+
+    method agregarse() {
+        vegetales.listaVegetales().add(self)
+    }
 }
 
 class Verdura inherits Ingrediente{
@@ -39,6 +43,7 @@ class Carne inherits Ingrediente{
             estado = "listo"
         }
     }
+    
 
 }
 
