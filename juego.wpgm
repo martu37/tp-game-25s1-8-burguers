@@ -1,4 +1,3 @@
-import pruebas.*
 import wollok.game.*
 import chef.*
 import config.*
@@ -12,9 +11,6 @@ program Burgers{
     game.width(20)
     game.boardGround("cuadricula.jpg")
     
-    nivelPrueba.inicializar()
-    nivelPrueba.iniciar()
-    
-    
+    nivelPrueba.iniciar()    
     game.start()
 }
