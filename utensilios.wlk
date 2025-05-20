@@ -2,7 +2,7 @@
 import wollok.game.*
 import colisiones.*
 import ingredientes.*
-import pruebas.*
+
 
 
 class Cajas {
@@ -10,7 +10,7 @@ class Cajas {
     var property image = "box.png"
 
     method generar(personaje) {
-        const pan = new Listos(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
+        const pan = new Pan(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
         game.addVisual(pan)
         pan.agregarse()
     }

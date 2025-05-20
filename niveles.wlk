@@ -6,11 +6,17 @@ import utensilios.*
 object nivelPrueba {
     method iniciar(){
         
-        game.addVisual(chef1)
         config.configurarTeclas()
         game.addVisual(isla)
         game.addVisual(tablaCortar)
+        game.addVisual(chef1)
         posicionesMuebles.inicializar()
+    }
+
+    method inicializar() {
+        const cajaPan = new Cajas(position = game.at(5,5))
+        game.addVisual(cajaPan)
+        posicionesMuebles.muebles().add(cajaPan)
     }
 }
 
