@@ -6,6 +6,9 @@ class Ingrediente{
     var property tiempoDeCoccion = 10
     const property puedeCocinarse
     const property puedeCortarse
+
+    var property position
+    var property image
     
 
     method sePuedeServir(){
@@ -38,21 +41,23 @@ class Carne inherits Ingrediente{
 }
 
 class Listos{
-    var property nombre
     var property estado = estados.listo()
+    var property nombre 
+    var property position
+    var property image
 }
 
 
 
-const pan = new Listos(nombre = "pan")
-const queso = new Listos(nombre = "queso")
+const pan = new Listos(nombre = "pan", position =game.at(3,5), image="hamburguesa.png")
+//const queso = new Listos(nombre = "queso", position=game.at(,), image="")
 
-const paty = new Carne(nombre = "paty", estado = "crudo", puedeCocinarse = true, puedeCortarse = false)
-const panceta = new Carne(nombre = "panceta", estado = "crudo", puedeCocinarse = true, puedeCortarse = false)
+//const paty = new Carne(nombre = "paty", estado = "crudo", puedeCocinarse = true, puedeCortarse = false, position =game.at(,), image="")
+//const panceta = new Carne(nombre = "panceta", estado = "crudo", puedeCocinarse = true, puedeCortarse = false, position =game.at(,), image="")
 
-const tomate = new Verdura(nombre = "tomate", estado = "crudo", puedeCocinarse = false, puedeCortarse = true, requiereCortePrevio = false)
-const lechuga = new Verdura(nombre = "lechuga", estado = "crudo", puedeCocinarse = false, puedeCortarse = true, requiereCortePrevio = false)
-const cebolla = new Verdura(nombre = "cebolla", estado = "crudo", puedeCocinarse = true, puedeCortarse = true, requiereCortePrevio = true)
+//const tomate = new Verdura(nombre = "tomate", estado = "crudo", puedeCocinarse = false, puedeCortarse = true, requiereCortePrevio = false, position =game.at(,), image="")
+//const lechuga = new Verdura(nombre = "lechuga", estado = "crudo", puedeCocinarse = false, puedeCortarse = true, requiereCortePrevio = false, position =game.at(,), image="")
+//const cebolla = new Verdura(nombre = "cebolla", estado = "crudo", puedeCocinarse = true, puedeCortarse = true, requiereCortePrevio = true, position =game.at(,), image="")
 
 
 object estados{
@@ -64,3 +69,4 @@ object estados{
 
 
 
+//const pasta = new Pasta(puntaje = 10, position = game.at(9, 1))

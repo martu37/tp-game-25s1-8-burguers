@@ -1,0 +1,17 @@
+import wollok.game.*
+import chef.*
+import config.*
+import utensilios.*
+import niveles.*
+
+
+program Burgers{
+    game.title("8-Burgers")
+    game.height(20)
+    game.width(20)
+    game.boardGround("cuadricula.jpg")
+    
+    nivelPrueba.iniciar()
+    
+    game.start()
+}

@@ -1,1 +1,42 @@
 // Movimiento, inventario, interacciones
+import wollok.game.*
+import colisiones.*
+import utensilios.*
+import niveles.*
+
+object chef1 {
+    var property position = game.at(1,1)
+    var property orientacion = null
+    var property agarrando = null 
+    var property image = "character_recortado_1.png"
+
+    method irA(direccion){
+        const nuevaPosicion = direccion.siguiente(position)
+        if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){
+            position = nuevaPosicion
+            //image = "lobo_" + direccion.orientacion() +".png"
+        }
+    }
+
+    method cortar() {
+        const ingrediente = vegetales.listaVegetales().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
+        if (ingrediente != null){
+            ingrediente.cortar()
+        }
+    }
+
+    method agarrar() {
+        const ingrediente = vegetales.listaVegetales().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) // Se utiliza muebles provisoriamente
+        if(ingrediente != null){
+            agarrando = ingrediente
+            game.removeVisual(ingrediente)
+        }
+    }
+    method soltar() {
+            agarrando.position(position) 
+            game.addVisual(agarrando)
+            agarrando = null
+    }
+
+    method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
+}
