@@ -1,5 +1,5 @@
 // Clases de ingredientes y sus estados
-import pruebas.*
+import config.*
 
 class Pan inherits Listos{
     var property nombre = "Pan"
@@ -16,10 +16,6 @@ class Queso inherits Listos{
 
 class Paty inherits Carne{
     var property nombre = "Paty"
-    var property estado = crudo
-    var property tiempoDeCoccion = 10
-    const property puedeCocinarse = true
-    const property puedeCortarse = false
     var property position
     //var property image = "queso.png"
 }
@@ -37,7 +33,13 @@ class Tomate inherits Verdura{
 }
 
 class Lechuga inherits Verdura{
-    var property nombre = "Panceta"
+    var property nombre = "Lechuga"
+    var property position
+    //var property image = "queso.png"
+}
+
+class Cebolla inherits Verdura{
+    var property nombre = "Cebolla"
     var property position
     //var property image = "queso.png"
 }
@@ -61,7 +63,7 @@ class Ingrediente{
     }
 
     method agregarse() {
-        vegetales.listaVegetales().add(self)
+        ingredientes.listaIngredientes().add(self)
     }
 }
 
@@ -107,7 +109,7 @@ class Listos{
     const property puedeCortarse = false
 
     method agregarse() {
-        vegetales.listaVegetales().add(self)
+        ingredientes.listaIngredientes().add(self)
     }
 }
 
