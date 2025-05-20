@@ -1,7 +1,15 @@
+<<<<<<< HEAD
 import wollok.game.*
 import colisiones.*
 import utensilios.*
 import pruebas.*
+=======
+// Movimiento, inventario, interacciones
+import wollok.game.*
+import colisiones.*
+import utensilios.*
+import niveles.*
+>>>>>>> rama-martu
 
 object chef1 {
     var property position = game.at(1,1)

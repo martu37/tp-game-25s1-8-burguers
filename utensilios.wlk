@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+// Sartén, tabla, plato, mostrador
+>>>>>>> rama-martu
 import wollok.game.*
 import colisiones.*
 

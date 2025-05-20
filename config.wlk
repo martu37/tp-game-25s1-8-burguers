@@ -1,3 +1,7 @@
+<<<<<<< HEAD
+=======
+// Configuración de teclas
+>>>>>>> rama-martu
 import chef.*
 import colisiones.*
 

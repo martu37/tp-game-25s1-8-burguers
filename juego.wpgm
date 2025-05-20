@@ -1,4 +1,7 @@
+<<<<<<< HEAD
 import pruebas.*
+=======
+>>>>>>> rama-martu
 import wollok.game.*
 import chef.*
 import config.*
