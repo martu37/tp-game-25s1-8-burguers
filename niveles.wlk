@@ -20,7 +20,7 @@ object nivelPrueba {
     }
 
     method inicializar() {
-        const cajaPan = new Cajas(position = game.at(6, 6))
+        const cajaPan = new Cajas(position=game.at(6,6))
         game.addVisual(cajaPan)
         posicionesMuebles.muebles().add(cajaPan)
     }

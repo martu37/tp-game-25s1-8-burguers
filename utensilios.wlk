@@ -3,6 +3,7 @@ import wollok.game.*
 import colisiones.*
 import ingredientes.*
 import pruebas.*
+import chef.*
 
 
 class Cajas {
@@ -10,9 +11,10 @@ class Cajas {
     var property image = "box.png"
 
     method generar(personaje) {
-        const pan = new Listos(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
+        const pan = new Pan(position = personaje.position())
         game.addVisual(pan)
         pan.agregarse()
+        chef1.agarrar()
     }
 }
 object isla {

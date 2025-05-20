@@ -1,0 +1,16 @@
+import utensilios.*
+import pruebas.*
+import chef.*
+import niveles.*
+import utensilios.*
+
+describe "Instanciar ingredientes" {
+    test "La lista solo contiene el elemento inicial" {
+        assert.equals([tomate], vegetales.listaVegetales())
+    }
+
+    test "Instanciar un ingrediente" {
+        nivelPrueba.inicializar()
+        assert.equals(2, posicionesMuebles.muebles().size())
+    }
+}
