@@ -1,10 +1,20 @@
-<<<<<<< HEAD
-=======
 // Sartén, tabla, plato, mostrador
->>>>>>> rama-martu
 import wollok.game.*
 import colisiones.*
+import ingredientes.*
+import pruebas.*
 
+
+class Cajas {
+    var property position 
+    var property image = "box.png"
+
+    method generar(personaje) {
+        const pan = new Listos(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
+        game.addVisual(pan)
+        pan.agregarse()
+    }
+}
 object isla {
     var property position = game.at(8, 10)
     var property image = "prueba-isla-3.png"

@@ -1,4 +1,6 @@
 // Clases de ingredientes y sus estados
+import pruebas.*
+
 class Ingrediente{
     var property nombre
     var property estado
@@ -45,6 +47,10 @@ class Listos{
     var property nombre 
     var property position
     var property image
+
+    method agregarse() {
+        vegetales.listaVegetales().add(self)
+    }
 }
 
 

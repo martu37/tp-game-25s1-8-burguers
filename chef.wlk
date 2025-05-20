@@ -1,15 +1,9 @@
-<<<<<<< HEAD
-import wollok.game.*
-import colisiones.*
-import utensilios.*
-import pruebas.*
-=======
 // Movimiento, inventario, interacciones
 import wollok.game.*
 import colisiones.*
 import utensilios.*
 import niveles.*
->>>>>>> rama-martu
+import pruebas.*
 
 object chef1 {
     var property position = game.at(1,1)
@@ -22,6 +16,7 @@ object chef1 {
         if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){
             position = nuevaPosicion
             //image = "lobo_" + direccion.orientacion() +".png"
+            orientacion = direccion.orientacion()
         }
     }
 
@@ -39,11 +34,18 @@ object chef1 {
             game.removeVisual(ingrediente)
         }
     }
+
     method soltar() {
             agarrando.position(position) 
             game.addVisual(agarrando)
             agarrando = null
     }
 
+    method sacarItem() {
+        const caja = posicionesMuebles.muebles().findOrElse({box => position.distance(box.position()) <= 1},{null})
+        if(caja != null){
+            caja.generar(self)
+        }
+    }
     method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
 }
