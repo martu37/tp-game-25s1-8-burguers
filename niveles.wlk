@@ -7,13 +7,15 @@ object nivelPrueba {
     method iniciar(){
         
         config.configurarTeclas()
-        game.addVisual(isla)
-        game.addVisual(tablaCortar)
         game.addVisual(chef1)
         posicionesMuebles.inicializar()
     }
 
     method inicializar() {
+        const mesa1 = new Islas(position = game.at(8, 11))
+        game.addVisual(mesa1)
+        posicionesMuebles.muebles().add(mesa1)
+        //Fin islas
         const cajaPan = new Cajas(position = game.at(5,5))
         game.addVisual(cajaPan)
         posicionesMuebles.muebles().add(cajaPan)

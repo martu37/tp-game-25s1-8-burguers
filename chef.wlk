@@ -43,7 +43,7 @@ object chef1 {
 
     method sacarItem() {
         const caja = posicionesMuebles.muebles().findOrElse({box => position.distance(box.position()) <= 1},{null})
-        if(caja != null){
+        if(caja != null and caja.interactuable()){
             caja.generar(self)
         }
     }
