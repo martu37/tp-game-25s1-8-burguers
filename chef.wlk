@@ -44,7 +44,7 @@ object chef1 {
     method sacarItem() {
         const caja = posicionesMuebles.muebles().findOrElse({box => position.distance(box.position()) <= 1},{null})
         if(caja != null){
-            caja.generar(self)
+            caja.generarIngrediente(self)
         }
     }
     method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}

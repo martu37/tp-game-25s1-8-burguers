@@ -33,7 +33,7 @@ class Carne{
 }
 
 class Verdura {
-    const property requiereCortePrevio   //tal vez esta que es solo para la cebolla se puede poner de atributo solo para ese objeto
+    // const property requiereCortePrevio   //tal vez esta que es solo para la cebolla se puede poner de atributo solo para ese objeto
     var property tiempoDeCorte = 5
     const property puedeCocinarse = false
     const property puedeCortarse = true

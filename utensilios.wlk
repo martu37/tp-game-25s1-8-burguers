@@ -5,18 +5,87 @@ import ingredientes.*
 import pruebas.*
 import chef.*
 
-
+//Clases caja para instanciar ingredientes
 class Cajas {
-    var property position 
-    var property image = "box.png"
+    const property position
+    var ingrediente = null
+    
+    method image() 
+
+    method agregarse() {
+        celdasOcupadas.ocupar(position)
+    }
 
     method generar(personaje) {
-        const pan = new Pan(position = personaje.position())
-        game.addVisual(pan)
-        pan.agregarse()
-        chef1.agarrar()
+        game.addVisual(ingrediente)
+        ingrediente.agregarse()
     }
 }
+
+class cajaPan inherits Cajas {
+    override method image() = "box.png"
+
+    override method generar(personaje){
+        ingrediente = new Pan(position = personaje.position())
+        super(personaje)
+    }
+   
+}
+
+class cajaQueso inherits Cajas {
+   override method image() = "box.png"
+
+    override method generar(personaje){
+        ingrediente = new Queso(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class cajaPaty inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Paty(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class cajaPanceta inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Panceta(position = personaje.position())
+        super(personaje)
+    }  
+}
+
+class cajaTomate inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Tomate(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class cajaLechuga inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Lechuga(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class cajaCebolla inherits Cajas {
+    override method image() = "lobo_abajo.png"
+
+    override method generar(personaje){
+        ingrediente = new Cebolla(position = personaje.position())
+        super(personaje)
+    }
+}
+
 object isla {
     var property position = game.at(8, 10)
     var property image = "prueba-isla-3.png"

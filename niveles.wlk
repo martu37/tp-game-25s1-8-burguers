@@ -5,7 +5,7 @@ import chef.*
 import config.*
 import utensilios.*
 import ingredientes.*
-
+import recetas.*
 
 object nivelPrueba {
     method iniciar(){
@@ -15,13 +15,15 @@ object nivelPrueba {
         game.addVisual(chef1)
         game.addVisual(tomate)
         posicionesMuebles.inicializar()
-        //game.addVisual(pan)
-        
-    }
-
-    method inicializar() {
-        const cajaPan = new Cajas(position=game.at(6,6))
-        game.addVisual(cajaPan)
-        posicionesMuebles.muebles().add(cajaPan)
+        // Crear recetas disponibles durante el nivel
+        const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
+        const receta_2 = new Receta(ingredientes = #{"Pan", "Cebolla", "Queso", "Paty"})
+        // Agregar recetas disponibles al menu del nivel
+        menu.agregarRecetas(receta_1)
+        menu.agregarRecetas(receta_2)
+        // Agregar spawns de ingredientes
+        const CajaPan = new cajaPan(position = game.at(2,8))
+        const CajaQueso = new cajaQueso(position = game.at(2,6))
+        const CajaCebolla = new cajaCebolla(position = game.at(2,4))
     }
 }
