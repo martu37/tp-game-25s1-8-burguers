@@ -19,7 +19,7 @@ object listasGlobales {
     const property cajas = []
 
     method inicializarColisiones() {
-        islas.forEach({objeto => objeto.agregarse()})
-        cajas.forEach({objeto => objeto.agregarse()})
+        islas.forEach({isla => isla.agregarseAbajo()})
+        cajas.forEach({caja => caja.agregarse()})
     }
 }

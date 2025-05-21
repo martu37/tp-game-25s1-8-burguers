@@ -1,12 +1,14 @@
-// Sartén, tabla, plato, mostrador
+// Sartén, islas, cajas, tabla, plato, mostrador
 import wollok.game.*
 import colisiones.*
 import ingredientes.*
 
+//Clases caja para instanciar ingredientes
 class Cajas {
     const property position
     var ingrediente = null
     
+    method image() 
 
     method agregarse() {
         celdasOcupadas.ocupar(position)
@@ -19,22 +21,76 @@ class Cajas {
 }
 
 class CajaPan inherits Cajas {
-    var property image = "box.png"
+    override method image() = "box.png"
 
     override method generar(personaje){
-        ingrediente = new Pan(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
+        ingrediente = new Pan(position = personaje.position())
         super(personaje)
     }
    
 }
 
+class CajaQueso inherits Cajas {
+   override method image() = "box.png"
+
+    override method generar(personaje){
+        ingrediente = new Queso(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class CajaPaty inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Paty(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class CajaPanceta inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Panceta(position = personaje.position())
+        super(personaje)
+    }  
+}
+
+class CajaTomate inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Tomate(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class CajaLechuga inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Lechuga(position = personaje.position())
+        super(personaje)
+    }
+}
+
+class CajaCebolla inherits Cajas {
+    //override method image() = "caja-queso.png"
+
+    override method generar(personaje){
+        ingrediente = new Cebolla(position = personaje.position())
+        super(personaje)
+    }
+}
+//Clases Islas con diferentes utensilios
 class Islas {
     var property position
     const property posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)] 
     
     method image() = "prueba-isla-4.png"
 
-    method agregarse() {
+    method agregarseAbajo() {
         celdasOcupadas.ocupar(position)
         celdasOcupadas.ocupar(position.up(1))
         celdasOcupadas.ocupar(position.up(1).right(1))
@@ -44,6 +100,8 @@ class Islas {
     }
 }
 class IslasConTabla inherits Islas{
+    const property posicionTabla = position.up(1).right(1)
+
     override method image() = "prueba-isla-tabla-1.png"
 }
 

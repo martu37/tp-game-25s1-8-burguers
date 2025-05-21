@@ -11,6 +11,7 @@ object nivelPrueba {
     }
 
     method inicializar() {
+        //Instancicacion islas
         const mesa1 = new Islas(position = game.at(8, 11))
         game.addVisual(mesa1)
         listasGlobales.islas().add(mesa1)
@@ -18,9 +19,12 @@ object nivelPrueba {
         game.addVisual(tabla1)
         listasGlobales.islas().add(tabla1)
         //Fin islas
-        const cajaPan = new CajaPan(position = game.at(5, 5))
+
+        //Instancicacion cajas
+        const cajaPan = new CajaQueso(position = game.at(5, 5))
         game.addVisual(cajaPan)
         listasGlobales.cajas().add(cajaPan)
+        //Fin Cajas
 
         listasGlobales.inicializarColisiones()
     }
