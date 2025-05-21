@@ -65,7 +65,7 @@ class Pan inherits Listos{
     var property nombre = "Pan"
     
     var property position
-    var property image = "pan-1.png"
+    var property image = "pan.png"
 }
 
 class Queso inherits Listos{

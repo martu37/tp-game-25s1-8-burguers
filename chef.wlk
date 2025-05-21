@@ -1,9 +1,9 @@
+import config.*
 // Movimiento, inventario, interacciones
 import wollok.game.*
 import colisiones.*
 import utensilios.*
 import niveles.*
-import pruebas.*
 
 object chef1 {
     var property position = game.at(1,1)
@@ -21,14 +21,14 @@ object chef1 {
     }
 
     method cortar() {
-        const ingrediente = vegetales.listaVegetales().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
+        const ingrediente = ingredientes.listaIngredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
         if (ingrediente != null){
             ingrediente.cortar()
         }
     }
 
     method agarrar() {
-        const ingrediente = vegetales.listaVegetales().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) // Se utiliza muebles provisoriamente
+        const ingrediente = ingredientes.listaIngredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) // Se utiliza muebles provisoriamente
         if(ingrediente != null){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
