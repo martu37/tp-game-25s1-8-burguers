@@ -78,7 +78,7 @@ class Queso inherits Listos{
 class Paty inherits Carne{
     var property nombre = "Paty"
     var property position
-    var property image = "patyCocinada.png"
+    var property image = "patyCruda.png"
 }
 
 class Panceta inherits Carne{

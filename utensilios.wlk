@@ -10,7 +10,7 @@ class Cajas {
     var property image = "box.png"
 
     method generar(personaje) {
-        const queso = new Queso(position = personaje.position())
+        const queso = new Paty(position = personaje.position())
         game.addVisual(queso)
         queso.agregarse()
     }
