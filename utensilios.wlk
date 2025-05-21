@@ -24,6 +24,7 @@ class Cajas {
 class Islas {
     var property position
     const property interactuable = false
+    const property posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)] 
     
     method image() = "prueba-isla-4.png"
 
@@ -40,10 +41,13 @@ class IslasConTabla inherits Islas{
     override method image() = "prueba-isla-tabla-1.png"
 }
 
-object posicionesMuebles {
-    const property muebles = []
+object posicionesObjetos {
+    const property islas = []
+    const property cajas = []
 
     method inicializar() {
-        muebles.forEach({objeto => objeto.agregarse()})
+        islas.forEach({objeto => objeto.agregarse()})
+        cajas.forEach({objeto => objeto.agregarse()})
     }
+
 }

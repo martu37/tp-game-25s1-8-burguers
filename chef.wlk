@@ -28,7 +28,7 @@ object chef1 {
     }
 
     method agarrar() {
-        const ingrediente = ingredientes.listaIngredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) // Se utiliza muebles provisoriamente
+        const ingrediente = ingredientes.listaIngredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null}) // Se utiliza muebles provisoriamente
         if(ingrediente != null){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
@@ -36,13 +36,19 @@ object chef1 {
     }
 
     method soltar() {
-            agarrando.position(position) 
-            game.addVisual(agarrando)
-            agarrando = null
+            if(posicionesObjetos.islas().any({isla => isla.posicionesReales().any({pos => pos == position.up(2)})})){
+                agarrando.position(position.up(2)) 
+                game.addVisual(agarrando)
+                agarrando = null
+            } else{
+                agarrando.position(position) 
+                game.addVisual(agarrando)
+                agarrando = null
+            }
     }
 
     method sacarItem() {
-        const caja = posicionesMuebles.muebles().findOrElse({box => position.distance(box.position()) <= 1},{null})
+        const caja = posicionesObjetos.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
         if(caja != null and caja.interactuable()){
             caja.generar(self)
         }
