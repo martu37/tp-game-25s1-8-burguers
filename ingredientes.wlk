@@ -66,7 +66,7 @@ class Verdura {
     }
 
     method agregarse() {
-        ingredientes.listaIngredientes().add(self)
+        listasGlobales.ingredientes().add(self)
     }
 
     method sePuedeServir(){
@@ -87,7 +87,7 @@ class Carne{
     }
 
     method agregarse() {
-        ingredientes.listaIngredientes().add(self)
+        listasGlobales.ingredientes().add(self)
     }
 
     method sePuedeServir(){
@@ -101,7 +101,7 @@ class Listos{
     const property puedeCortarse = false
 
     method agregarse() {
-        ingredientes.listaIngredientes().add(self)
+        listasGlobales.ingredientes().add(self)
     }
 
     

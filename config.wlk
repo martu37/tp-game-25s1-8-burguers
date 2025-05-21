@@ -13,6 +13,13 @@ object config {
 	}
 }
 
-object ingredientes {
-    var property listaIngredientes = []
+object listasGlobales {
+    var property ingredientes = []
+	const property islas = []
+    const property cajas = []
+
+    method inicializarColisiones() {
+        islas.forEach({objeto => objeto.agregarse()})
+        cajas.forEach({objeto => objeto.agregarse()})
+    }
 }
