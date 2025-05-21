@@ -36,10 +36,8 @@ class Islas {
         celdasOcupadas.ocupar(position.right(2))
     }
 }
-
-object islaTabla {
-    method position() = game.at(8, 11) 
-    method image() = "prueba-isla-tabla-1.png"
+class IslasConTabla inherits Islas{
+    override method image() = "prueba-isla-tabla-1.png"
 }
 
 object posicionesMuebles {

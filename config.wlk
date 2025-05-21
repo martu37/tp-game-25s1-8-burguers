@@ -10,7 +10,6 @@ object config {
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
-		keyboard.k().onPressDo({chef1.sacarItem()})
 	}
 }
 

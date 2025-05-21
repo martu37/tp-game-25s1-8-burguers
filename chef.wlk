@@ -15,7 +15,7 @@ object chef1 {
         const nuevaPosicion = direccion.siguiente(position)
         if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){
             position = nuevaPosicion
-            //image = "lobo_" + direccion.orientacion() +".png"
+            //image = "chef_base_" + direccion.orientacion() +".png"
             orientacion = direccion.orientacion()
         }
     }
@@ -32,7 +32,7 @@ object chef1 {
         if(ingrediente != null){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
-        }
+        } else self.sacarItem()
     }
 
     method soltar() {
