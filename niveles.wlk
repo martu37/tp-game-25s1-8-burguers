@@ -19,5 +19,3 @@ object nivelPrueba {
         posicionesMuebles.muebles().add(cajaPan)
     }
 }
-
-//game.addVisual(hornalla)

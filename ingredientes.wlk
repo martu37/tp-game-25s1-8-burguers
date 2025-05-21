@@ -1,50 +1,6 @@
 // Clases de ingredientes y sus estados
 import config.*
 
-class Pan inherits Listos{
-    var property nombre = "Pan"
-    
-    var property position
-    var property image = "pan-1.png"
-}
-
-class Queso inherits Listos{
-    var property nombre = "Queso"
-    var property position
-    var property image = "queso.png"
-}
-
-class Paty inherits Carne{
-    var property nombre = "Paty"
-    var property position
-    //var property image = "queso.png"
-}
-
-class Panceta inherits Carne{
-    var property nombre = "Panceta"
-    var property position
-    //var property image = "queso.png"
-}
-
-class Tomate inherits Verdura{
-    var property nombre = "Panceta"
-    var property position
-    //var property image = "queso.png"
-}
-
-class Lechuga inherits Verdura{
-    var property nombre = "Lechuga"
-    var property position
-    //var property image = "queso.png"
-}
-
-class Cebolla inherits Verdura{
-    var property nombre = "Cebolla"
-    var property position
-    //var property image = "queso.png"
-}
-
-
 class Verdura {
     const property requiereCortePrevio   //tal vez esta que es solo para la cebolla se puede poner de atributo solo para ese objeto
     var property tiempoDeCorte = 5
@@ -106,6 +62,51 @@ class Listos{
 
     
 }
+
+class Pan inherits Listos{
+    var property nombre = "Pan"
+    var property position
+    var property image = "pan-2.png"
+}
+
+class Queso inherits Listos{
+    var property nombre = "Queso"
+    var property position
+    var property image = "queso.png"
+}
+
+class Paty inherits Carne{
+    var property nombre = "Paty"
+    var property position
+    var property image = "patyCocinada.png"
+}
+
+class Panceta inherits Carne{
+    var property nombre = "Panceta"
+    var property position
+    var property image = "pancetaCruda.png"
+}
+
+class Tomate inherits Verdura{
+    var property nombre = "Tomate"
+    var property position
+    var property image = "tomateCrudo.png"
+}
+
+class Lechuga inherits Verdura{
+    var property nombre = "Lechuga"
+    var property position
+    var property image = "lechugaCruda.png"
+}
+
+class Cebolla inherits Verdura{
+    var property nombre = "Cebolla"
+    var property position
+    var property image = "cebollaCruda.png"
+}
+
+
+
 
 
 object listo{}

@@ -10,11 +10,14 @@ class Cajas {
     var property image = "box.png"
 
     method generar(personaje) {
-        const pan = new Pan(nombre = "pan", position = personaje.position(), image="hamburguesa.png")
-        game.addVisual(pan)
-        pan.agregarse()
+        const queso = new Queso(position = personaje.position())
+        game.addVisual(queso)
+        queso.agregarse()
     }
 }
+
+
+
 object isla {
     var property position = game.at(8, 10)
     var property image = "prueba-isla-3.png"
