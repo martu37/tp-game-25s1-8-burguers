@@ -23,30 +23,38 @@ object zonaValida {
 	const minAltura = 1
 	const maxAncho = 18
 	const minAncho = 1
-	
+	// Verifica que este dentro del limite establecido
 	method dentroDelLimite(position) = (((position.x() >= minAncho) && (position.x() <= maxAncho)) && (position.y() >= minAltura)) && (position.y() <= maxAltura)
 }
 
 object arriba {
 	method siguiente(position) = position.up(1)
+
+	method sigDoble(position) = position.up(2) 
 	
 	method orientacion() = "arriba"
 }
 
 object abajo {
 	method siguiente(position) = position.down(1)
+
+	method sigDoble(position) = position.down(2)
 	
 	method orientacion() = "abajo"
 }
 
 object derecha {
 	method siguiente(position) = position.right(1)
+
+	method sigDoble(position) = position.right(2)
 	
 	method orientacion() = "derecha"
 }
 
 object izquierda {
 	method siguiente(position) = position.left(1)
+
+	method sigDoble(position) = position.left(2)
 	
 	method orientacion() = "izquierda"
 }

@@ -11,13 +11,13 @@ object chef1 {
     var property agarrando = null 
     var property image = "chef1_base_abajo.png"
 
-    method irA(direccion){ //Se activa al utilizar una tecla de movimiento
-        const nuevaPosicion = direccion.siguiente(position) //Las direcciones estan en el archivo colisiones
-        if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){ //Las celdas ocupadas estan en el archivo colisiones
-            position = nuevaPosicion
+    method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
+        const nuevaPosicion = direccion.siguiente(position) // direccion.siguiente(position.up(1)) devuelve la misma posicion un lugar mas arriba
+        if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
+            position = nuevaPosicion // Cambia la posicion
             
         }
-        image = "chef1_base_" + direccion.orientacion() +".png"
+        image = "chef1_base_" + direccion.orientacion() +".png" // Cambia la imagen por otra con la nueva orientacion
         orientacion = direccion
     }
 
@@ -29,10 +29,10 @@ object chef1 {
     }
 
     method agarrar() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null}) 
-        if(ingrediente != null){
+        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})  // Busca un ingrediente cercano
+        if(ingrediente != null){ // Si encuentra, lo guarda con una referencia
             agarrando = ingrediente
-            game.removeVisual(ingrediente)
+            game.removeVisual(ingrediente) // Elimina la imagen del objeto (lo lleva encima el personaje)
         } else self.sacarItem()
         
         if(self.hayCaja()){
