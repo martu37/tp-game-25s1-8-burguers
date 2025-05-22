@@ -9,7 +9,7 @@ object chef1 {
     var property position = game.at(1,1)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "character_recortado_1.png"
+    var property image = "chef1_base_abajo.png"
 
     method irA(direccion){ //Se activa al utilizar una tecla de movimiento
         const nuevaPosicion = direccion.siguiente(position) //Las direcciones estan en el archivo colisiones
@@ -17,7 +17,7 @@ object chef1 {
             position = nuevaPosicion
             
         }
-        //image = "chef_base_" + direccion.orientacion() +".png"
+        image = "chef1_base_" + direccion.orientacion() +".png"
         orientacion = direccion
     }
 

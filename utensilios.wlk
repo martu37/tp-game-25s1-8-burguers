@@ -102,6 +102,6 @@ class Islas {
 class IslasConTabla inherits Islas{
     const property posicionTabla = position.up(1).right(1)
 
-    override method image() = "prueba-isla-tabla-1.png"
+    override method image() = "prueba-isla-tabla-2.png"
 }
 
