@@ -8,6 +8,9 @@ import ingredientes.*
 import recetas.*
 
 object nivelPrueba {
+
+    const cajas = #{}
+
     method iniciar(){
         config.configurarTeclas()
         game.addVisual(isla)
@@ -24,6 +27,11 @@ object nivelPrueba {
         // Agregar spawns de ingredientes
         const CajaPan = new cajaPan(position = game.at(2,8))
         const CajaQueso = new cajaQueso(position = game.at(2,6))
-        const CajaCebolla = new cajaCebolla(position = game.at(2,4))
+        // Mostrar cajas
+        cajas.add(CajaPan)
+        cajas.add(CajaQueso)
+        self.mostrarCajas()
     }
+
+    method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
 }

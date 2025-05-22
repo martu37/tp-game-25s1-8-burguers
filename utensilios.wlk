@@ -4,6 +4,7 @@ import colisiones.*
 import ingredientes.*
 import pruebas.*
 import chef.*
+import recetas.*
 
 //Clases caja para instanciar ingredientes
 class Cajas {
@@ -86,6 +87,10 @@ class cajaCebolla inherits Cajas {
     }
 }
 
+class cajaPlatos inherits Cajas {
+    override method image() = "plato.png"
+}
+
 object isla {
     var property position = game.at(8, 10)
     var property image = "prueba-isla-3.png"
@@ -107,4 +112,17 @@ object posicionesMuebles {
     method inicializar() {
         muebles.forEach({objeto => celdasOcupadas.ocupar(objeto.position())})
     }
+}
+
+object plato {
+    const property ingredientes = #{}
+
+    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)}
+    
+    // Verificar si en el menu hay alguna receta igual a la del plato
+    /*
+    method verificarReceta(){ 
+        return menu.recetasDisponibles().any({receta => receta.ingredientes() == self.ingredientes()})
+    }
+    */
 }
