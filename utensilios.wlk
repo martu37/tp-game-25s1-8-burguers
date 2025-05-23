@@ -2,6 +2,7 @@
 import wollok.game.*
 import colisiones.*
 import ingredientes.*
+import config.*
 
 //Clases caja para instanciar ingredientes
 class Cajas {
@@ -103,5 +104,24 @@ class IslasConTabla inherits Islas{ // Hereda de Islas pero modifica la imagen p
     const property posicionTabla = position.up(1).right(1)
 
     override method image() = "prueba-isla-tabla-2.png"
+}
+
+class CajaPlato inherits Cajas {
+    override method image() = "box-plato.png"
+
+    override method generar(personaje) {
+        const plato = new Plato(position = personaje.position())
+        game.addVisual(plato)
+        plato.agregarse()
+    }
+}
+
+class Plato {
+    const image = "plato.png"
+    var property position
+    const ingredientes = #{}
+
+    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)}
+    method agregarse(){listasGlobales.listaPlatos().add(self)}
 }
 
