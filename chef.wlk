@@ -10,6 +10,7 @@ object chef1 {
     var property orientacion = null
     var property agarrando = null 
     var property image = "chef1_base_abajo.png"
+    var property plato = null
 
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
         const nuevaPosicion = direccion.siguiente(position) // direccion.siguiente(position.up(1)) devuelve la misma posicion un lugar mas arriba
@@ -28,17 +29,27 @@ object chef1 {
         }
     }
 
-    method agarrar() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})  // Busca un ingrediente cercano
-        if(ingrediente != null){ // Si encuentra, lo guarda con una referencia
-            agarrando = ingrediente
-            game.removeVisual(ingrediente) // Elimina la imagen del objeto (lo lleva encima el personaje)
-        } else self.sacarItem()
-        
-        if(self.hayCaja()){
-            self.agarrarDeIsla()
+    method agarrar() {    
+        if(plato == null){ // Si no hay plato, prioriza agarrar uno
+            if (self.buscarIngrediente() != null) { // Busca plato. Si encuentra, lo agarra
+                self.plato(self.buscarIngrediente()) // Agrega el plato al personaje
+                game.removeVisual(plato)
+            } else if(agarrando == null){ // Si no hay plato, busca ingrediente
+                if(self.buscarIngrediente() != null) { // Si encuentra ingrediente, lo agarra
+                    self.agarrando(self.buscarIngrediente())
+                    game.removeVisual(agarrando)
+                }
+            }
+        } else { // Tiene plato
+            if(self.buscarIngrediente()) { // Si encuentra ingrediente, lo agrega al plato
+                plato.agregarIngrediente(self.buscarIngrediente())
+                game.removeVisual(self.buscarIngrediente())
+            }
         }
     }
+
+    // Metodo que devuelve un plato en la misma posicion que el personaje
+    method buscarIngrediente() = listasGlobales.ingredientes().findOrElse({ingrediente => position.distance(ingrediente.position()) < 1}, {null})
 
     method soltar() {
             if(listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})})){
@@ -73,4 +84,6 @@ object chef1 {
             game.removeVisual(ingrediente)
         }
     }
+
+    
 }
