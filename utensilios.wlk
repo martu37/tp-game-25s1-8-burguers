@@ -15,6 +15,7 @@ class Cajas {
     }
 
     method generar(personaje) {
+<<<<<<< HEAD
         game.addVisual(ingrediente)
         ingrediente.agregarse()
     }
@@ -28,6 +29,19 @@ class CajaPan inherits Cajas {
         super(personaje)
     }
    
+=======
+        const queso = new Paty(position = personaje.position())
+        game.addVisual(queso)
+        queso.agregarse()
+    }
+}
+
+
+
+object isla {
+    var property position = game.at(8, 10)
+    var property image = "prueba-isla-3.png"
+>>>>>>> rama-combinada
 }
 
 class CajaQueso inherits Cajas {

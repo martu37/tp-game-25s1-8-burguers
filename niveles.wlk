@@ -29,5 +29,3 @@ object nivelPrueba {
         listasGlobales.inicializarColisiones()
     }
 }
-
-//game.addVisual(hornalla)
