@@ -12,5 +12,6 @@ program Burgers{
     game.width(20)
     game.boardGround("cuadricula.jpg")
     nivelPrueba.iniciar()
+    nivelPrueba.inicializar()
     game.start()
 }
