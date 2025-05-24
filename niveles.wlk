@@ -1,5 +1,4 @@
 // Plantilla con metas y tiempo común (?
-import pruebas.*
 import wollok.game.*
 import chef.*
 import config.*
@@ -12,12 +11,15 @@ object nivelPrueba {
     const cajas = #{}
 
     method iniciar(){
-        config.configurarTeclas()
-        game.addVisual(isla)
-        game.addVisual(tablaCortar)
-        game.addVisual(chef1)
-        game.addVisual(tomate)
-        posicionesMuebles.inicializar()
+        /*
+        const mesa1 = new Islas(position = game.at(8,11))
+        game.addVisual(mesa1)
+        listasGlobales.islas().add(mesa1)
+        const tabla1 = new IslasConTabla(position = game.at(5,11))
+        listasGlobales.islas().add(tabla1)
+        */
+        // Fin islas 
+
         // Crear recetas disponibles durante el nivel
         const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
         const receta_2 = new Receta(ingredientes = #{"Pan", "Cebolla", "Queso", "Paty"})
@@ -25,13 +27,20 @@ object nivelPrueba {
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
         // Agregar spawns de ingredientes
-        const CajaPan = new cajaPan(position = game.at(2,8))
-        const CajaQueso = new cajaQueso(position = game.at(2,6))
+        const cajaPan = new CajaPan(position = game.at(2,1))
+        const cajaPlato = new CajaPlato(position = game.at(2,2))
         // Mostrar cajas
-        cajas.add(CajaPan)
-        cajas.add(CajaQueso)
+        cajas.add(cajaPlato)
+        cajas.add(cajaPan)
+        self.agregarCajas()
         self.mostrarCajas()
     }
 
+    method inicializar(){
+        config.configurarTeclas()
+        game.addVisual(chef1)
+    }
+
+    method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
     method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
 }
