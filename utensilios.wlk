@@ -6,13 +6,14 @@ import config.*
 
 //Clases caja para instanciar ingredientes
 class Cajas {
-    const property position
+    var property position
     var ingrediente = null
     
     method image() 
 
     method agregarse() { // Guarda la posicion para marcarla como ocupada
         celdasOcupadas.ocupar(position)
+        listasGlobales.cajas().add(self)
     }
 
     method generar(personaje) {
@@ -116,12 +117,15 @@ class CajaPlato inherits Cajas {
     }
 }
 
+const hola = new CajaPlato(position = game.at(2,5))
+
 class Plato {
     const image = "plato.png"
     var property position
     const ingredientes = #{}
 
+    method esEmplatable() = false
     method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)}
-    method agregarse(){listasGlobales.listaPlatos().add(self)}
+    method agregarse(){listasGlobales.objetos().add(self)}
 }
 
