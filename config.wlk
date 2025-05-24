@@ -17,9 +17,10 @@ object listasGlobales {
     var property ingredientes = []
 	const property islas = []
     const property cajas = []
+	const property tablasCortar = []
 
     method inicializarColisiones() {
-        islas.forEach({isla => isla.agregarseAbajo()})
+        islas.forEach({isla => isla.inicializar()})
         cajas.forEach({caja => caja.agregarse()})
     }
 }

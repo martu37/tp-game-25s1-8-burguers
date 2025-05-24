@@ -4,6 +4,8 @@ import wollok.game.*
 import colisiones.*
 import utensilios.*
 import niveles.*
+import ingredientes.*
+
 
 object chef1 {
     var property position = game.at(1,1)
@@ -22,9 +24,11 @@ object chef1 {
     }
 
     method cortar() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
+        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
         if (ingrediente != null){
-            ingrediente.cortar()
+            if(listasGlobales.tablasCortar().any({tabla => tabla == ingrediente.position()})){
+                ingrediente.cortar()
+            }
         }
     }
 
@@ -35,21 +39,25 @@ object chef1 {
             game.removeVisual(ingrediente)
         } else self.sacarItem()
         
-        if(self.hayCaja()){
+        if(not self.hayCaja()){
             self.agarrarDeIsla()
         }
     }
-
+    
     method soltar() {
-            if(listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})})){
+        if(listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})){
+                    agarrando.position(orientacion.siguiente(position)) 
+                    game.addVisual(agarrando)
+                    agarrando = null
+            } else if(listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})})){
                 agarrando.position(orientacion.sigDoble(position)) 
                 game.addVisual(agarrando)
                 agarrando = null
-            } else{
-                agarrando.position(position) 
-                game.addVisual(agarrando)
-                agarrando = null
-            }
+                } else {
+                        agarrando.position(position) 
+                        game.addVisual(agarrando)
+                        agarrando = null
+                    }
     }
 
     method sacarItem() {
@@ -61,16 +69,33 @@ object chef1 {
 
     method hayCaja() {
         const caja = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
-        return(caja == null)
+        return(caja != null)
     }
 
-    method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
+    method AoS(){
+        if(agarrando == "plato") {self.AoSplato() }
+            else{
+                if(agarrando == null) self.agarrar() else self.soltar()
+            }
+        }
 
     method agarrarDeIsla() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2},{null}) 
-        if(listasGlobales.ingredientes().any({ingrediente => ingrediente.position() == orientacion.sigDoble(position)})){
+        const ingrediente = listasGlobales.ingredientes().findOrElse({ingred => position.distance(ingred.position()) <= 2},{null}) 
+        if(listasGlobales.ingredientes().any({ingrediente => ingrediente.position() == orientacion.sigDoble(position) or ingrediente.position() == orientacion.siguiente(position)})){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
         }
+    }
+
+    method AoSplato() {
+        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2 and vegetal.estado() == listo},{null})
+        if (ingrediente == null){
+            game.addVisual(agarrando)
+            agarrando == null
+        }
+    }
+
+    method emplatar() {
+        
     }
 }

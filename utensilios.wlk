@@ -6,7 +6,7 @@ import ingredientes.*
 //Clases caja para instanciar ingredientes
 class Cajas {
     const property position
-    var ingrediente = null
+    var property ingrediente = null
     
     method image() 
 
@@ -15,7 +15,6 @@ class Cajas {
     }
 
     method generar(personaje) {
-<<<<<<< HEAD
         game.addVisual(ingrediente)
         ingrediente.agregarse()
     }
@@ -29,19 +28,6 @@ class CajaPan inherits Cajas {
         super(personaje)
     }
    
-=======
-        const queso = new Paty(position = personaje.position())
-        game.addVisual(queso)
-        queso.agregarse()
-    }
-}
-
-
-
-object isla {
-    var property position = game.at(8, 10)
-    var property image = "prueba-isla-3.png"
->>>>>>> rama-combinada
 }
 
 class CajaQueso inherits Cajas {
@@ -72,7 +58,7 @@ class CajaPanceta inherits Cajas {
 }
 
 class CajaTomate inherits Cajas {
-    //override method image() = "caja-queso.png"
+    override method image() = "box.png"
 
     override method generar(personaje){
         ingrediente = new Tomate(position = personaje.position())
@@ -81,7 +67,7 @@ class CajaTomate inherits Cajas {
 }
 
 class CajaLechuga inherits Cajas {
-    //override method image() = "caja-queso.png"
+    override method image() = "box.png"
 
     override method generar(personaje){
         ingrediente = new Lechuga(position = personaje.position())
@@ -100,22 +86,61 @@ class CajaCebolla inherits Cajas {
 //Clases Islas con diferentes utensilios
 class Islas {
     var property position
-    const property posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)] 
+    var property posicionesReales = []
     
     method image() = "prueba-isla-4.png"
 
-    method agregarseAbajo() {
+    method inicializar() {
         celdasOcupadas.ocupar(position)
         celdasOcupadas.ocupar(position.up(1))
         celdasOcupadas.ocupar(position.up(1).right(1))
         celdasOcupadas.ocupar(position.right(1))
         celdasOcupadas.ocupar(position.up(1).right(2))
         celdasOcupadas.ocupar(position.right(2))
+        posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)]
     }
 }
+
+class IslaCostado inherits Islas {
+    override method image() = "prueba-isla-izquierda-2.png"
+
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.up(2))
+        celdasOcupadas.ocupar(position.up(3))
+        posicionesReales = [position.up(1),position.up(2),position.up(3),position.up(4)]
+    }
+}
+
+class IslaAbajo inherits Islas {
+    //override method image() = "prueba-isla-abajo.png"
+
+    override method inicializar() {
+        super()
+        posicionesReales = [position,position.right(1),position.right(2)]
+    }
+}
+
 class IslasConTabla inherits Islas{
     const property posicionTabla = position.up(1).right(1)
 
     override method image() = "prueba-isla-tabla-2.png"
 }
 
+class IslasConHornalla inherits Islas {
+    const property posicionHornallas = [position.up(1),position.up(1).right(2)] 
+
+    override method image() = "prueba-isla-horna-1.png"
+}
+
+class Platos {
+    var property nombre = "plato"
+    var property position
+    const property image = "plato.png"
+    const property ingredientes = #{}
+
+    method emplatar(ingrediente) {
+        ingredientes.add(ingrediente)
+    }
+}

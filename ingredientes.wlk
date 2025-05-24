@@ -11,7 +11,7 @@ class Verdura {
 
     method cortar(){
         if(puedeCortarse && estado == crudo){
-            estado = cortado
+            estado = listo //editado a listo
         }
     }
 
@@ -97,6 +97,11 @@ class Lechuga inherits Verdura{
     var property nombre = "Lechuga"
     var property position
     var property image = "lechugaCruda.png"
+
+    override method cortar() {
+        super()
+        image = "lechugaCortada.png"
+    }
 }
 
 class Cebolla inherits Verdura{
