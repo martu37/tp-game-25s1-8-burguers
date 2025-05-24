@@ -6,8 +6,9 @@ class Listos{
     const property puedeCocinarse = false
     const property puedeCortarse = false
 
+    method esEmplatable() = true
     method agregarse() {
-        ingredientes.listaIngredientes().add(self)
+        listasGlobales.objetos().add(self)
     }
 }
 
