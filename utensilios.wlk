@@ -137,7 +137,7 @@ class IslasConHornalla inherits Islas {
 }
 
 class CajaPlato inherits Cajas {
-    override method image() = "box-plato.png"
+    override method image() = "box.png"
 
     override method generar(personaje) {
         const plato = new Plato(position = personaje.position())

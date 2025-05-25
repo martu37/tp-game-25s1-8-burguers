@@ -13,6 +13,7 @@ class Verdura {
     method cortar(){
         if(puedeCortarse && estado == crudo){
             estado = listo //editado a listo
+            esEmplatable = true
         }
     }
 
@@ -108,7 +109,6 @@ class Lechuga inherits Verdura{
     override method cortar() {
         super()
         image = "lechugaCortada.png"
-        esEmplatable = true
     }
 }
 
