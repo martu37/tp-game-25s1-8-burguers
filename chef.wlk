@@ -23,10 +23,10 @@ object chef1 {
         orientacion = direccion
     }
 
-    method checkPosTabla(ingrediente) = listasGlobales.tablasCortar().any({tabla => tabla == ingrediente.position()})
+    method IngredienteEnTablaCorte() = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
 
     method cortar() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2 and self.checkPosTabla(vegetal)},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
+        const ingrediente = self.IngredienteEnTablaCorte() 
         if (ingrediente != null){
             ingrediente.cortar()
         }
@@ -47,11 +47,11 @@ object chef1 {
     method buscarIngrediente() = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})
 
     method soltar() {
-        if(self.buscarIsla1() and celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})){
+        if(self.buscarIsla1() and self.cercaIsla()){
                     agarrando.position(orientacion.siguiente(position)) 
                     game.addVisual(agarrando)
                     agarrando = null
-            } else if(self.buscarIsla2() and celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})){
+            } else if(self.buscarIsla2() and self.cercaIsla()){
                 agarrando.position(orientacion.sigDoble(position)) 
                 game.addVisual(agarrando)
                 agarrando = null
@@ -62,8 +62,8 @@ object chef1 {
                     }
     }
 
+    method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
     method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
-
     method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
 
 
@@ -83,13 +83,13 @@ object chef1 {
         
     method agarrarDeIsla() {
         var ingrediente = self.buscarIngrediente1()
-        if(ingrediente != null){
+        if(ingrediente != null and self.cercaIsla()){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
         }
         else{
             ingrediente = self.buscarIngrediente2()
-            if(ingrediente != null){
+            if(ingrediente != null and self.cercaIsla()){
                 agarrando = ingrediente
                 game.removeVisual(ingrediente)
             }
