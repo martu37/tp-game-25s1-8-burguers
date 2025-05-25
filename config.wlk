@@ -1,5 +1,6 @@
 import chef.*
 import colisiones.*
+import niveles.*
 
 object config {
 
@@ -9,6 +10,7 @@ object config {
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
+<<<<<<< HEAD
 		keyboard.j().onPressDo({chef1.cortar()})
 	}
 }
@@ -21,6 +23,24 @@ object listasGlobales {
 
     method inicializarColisiones() {
         islas.forEach({isla => isla.inicializar()})
+=======
+		//keyboard.j().onPressDo({chef1.cortar()})
+		keyboard.k().onPressDo({chef1.sacarItem()})
+	}
+}
+
+object ingredientes {
+    var property listaIngredientes = []
+}
+
+object listasGlobales {
+	const property islas = []
+    const property cajas = []
+	const property objetos = []
+
+    method inicializarColisiones() {
+        islas.forEach({isla => isla.agregarseAbajo()})
+>>>>>>> rama-bruno
         cajas.forEach({caja => caja.agregarse()})
     }
 }
