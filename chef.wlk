@@ -4,35 +4,14 @@ import wollok.game.*
 import colisiones.*
 import utensilios.*
 import niveles.*
-<<<<<<< HEAD
 import ingredientes.*
 
-=======
->>>>>>> rama-bruno
 
 object chef1 {
     var property position = game.at(1,1)
     var property orientacion = null
     var property agarrando = null 
-<<<<<<< HEAD
     var property image = "chef1_base_abajo.png"
-
-    method irA(direccion){ //Se activa al utilizar una tecla de movimiento
-        const nuevaPosicion = direccion.siguiente(position) //Las direcciones estan en el archivo colisiones
-        if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){ //Las celdas ocupadas estan en el archivo colisiones
-            position = nuevaPosicion
-            
-        }
-        image = "chef1_base_" + direccion.orientacion() +".png"
-        orientacion = direccion
-    }
-
-    method IngredienteEnTablaCorte() = listasGlobales.ingredientes().findOrElse({vegetal => orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
-
-    method cortar() {
-        const ingrediente = self.IngredienteEnTablaCorte() 
-=======
-    var property image = "character_1.png"
 
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
         const nuevaPosicion = direccion.siguiente(position) // direccion.siguiente(position.up(1)) devuelve la misma posicion un lugar mas arriba
@@ -44,21 +23,27 @@ object chef1 {
         orientacion = direccion
     }
 
-    /*
+    method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
+
     method cortar() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 1},{null}) //El findOrElse en lugar de solo find se utiliza para evitar el mensaje de error cuando no encuentra algo en la terminal
->>>>>>> rama-bruno
+        const ingrediente = self.IngredienteEnTablaCorte() 
         if (ingrediente != null){
             ingrediente.cortar()
         }
     }
-    */
 
-<<<<<<< HEAD
     method agarrar() {
         const ingrediente = self.buscarIngrediente()
         if(ingrediente != null){
-=======
+            agarrando = ingrediente
+            game.removeVisual(ingrediente)
+            return null
+        } else self.sacarItem()
+        if(not self.hayCaja()){
+            self.agarrarDeIsla()
+        }
+    }
+    /* Fusionar este codigo con el de arriba
     method agarrar() {    
         if(agarrando == null){ // No esta agarrando objeto
             if(self.buscarObjeto() != null){ // Saber si hay objeto cercano para agarrar
@@ -81,55 +66,8 @@ else {// Tiene plato, entonces agrega al mismo
             } 
         }
     */
-
-    // Metodo que devuelve un plato o ingrediente en la misma posicion que el personaje
-    method buscarObjeto() = listasGlobales.objetos().findOrElse({objeto => position.distance(objeto.position()) < 1}, {null})
-
-    method soltar() {
-            if(listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})})){
-                agarrando.position(orientacion.sigDoble(position)) 
-                game.addVisual(agarrando)
-                agarrando = null
-            } else{
-                agarrando.position(position) 
-                game.addVisual(agarrando)
-                agarrando = null
-            }
-    }
-
-    method sacarItem() {
-        if(self.buscarCaja() != null){
-            self.buscarCaja().generar(self)
-        }
-    }
-
-    method buscarCaja() {
-        return listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null}) // Metodo que devuelve caja 
-    }
-
-    method hayCaja() {
-        const caja = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
-        return(caja == null)
-    }
-
-    method AoS(){if(agarrando == null or !agarrando.esEmplatable()) self.agarrar() else self.soltar()}
-
-    /*
-    method agarrarDeIsla() {
-        const ingrediente = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2},{null}) 
-        if(listasGlobales.ingredientes().any({ingrediente => ingrediente.position() == orientacion.sigDoble(position)})){
->>>>>>> rama-bruno
-            agarrando = ingrediente
-            game.removeVisual(ingrediente)
-            return null
-        } else self.sacarItem()
-        if(not self.hayCaja()){
-            self.agarrarDeIsla()
-        }
-    }
-<<<<<<< HEAD
     
-    method buscarIngrediente() = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})
+    method buscarIngrediente() = listasGlobales.objetos().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})
 
     method soltar() {
         if(self.buscarIsla1() and self.cercaIsla()){
@@ -167,13 +105,13 @@ else {// Tiene plato, entonces agrega al mismo
     method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
         
     method agarrarDeIsla() {
-        var ingrediente = self.buscarIngrediente1()
+        var ingrediente = self.buscarIngredienteEnIsla1()
         if(ingrediente != null and self.cercaIsla()){
             agarrando = ingrediente
             game.removeVisual(ingrediente)
         }
         else{
-            ingrediente = self.buscarIngrediente2()
+            ingrediente = self.buscarIngredienteEnIsla2()
             if(ingrediente != null and self.cercaIsla()){
                 agarrando = ingrediente
                 game.removeVisual(ingrediente)
@@ -181,14 +119,9 @@ else {// Tiene plato, entonces agrega al mismo
         }
     }
 
-    method buscarIngrediente1() = listasGlobales.ingredientes().findOrElse({ingred => ingred.position() == orientacion.siguiente(position)},{null}) //Busca un ingrediente a exactamente una celda de distancia de su orientacion
+    method buscarIngredienteEnIsla1() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.siguiente(position)},{null}) //Busca un ingrediente a exactamente una celda de distancia de su orientacion
     
-    method buscarIngrediente2() = listasGlobales.ingredientes().findOrElse({ingred => ingred.position() == orientacion.sigDoble(position)},{null}) //Idem a 2 celdas
+    method buscarIngredienteEnIsla2() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.sigDoble(position)},{null}) //Idem a 2 celdas
 
     
-=======
-    */
-
-    method eliminarVisual(objeto){game.removeVisual(objeto)}
->>>>>>> rama-bruno
 }
