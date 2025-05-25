@@ -23,7 +23,7 @@ object chef1 {
         orientacion = direccion
     }
 
-    method IngredienteEnTablaCorte() = listasGlobales.ingredientes().findOrElse({vegetal => position.distance(vegetal.position()) <= 2 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
+    method IngredienteEnTablaCorte() = listasGlobales.ingredientes().findOrElse({vegetal => orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
 
     method cortar() {
         const ingrediente = self.IngredienteEnTablaCorte() 
