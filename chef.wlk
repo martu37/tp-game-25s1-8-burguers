@@ -83,7 +83,7 @@ else {// Tiene plato, entonces agrega al mismo
         return(caja == null)
     }
 
-    method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
+    method AoS(){if(agarrando == null or !agarrando.esEmplatable()) self.agarrar() else self.soltar()}
 
     /*
     method agarrarDeIsla() {
