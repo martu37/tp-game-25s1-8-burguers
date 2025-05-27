@@ -19,6 +19,7 @@ object listasGlobales {
 	const property islas = []
     const property cajas = []
 	const property tablasCortar = []
+	const property hornallas = []
 
     /*method inicializarColisiones() {
         islas.forEach({isla => isla.inicializar()})

@@ -140,9 +140,15 @@ class IslasConTabla inherits Islas{
 class IslasConHornalla inherits Islas {
     const property posicionHornallas = [position.up(1),position.up(1).right(2)] 
 
-    override method image() = "prueba-isla-horna-1.png"
+    //override method image() = "prueba-isla-horna-1.png"
+
+    override method inicializar() {
+        super()
+        posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
+    }
 }
 
+//Fin clases islas
 class CajaPlato inherits Cajas {
     override method image() = "box.png"
 
@@ -159,7 +165,7 @@ class Plato {
     const ingredientes = #{}
 
     method esEmplatable() = false
-    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)}
+    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)} //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
     method agregarse(){listasGlobales.objetos().add(self)}
 }
 
