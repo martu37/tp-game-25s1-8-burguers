@@ -20,8 +20,8 @@ object listasGlobales {
     const property cajas = []
 	const property tablasCortar = []
 
-    method inicializarColisiones() {
+    /*method inicializarColisiones() {
         islas.forEach({isla => isla.inicializar()})
         cajas.forEach({caja => caja.agregarse()})
-    }
+    }*/
 }

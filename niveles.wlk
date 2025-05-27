@@ -9,6 +9,7 @@ import recetas.*
 object nivelPrueba {
 
     const cajas = #{}
+    const mesas = []
 
     method iniciar(){
         /*
@@ -19,6 +20,14 @@ object nivelPrueba {
         listasGlobales.islas().add(tabla1)
         */
         // Fin islas 
+        //Declaración de mesas
+        const mesa1 = new Islas(position = game.at(8, 10))
+        mesas.add(mesa1)
+        const mesa2 = new IslasConTabla(position = game.at(5, 10))
+        mesas.add(mesa2)
+        const mesa3 = new IslaCostado(position = game.at(4, 8))
+        mesas.add(mesa3)
+
 
         // Crear recetas disponibles durante el nivel
         const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
@@ -29,11 +38,14 @@ object nivelPrueba {
         // Agregar spawns de ingredientes
         const cajaPan = new CajaPan(position = game.at(2,1))
         const cajaPlato = new CajaPlato(position = game.at(2,2))
+        const cajaL = new CajaLechuga(position = game.at(5,5))
         // Mostrar cajas
         cajas.add(cajaPlato)
         cajas.add(cajaPan)
+        cajas.add(cajaL)
         self.agregarCajas()
         self.mostrarCajas()
+        self.agregarMesas()
     }
 
     method inicializar(){
@@ -43,4 +55,5 @@ object nivelPrueba {
 
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
     method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
+    method agregarMesas(){mesas.forEach({mesa => mesa.inicializar() game.addVisual(mesa)})}
 }

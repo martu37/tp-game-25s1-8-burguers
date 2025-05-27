@@ -100,6 +100,7 @@ class Islas {
         celdasOcupadas.ocupar(position.up(1).right(2))
         celdasOcupadas.ocupar(position.right(2))
         posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)]
+        listasGlobales.islas().add(self)
     }
 }
 
@@ -112,6 +113,7 @@ class IslaCostado inherits Islas {
         celdasOcupadas.ocupar(position.up(2))
         celdasOcupadas.ocupar(position.up(3))
         posicionesReales = [position.up(1),position.up(2),position.up(3),position.up(4)]
+        listasGlobales.islas().add(self)
     }
 }
 
@@ -128,6 +130,11 @@ class IslasConTabla inherits Islas{
     const property posicionTabla = position.up(1).right(1)
 
     override method image() = "prueba-isla-tabla-2.png"
+
+    override method inicializar() {
+        super()
+        listasGlobales.tablasCortar().add(position.up(1).right(1))
+    }
 }
 
 class IslasConHornalla inherits Islas {
