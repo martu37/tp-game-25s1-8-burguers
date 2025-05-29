@@ -8,7 +8,7 @@ import ingredientes.*
 
 
 object chef1 {
-    var property position = game.at(1,1)
+    var property position = game.at(2,4)
     var property orientacion = null
     var property agarrando = null 
     var property image = "chef1_base_abajo.png"

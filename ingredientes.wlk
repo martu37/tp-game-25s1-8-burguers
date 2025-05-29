@@ -74,7 +74,7 @@ class Listos{
 class Pan inherits Listos{
     var property nombre = "Pan"
     var property position
-    var property image = "pan-2.png"
+    var property image = "pan-3.png"
 }
 
 class Queso inherits Listos{
@@ -87,18 +87,33 @@ class Paty inherits Carne{
     var property nombre = "Paty"
     var property position
     var property image = "patyCruda.png"
+
+    override method freir(){
+        super()
+        image = "patyCocinada.png"
+    }
 }
 
 class Panceta inherits Carne{
     var property nombre = "Panceta"
     var property position
     var property image = "pancetaCruda.png"
+
+    override method freir(){
+        super()
+        image = "pancetaCocinada.png"
+    }
 }
 
 class Tomate inherits Verdura{
     var property nombre = "Tomate"
     var property position
     var property image = "tomateCrudo.png"
+
+    override method cortar() {
+        super()
+        image = "tomateCortado.png"
+    }
 }
 
 class Lechuga inherits Verdura{

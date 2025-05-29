@@ -20,9 +20,9 @@ class BloqueInvisible {
 
 object zonaValida {
 	const maxAltura = 17
-	const minAltura = 1
+	const minAltura = 3
 	const maxAncho = 18
-	const minAncho = 1
+	const minAncho = 2
 	// Verifica que este dentro del limite establecido
 	method dentroDelLimite(position) = (((position.x() >= minAncho) && (position.x() <= maxAncho)) && (position.y() >= minAltura)) && (position.y() <= maxAltura)
 }
