@@ -32,28 +32,26 @@ object chef1 {
         }
     }
 
-    method agarrar() {
-        const ingrediente = self.buscarIngrediente()
-        if(ingrediente != null){
-            agarrando = ingrediente
-            game.removeVisual(ingrediente)
-            return null
-        } else self.sacarItem()
-        if(not self.hayCaja()){
-            self.agarrarDeIsla()
-        }
-    }
-    /* Fusionar este codigo con el de arriba
-    method agarrar() {    
-        if(agarrando == null){ // No esta agarrando objeto
-            if(self.buscarObjeto() != null){ // Saber si hay objeto cercano para agarrar
-                self.agarrando(self.buscarObjeto()) // Agarra objeto, plato o ingrediente
-                self.eliminarVisual(agarrando) // Elimina la imagen para que el objeto desaparezca visualmente
+    method agarrar(){
+        if(!self.estaAgarrando()){ // El chef no esta agarrando nada
+            if(self.buscarObjetoCercano() != null){ // Si el chef esta sobre un objeto hace lo siguiente
+                self.agarrando(self.buscarObjetoCercano()) // Agarra el objeto
+                self.eliminarVisual(agarrando) // Se elimina la imagen del objeto
+            } else { // No esta sobre un objeto
+                if(self.frenteACaja()) { // Saber si esta frente a una caja
+                    self.sacarItem() // Instanciar la clase de la caja
+                } else {
+                    self.agarrarDeIsla()
+                }
             }
-        } else if(!agarrando.esEmplatable()){ // Chequea que no sea emplatable (si no lo es, es un plato)
-            if(self.buscarObjeto() != null){
-                if(self.buscarObjeto().esEmplatable()) agarrando.agregarIngrediente(self.buscarObjeto())
-                self.eliminarVisual(self.buscarObjeto())
+        } else { // Ya esta agarrando un objeto
+            if(!agarrando.esEmplatable()) { // Revisa si el objeto que esta agarrando es un plato o no
+                if(self.buscarObjetoCercano().esEmplatable()) { // Es un plato, ahora revisa si el objeto encontrado es un plato o un ingrediente
+                    if(self.estaListo(self.buscarObjetoCercano())){ // Es un ingrediente, entonces revisa si ya se encuentra listo
+                        agarrando.agregarIngrediente(self.buscarObjetoCercano()) // Esta listo, entonces lo agrega al plato
+                        self.eliminarVisual(self.buscarObjetoCercano()) // Se elimina la imagen del objeto
+                    }
+                }
             }
         }
     }
@@ -67,8 +65,6 @@ else {// Tiene plato, entonces agrega al mismo
         }
     */
     
-    method buscarIngrediente() = listasGlobales.objetos().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})
-
     method soltar() {
         if(self.buscarIsla1() and self.cercaIsla()){
                     agarrando.position(orientacion.siguiente(position)) 
@@ -85,11 +81,6 @@ else {// Tiene plato, entonces agrega al mismo
                     }
     }
 
-    method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
-    method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
-    method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
-
-
     method sacarItem() {
         const caja = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
         if(caja != null){
@@ -103,25 +94,39 @@ else {// Tiene plato, entonces agrega al mismo
     }
 
     method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
-        
+
+    // Modificado el metodo de agarrarDeIsla()    
     method agarrarDeIsla() {
-        var ingrediente = self.buscarIngredienteEnIsla1()
-        if(ingrediente != null and self.cercaIsla()){
-            agarrando = ingrediente
-            game.removeVisual(ingrediente)
+        if(self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){
+            self.agarrando(self.buscarIngredienteEnIsla2())
+            self.eliminarVisual(self.buscarIngredienteEnIsla1())
         }
         else{
-            ingrediente = self.buscarIngredienteEnIsla2()
-            if(ingrediente != null and self.cercaIsla()){
-                agarrando = ingrediente
-                game.removeVisual(ingrediente)
+            if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){
+                self.agarrando(self.buscarIngredienteEnIsla2())
+                self.eliminarVisual(self.buscarIngredienteEnIsla2())
             }
         }
     }
 
-    method buscarIngredienteEnIsla1() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.siguiente(position)},{null}) //Busca un ingrediente a exactamente una celda de distancia de su orientacion
-    
-    method buscarIngredienteEnIsla2() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.sigDoble(position)},{null}) //Idem a 2 celdas
+     // METODOS AUXILIARES
+    // Metodo para saber si el estado de un ingrediente es Listo
+    method estaListo(ingrediente) = ingrediente.estaListo() == listo
+    // Metodo para saber si el personaje esta agarrando algo
+    method estaAgarrando() = agarrando != null
+    // Metodo para eliminar la imagen de un objeto (plato o ingrediente)
+    method eliminarVisual(objeto){game.removeVisual(objeto)}
+    method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
+    // Busca si tiene una isla a 1 celda de distancia de su orientacion actual
+    method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})
+    // Busca si tiene una isla a 2 celdas de distancia de su orientacion actual
+    method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) 
+    // Metodo para saber si el personaje esta parado sobre un objeto (ingrediente o plato)
+    method buscarObjetoCercano() = listasGlobales.objetos().findOrElse({objeto => position.distance(objeto.position()) < 1},{null})
+    // Metodo para saber si el personaje tiene enfrente una caja
+    method frenteACaja() = listasGlobales.cajas().any({caja => caja.position() == orientacion.siguiente(position)}) 
+    method buscarIngredienteEnIsla1() = listasGlobales.objetos().findOrElse({ingrediente => ingrediente.position() == orientacion.siguiente(position)},{null}) //Busca un ingrediente a exactamente una celda de distancia de su orientacion
+    method buscarIngredienteEnIsla2() = listasGlobales.objetos().findOrElse({ingrediente => ingrediente.position() == orientacion.sigDoble(position)},{null}) //Idem a 2 celdas
 
     
 }
