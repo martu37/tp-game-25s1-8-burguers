@@ -57,7 +57,7 @@ object chef1 {
     }
 
     /*
-else {// Tiene plato, entonces agrega al mismo
+else {// Tiene plato, entonces agrega al mismo.
             if(self.buscarObjeto() != null){ // Chequea si hay objeto cercano
                 if(self.buscarObjeto().esEmplatable()) agarrando.agregarIngrediente(self.buscarObjeto()) // Si es emplatable lo agrega al plato como ingrediente
                 self.eliminarVisual(self.buscarObjeto()) // Se elimina la visual del ingrediente
