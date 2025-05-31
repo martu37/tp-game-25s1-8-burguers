@@ -7,32 +7,16 @@ class Verdura {
     const property puedeCocinarse = false
     const property puedeCortarse = true
     var property estado = crudo
-    var property esEmplatable = false
-
+    const property esEmplatable = true // Para distinguir los ingredientes de los platos
 
     method cortar(){
         if(puedeCortarse && estado == crudo){
             estado = listo //editado a listo
-            esEmplatable = true
         }
     }
-
-    method freir(){
-        if(puedeCocinarse && estado == cortado){
-            estado = listo
-        }
-
-        
-    }
-
-    method esEmplatable() = true
     
     method agregarse() {
         listasGlobales.objetos().add(self)
-    }
-
-    method sePuedeServir(){
-        // if(estado == listo){}
     }
 }
 
@@ -41,7 +25,7 @@ class Carne{
     var property tiempoDeCoccion = 10
     const property puedeCocinarse = true
     const property puedeCortarse = false
-    var property esEmplatable = false
+    const property esEmplatable = true
 
     method freir(){
         if(puedeCocinarse && estado == crudo){
@@ -52,23 +36,17 @@ class Carne{
     method agregarse() {
         listasGlobales.objetos().add(self)
     }
-
-    method sePuedeServir(){
-        // if(estado == listo){}
-    }
 }
 
 class Listos{
     var property estado = listo
     const property puedeCocinarse = false
     const property puedeCortarse = false
-    var property esEmplatable = false
+    const property esEmplatable = true
 
     method agregarse() {
         listasGlobales.objetos().add(self)
     }
-
-    
 }
 
 class Pan inherits Listos{
