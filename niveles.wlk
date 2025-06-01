@@ -17,7 +17,7 @@ object nivelPrueba {
         listasGlobales.islas().add(mesa1)
         const tabla1 = new IslasConTabla(position = game.at(5,11))
         listasGlobales.islas().add(tabla1)
-        */
+        
         // Fin islas 
 
         // Crear recetas disponibles durante el nivel
@@ -26,9 +26,11 @@ object nivelPrueba {
         // Agregar recetas disponibles al menu del nivel
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
+        */
         // Agregar spawns de ingredientes
         const cajaPan = new CajaPan(position = game.at(2,1))
         const cajaPlato = new CajaPlato(position = game.at(2,2))
+        
         // Mostrar cajas
         cajas.add(cajaPlato)
         cajas.add(cajaPan)
