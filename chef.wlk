@@ -30,6 +30,10 @@ object chef1 {
         if (ingrediente != null){
             ingrediente.cortar()
         }
+        console.println("estoy cortando")
+        // por ahora pongo la acción fuera de null para prueba
+        game.sound("corta.mp3").play()
+        //observaciones: chef no deberia poder moverse mientras realiza esta acción (martu)
     }
 
     method agarrar() {

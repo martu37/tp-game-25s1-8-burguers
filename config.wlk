@@ -11,6 +11,8 @@ object config {
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
+
+		
 	}
 }
 
@@ -23,5 +25,15 @@ object listasGlobales {
     method inicializarColisiones() {
         islas.forEach({isla => isla.inicializar()})
         cajas.forEach({caja => caja.agregarse()})
+    }
+}
+
+object musicaFondo{
+
+	method play(){
+        const musica = game.sound("fondoOvercooked.mp3")
+        musica.shouldLoop(true)
+        musica.volume(0.15)
+        musica.play()
     }
 }

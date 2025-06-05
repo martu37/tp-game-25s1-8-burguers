@@ -126,7 +126,7 @@ class IslaAbajo inherits Islas {
 
 class IslasConTabla inherits Islas{
     const property posicionTabla = position.up(1).right(1)
-// Acá se debería implementar el sonido cuando se realiza una acción frente a esta isla? (martu)
+
     override method image() = "prueba-isla-tabla-2.png"
 }
 
