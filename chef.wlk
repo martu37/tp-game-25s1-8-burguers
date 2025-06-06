@@ -37,7 +37,7 @@ object chef1 {
         if(self.buscarObjetoCercano() == null){ // Revisa si el personaje NO esta parado sobre un objeto
             if(self.frenteACaja()) { // No esta parado sobre un objeto, entonces revisa si esta frente a una caja
                 self.sacarItem() // Si esta frente una caja, saca un item
-            } else if(self.frenteAIsla1()) { // Saber si el personaje esta cerca de una isla
+            } else if(self.frenteAIsla1() or self.frenteAIsla2()) { // Saber si el personaje esta cerca de una isla
                 self.agarrarDeIsla() // Agarrar de isla
             } else {
                 self.soltar() // Soltar objeto

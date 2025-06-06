@@ -36,6 +36,7 @@ object nivelPrueba {
         cajas.add(cajaPlato)
         cajas.add(cajaPan)
         self.agregarCajas()
+        self.agregarIslas()
         self.mostrarCajas()
         self.mostrarIslas()
         self.inicializarIslas()
@@ -48,7 +49,7 @@ object nivelPrueba {
 
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
     method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
-    method mostrarIslas(){islas.forEach({isla => game.addVisual(isla)})}
     method inicializarIslas(){islas.forEach({isla => isla.inicializar()})}
     method agregarIslas(){islas.forEach({isla => isla.agregarse()})}
+    method mostrarIslas(){islas.forEach({isla => game.addVisual(isla)})}
 }
