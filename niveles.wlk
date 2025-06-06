@@ -27,6 +27,8 @@ object nivelPrueba {
         mesas.add(mesa2)
         const mesa3 = new IslaCostado(position = game.at(4, 8))
         mesas.add(mesa3)
+        const mesa4 = new IslasConHornalla(position = game.at(11,10))
+        mesas.add(mesa4)
 
 
         // Crear recetas disponibles durante el nivel
@@ -55,5 +57,5 @@ object nivelPrueba {
 
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
     method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
-    method agregarMesas(){mesas.forEach({mesa => mesa.inicializar() game.addVisual(mesa)})}
+    method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
 }

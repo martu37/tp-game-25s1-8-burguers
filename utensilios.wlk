@@ -140,11 +140,15 @@ class IslasConTabla inherits Islas{
 class IslasConHornalla inherits Islas {
     const property posicionHornallas = [position.up(1),position.up(1).right(2)] 
 
-    //override method image() = "prueba-isla-horna-1.png"
+    override method image() = "prueba-isla-4.png"
 
     override method inicializar() {
         super()
         posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
+        const sarten1 = new Sartenes(position = position.up(1))
+        const sarten2 = new Sartenes(position = position.up(1).right(2))
+        sarten1.inicializar()
+        sarten2.inicializar()
     }
 }
 
@@ -158,7 +162,7 @@ class CajaPlato inherits Cajas {
         plato.agregarse()
     }
 }
-
+//objetos de cocina
 class Plato {
     const property image = "plato.png"
     var property position
@@ -169,3 +173,25 @@ class Plato {
     method agregarse(){listasGlobales.objetos().add(self)}
 }
 
+class Sartenes {
+    const property image = "prueba-sarten-1.png"
+    var property position
+    var property enSarten = null
+
+    method agregarIngrediente(ingrediente) { 
+        if(position == ingrediente.position()){
+            enSarten = ingrediente
+        }
+    }
+
+    method freir() {
+        if(enSarten.puedeCocinarse()){
+            enSarten.freir()
+        }
+    } 
+
+    method inicializar() {
+        listasGlobales.objetos().add(self)
+        game.addVisual(self)
+    }
+}
