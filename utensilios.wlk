@@ -29,7 +29,6 @@ class CajaPan inherits Cajas {
         ingrediente = new Pan(position = personaje.position())
         super(personaje)
     }
-   
 }
 
 class CajaQueso inherits Cajas {
@@ -101,6 +100,8 @@ class Islas {
         celdasOcupadas.ocupar(position.right(2))
         posicionesReales = [position.up(1),position.up(1).right(1),position.up(1).right(2)]
     }
+
+    method agregarse(){listasGlobales.islas().add(self)}
 }
 
 class IslaCostado inherits Islas {
