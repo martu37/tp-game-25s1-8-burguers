@@ -18,6 +18,7 @@ class Cajas {
 
     method generar(personaje) {
         game.addVisual(ingrediente)
+        ingrediente.init()
         ingrediente.agregarse()
     }
 }
@@ -73,6 +74,7 @@ class CajaLechuga inherits Cajas {
 
     override method generar(personaje){
         ingrediente = new Lechuga(position = personaje.position())
+        
         super(personaje)
     }
 }

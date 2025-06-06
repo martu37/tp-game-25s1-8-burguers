@@ -14,19 +14,19 @@ class Ingrediente {
     var property puedeCortarse = null
     var property estadoImagenes = new Dictionary()
     var property estadoActual = null
-    var property imagenActual = null
+    var property image = null
     const property esEmplatable = true
     
     method init() {
         self.inicializarEstados()
         estadoActual = crudo
-        imagenActual = estadoImagenes.get(estadoActual)
+        image = estadoImagenes.get(estadoActual)
     }
     
     method cambiarEstado(nuevoEstado) {
         if (estadoImagenes.containsKey(nuevoEstado)) {
             estadoActual = nuevoEstado
-            imagenActual = estadoImagenes.get(nuevoEstado)
+            image = estadoImagenes.get(nuevoEstado)
         }
     }
     
