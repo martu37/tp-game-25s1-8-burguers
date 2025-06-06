@@ -13,6 +13,7 @@ object chef1 {
     var property agarrando = null 
     var property image = "chef1_base_abajo.png"
 
+    // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
             position = direccion.siguiente(position) // Cambia la posicion

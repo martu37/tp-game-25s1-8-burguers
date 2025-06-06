@@ -179,10 +179,12 @@ class Sartenes {
     var property position
     var property enSarten = null
 
+    method esEmplatable() = false
+
     method agregarIngrediente(ingrediente) { 
-        if(position == ingrediente.position()){
+        
             enSarten = ingrediente
-        }
+            game.removeVisual(ingrediente)        
     }
 
     method freir() {
