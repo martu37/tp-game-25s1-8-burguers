@@ -5,6 +5,7 @@ import colisiones.*
 import utensilios.*
 import niveles.*
 import ingredientes.*
+import sonidos.*
 
 
 object chef1 {
@@ -25,6 +26,7 @@ object chef1 {
     method cortar() {
         if (self.IngredienteEnTablaCorte() != null){
             self.IngredienteEnTablaCorte().cortar()
+            sonidos.cortar()
         }
     }
 

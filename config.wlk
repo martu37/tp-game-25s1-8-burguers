@@ -26,3 +26,4 @@ object listasGlobales {
         cajas.forEach({caja => caja.agregarse()})
     }*/
 }
+

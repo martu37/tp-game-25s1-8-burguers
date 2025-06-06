@@ -168,7 +168,7 @@ class IslasConHornalla inherits Islas {
 
 //objetos de cocina
 class Plato {
-    const property image = "plato.png"
+    const property image = "plato3.png"
     var property position
     const ingredientes = #{}
 

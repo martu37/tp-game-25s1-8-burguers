@@ -142,8 +142,8 @@ class Lechuga inherits Verdura{
     }
 
     override method inicializarEstados(){
-        estadoImagenes.put(crudo, "lechugaCruda.png")
-        estadoImagenes.put(listo, "lechugaCortada.png")
+        estadoImagenes.put(crudo, "lechugaCruda-1.png")
+        estadoImagenes.put(listo, "lechugaCortada-1.png")
     }
 }
 
