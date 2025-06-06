@@ -77,6 +77,7 @@ class Listos{
     const property puedeCocinarse = false
     const property puedeCortarse = false
     var property esEmplatable = true
+    var property position = null
 
     method agregarse() {
         listasGlobales.objetos().add(self)
