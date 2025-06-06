@@ -26,7 +26,7 @@ object chef1 {
     method cortar() {
         if (self.IngredienteEnTablaCorte() != null){
             self.IngredienteEnTablaCorte().cortar()
-            sonidos.cortar()
+            
         }
     }
 

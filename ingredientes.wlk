@@ -1,5 +1,6 @@
 // Clases de ingredientes y sus estados
 import config.*
+import sonidos.*
 
 //Estados de los ingredientes
 object crudo {}
@@ -57,6 +58,7 @@ class Verdura inherits Ingrediente {
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             self.cambiarEstado(listo)
+            sonidos.cortar()
         }
     }
 }
