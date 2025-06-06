@@ -16,6 +16,7 @@ class Cajas {
         listasGlobales.cajas().add(self)
     }
 
+    //Este método genera el ingrediente en la posición del chef cuando lo saca de la caja
     method generar(personaje) {
         game.addVisual(ingrediente)
         ingrediente.init()
@@ -23,8 +24,18 @@ class Cajas {
     }
 }
 
+class CajaPlato inherits Cajas {
+    override method image() = "caja_plato.jpeg"
+
+    override method generar(personaje) {
+        const plato = new Plato(position = personaje.position())
+        game.addVisual(plato)
+        plato.agregarse()
+    }
+}
+
 class CajaPan inherits Cajas {
-    override method image() = "box.png"
+    override method image() = "caja_pan.jpeg"
 
     override method generar(personaje){
         ingrediente = new Pan(position = personaje.position())
@@ -34,7 +45,7 @@ class CajaPan inherits Cajas {
 }
 
 class CajaQueso inherits Cajas {
-   override method image() = "box.png"
+   override method image() = "caja_queso.jpeg"
 
     override method generar(personaje){
         ingrediente = new Queso(position = personaje.position())
@@ -43,7 +54,7 @@ class CajaQueso inherits Cajas {
 }
 
 class CajaPaty inherits Cajas {
-    //override method image() = "caja-queso.png"
+    override method image() = "caja_paty.jpeg"
 
     override method generar(personaje){
         ingrediente = new Paty(position = personaje.position())
@@ -52,7 +63,7 @@ class CajaPaty inherits Cajas {
 }
 
 class CajaPanceta inherits Cajas {
-    //override method image() = "caja-queso.png"
+    override method image() = "caja_panceta.jpeg"
 
     override method generar(personaje){
         ingrediente = new Panceta(position = personaje.position())
@@ -61,8 +72,8 @@ class CajaPanceta inherits Cajas {
 }
 
 class CajaTomate inherits Cajas {
-    override method image() = "box.png"
-
+    override method image() = "caja_tomate.jpeg"
+    
     override method generar(personaje){
         ingrediente = new Tomate(position = personaje.position())
         super(personaje)
@@ -70,17 +81,16 @@ class CajaTomate inherits Cajas {
 }
 
 class CajaLechuga inherits Cajas {
-    override method image() = "box.png"
+    override method image() = "caja_lechuga.jpeg"
 
     override method generar(personaje){
         ingrediente = new Lechuga(position = personaje.position())
-        
         super(personaje)
     }
 }
 
 class CajaCebolla inherits Cajas {
-    //override method image() = "caja-queso.png"
+    override method image() = "caja_cebolla.jpeg"
 
     override method generar(personaje){
         ingrediente = new Cebolla(position = personaje.position())
@@ -155,15 +165,7 @@ class IslasConHornalla inherits Islas {
 }
 
 //Fin clases islas
-class CajaPlato inherits Cajas {
-    override method image() = "box.png"
 
-    override method generar(personaje) {
-        const plato = new Plato(position = personaje.position())
-        game.addVisual(plato)
-        plato.agregarse()
-    }
-}
 //objetos de cocina
 class Plato {
     const property image = "plato.png"
