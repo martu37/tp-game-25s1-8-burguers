@@ -179,7 +179,7 @@ class Plato {
 }
 
 class Sartenes {
-    const property image = "prueba-sarten-1.png"
+    const property image = "prueba-sarten-4.png"
     var property position
     var property enSarten = null
 
