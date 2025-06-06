@@ -11,14 +11,14 @@ object chef1 {
     var property position = game.at(1,1)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "chef1_base_abajo.png"
+    var property image = "chef1_base_abajo.png" // "chef1_base_abajo_null.png"
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
             position = direccion.siguiente(position) // Cambia la posicion
         }
-        image = "chef1_base_" + direccion.orientacion() +".png" // Cambia la imagen por otra con la nueva orientacion
+        image = "chef1_base_" + direccion.orientacion() + /*"_" + agarrando +*/ ".png" // Cambia la imagen por otra con la nueva orientacion
         orientacion = direccion
     }
 
@@ -76,11 +76,10 @@ object chef1 {
     method AoS(){
         if(!self.estaAgarrando()) {
             self.agarrar()
-        } else {if(self.tienePlato()) {
+        } else if(self.tienePlato()) {
                 self.agarrarConPlato()
-            } else  {
+            } else {
                     self.soltar()
-                }
             }
         }
         

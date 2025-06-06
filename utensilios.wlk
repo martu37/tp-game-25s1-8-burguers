@@ -182,9 +182,9 @@ class Sartenes {
     method esEmplatable() = false
 
     method agregarIngrediente(ingrediente) { 
-        
             enSarten = ingrediente
-            game.removeVisual(ingrediente)        
+            game.removeVisual(ingrediente)
+            listasGlobales.objetos().remove(ingrediente)        
     }
 
     method freir() {

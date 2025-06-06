@@ -40,7 +40,7 @@ object nivelPrueba {
         // Agregar spawns de ingredientes
         const cajaPan = new CajaPan(position = game.at(2,1))
         const cajaPlato = new CajaPlato(position = game.at(2,2))
-        const cajaL = new CajaLechuga(position = game.at(5,5))
+        const cajaL = new CajaTomate(position = game.at(5,5))
         // Mostrar cajas
         cajas.add(cajaPlato)
         cajas.add(cajaPan)

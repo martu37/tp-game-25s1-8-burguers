@@ -15,6 +15,7 @@ class Ingrediente {
     var property estadoImagenes = new Dictionary()
     var property estadoActual = null
     var property imagenActual = null
+    const property esEmplatable = true
     
     method init() {
         self.inicializarEstados()
@@ -37,6 +38,10 @@ class Ingrediente {
     
     method inicializarEstados() {
         null.error("Implementar en subclases")
+    }
+
+    method agregarse() {
+        listasGlobales.objetos().add(self)
     }
 }
 
@@ -72,7 +77,7 @@ class Carne inherits Ingrediente {
     }
 }
 
-class Listos{
+class Listos {
     var property estado = listo
     const property puedeCocinarse = false
     const property puedeCortarse = false
@@ -82,8 +87,6 @@ class Listos{
     method agregarse() {
         listasGlobales.objetos().add(self)
     }
-
-    
 }
 
 class Pan inherits Listos{
