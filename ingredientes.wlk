@@ -7,7 +7,7 @@ class Verdura {
     const property puedeCocinarse = false
     const property puedeCortarse = true
     var property estado = crudo
-    var property esEmplatable = false
+    var property esEmplatable = true
 
 
     method cortar(){
@@ -24,8 +24,6 @@ class Verdura {
 
         
     }
-
-    method esEmplatable() = true
     
     method agregarse() {
         listasGlobales.objetos().add(self)
@@ -41,7 +39,7 @@ class Carne{
     var property tiempoDeCoccion = 10
     const property puedeCocinarse = true
     const property puedeCortarse = false
-    var property esEmplatable = false
+    var property esEmplatable = true
 
     method freir(){
         if(puedeCocinarse && estado == crudo){
@@ -62,7 +60,7 @@ class Listos{
     var property estado = listo
     const property puedeCocinarse = false
     const property puedeCortarse = false
-    var property esEmplatable = false
+    var property esEmplatable = true
 
     method agregarse() {
         listasGlobales.objetos().add(self)

@@ -14,114 +14,102 @@ object chef1 {
     var property image = "chef1_base_abajo.png"
 
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
-        const nuevaPosicion = direccion.siguiente(position) // direccion.siguiente(position.up(1)) devuelve la misma posicion un lugar mas arriba
-        if(!celdasOcupadas.estaOcupada(nuevaPosicion) and zonaValida.dentroDelLimite(nuevaPosicion)){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
-            position = nuevaPosicion // Cambia la posicion
-            
+        if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
+            position = direccion.siguiente(position) // Cambia la posicion
         }
         image = "chef1_base_" + direccion.orientacion() +".png" // Cambia la imagen por otra con la nueva orientacion
         orientacion = direccion
     }
 
-    method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})},{null})
-
     method cortar() {
-        const ingrediente = self.IngredienteEnTablaCorte() 
-        if (ingrediente != null){
-            ingrediente.cortar()
+        if (self.IngredienteEnTablaCorte() != null){
+            self.IngredienteEnTablaCorte().cortar()
         }
     }
 
     method agarrar() {
-        const ingrediente = self.buscarIngrediente()
-        if(ingrediente != null){
-            agarrando = ingrediente
-            game.removeVisual(ingrediente)
+        if(self.buscarIngrediente() != null){
+            agarrando = self.buscarIngrediente()
+            self.eliminarVisual(self.buscarIngrediente())
             return null
         } else self.sacarItem()
         if(not self.hayCaja()){
             self.agarrarDeIsla()
         }
     }
-    /* Fusionar este codigo con el de arriba
-    method agarrar() {    
-        if(agarrando == null){ // No esta agarrando objeto
-            if(self.buscarObjeto() != null){ // Saber si hay objeto cercano para agarrar
-                self.agarrando(self.buscarObjeto()) // Agarra objeto, plato o ingrediente
-                self.eliminarVisual(agarrando) // Elimina la imagen para que el objeto desaparezca visualmente
-            }
-        } else if(!agarrando.esEmplatable()){ // Chequea que no sea emplatable (si no lo es, es un plato)
-            if(self.buscarObjeto() != null){
-                if(self.buscarObjeto().esEmplatable()) agarrando.agregarIngrediente(self.buscarObjeto())
-                self.eliminarVisual(self.buscarObjeto())
-            }
-        }
-    }
 
-    /*
-else {// Tiene plato, entonces agrega al mismo
-            if(self.buscarObjeto() != null){ // Chequea si hay objeto cercano
-                if(self.buscarObjeto().esEmplatable()) agarrando.agregarIngrediente(self.buscarObjeto()) // Si es emplatable lo agrega al plato como ingrediente
-                self.eliminarVisual(self.buscarObjeto()) // Se elimina la visual del ingrediente
-            } 
-        }
-    */
-    
-    method buscarIngrediente() = listasGlobales.objetos().findOrElse({vegetal => position.distance(vegetal.position()) < 1},{null})
+    method agarrarConPlato() {
+        if(self.buscarIngrediente() != null){
+            if(self.buscarIngrediente().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngrediente())}
+        } else if (self.buscarIngredienteEnIsla1() != null){
+                if(self.buscarIngredienteEnIsla1().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())}
+            } else if(self.buscarIngredienteEnIsla2() != null){
+                    if(self.buscarIngredienteEnIsla2().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())}
+                } else{
+                        self.soltar()
+                    }
+    }
 
     method soltar() {
         if(self.buscarIsla1() and self.cercaIsla()){
                     agarrando.position(orientacion.siguiente(position)) 
-                    game.addVisual(agarrando)
+                    self.agregarVisual(agarrando)
                     agarrando = null
             } else if(self.buscarIsla2() and self.cercaIsla()){
                 agarrando.position(orientacion.sigDoble(position)) 
-                game.addVisual(agarrando)
+                self.agregarVisual(agarrando)
                 agarrando = null
                 } else {
                         agarrando.position(position) 
-                        game.addVisual(agarrando)
-                        agarrando = null
+                        self.agregarVisual(agarrando)
+                        agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
                     }
-    }
-
-    method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
-    method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
-    method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
-
+    } 
 
     method sacarItem() {
-        const caja = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
-        if(caja != null){
-            caja.generar(self)
+        if(self.buscarCaja() != null){
+            self.buscarCaja().generar(self)
         }
     }
 
-    method hayCaja() {
-        const caja = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null})
-        return(caja != null)
-    }
-
-    method AoS(){if(agarrando == null) self.agarrar() else self.soltar()}
+    method AoS(){
+        if(!self.estaAgarrando()) {
+            self.agarrar()
+        } else {if(self.tienePlato()) {
+                self.agarrarConPlato()
+            } else  {
+                    self.soltar()
+                }
+            }
+        }
         
     method agarrarDeIsla() {
-        var ingrediente = self.buscarIngredienteEnIsla1()
-        if(ingrediente != null and self.cercaIsla()){
-            agarrando = ingrediente
-            game.removeVisual(ingrediente)
+        if(self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){
+            agarrando = self.buscarIngredienteEnIsla1()
+            self.eliminarVisual(self.buscarIngredienteEnIsla1())
         }
         else{
-            ingrediente = self.buscarIngredienteEnIsla2()
-            if(ingrediente != null and self.cercaIsla()){
-                agarrando = ingrediente
-                game.removeVisual(ingrediente)
+            if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){
+                agarrando = self.buscarIngredienteEnIsla2()
+                self.eliminarVisual(self.buscarIngredienteEnIsla2())
             }
         }
     }
 
+    //Metodos auxiliares
+    method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => (orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})) and self.cercaIsla()},{null})
+    method buscarCaja() = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null}) 
+    method hayCaja() = self.buscarCaja() != null
+    method agregarVisual(objeto) = game.addVisual(objeto)
+    method eliminarVisual(objeto) = game.removeVisual(objeto)
+    method estaAgarrando() = agarrando != null 
+    method tienePlato() = !agarrando.esEmplatable()
+    method buscarIngrediente() = listasGlobales.objetos().findOrElse({vegetal => position == vegetal.position()},{null})
     method buscarIngredienteEnIsla1() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.siguiente(position)},{null}) //Busca un ingrediente a exactamente una celda de distancia de su orientacion
-    
     method buscarIngredienteEnIsla2() = listasGlobales.objetos().findOrElse({ingred => ingred.position() == orientacion.sigDoble(position)},{null}) //Idem a 2 celdas
+    method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
+    method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
+    method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
 
     
 }

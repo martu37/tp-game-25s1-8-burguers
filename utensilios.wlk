@@ -169,8 +169,9 @@ class Plato {
     const ingredientes = #{}
 
     method esEmplatable() = false
-    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente)} //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
+    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente) self.removerVisual(ingrediente)} //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
     method agregarse(){listasGlobales.objetos().add(self)}
+    method removerVisual(ingrediente) {game.removeVisual(ingrediente)}
 }
 
 class Sartenes {
@@ -194,4 +195,5 @@ class Sartenes {
         listasGlobales.objetos().add(self)
         game.addVisual(self)
     }
+    
 }
