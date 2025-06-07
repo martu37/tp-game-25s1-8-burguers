@@ -57,8 +57,12 @@ class Verdura inherits Ingrediente {
     
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
-            self.cambiarEstado(listo)
             sonidos.cortar()
+            //image = nombre + "_cortandose.gif"
+            game.onTick(2000, "cortar", {
+                self.cambiarEstado(listo)
+                game.removeTickEvent("cortar")
+            })
         }
     }
 }
@@ -94,18 +98,18 @@ class Listos {
 }
 
 class Pan inherits Listos{
-    var property nombre = "Pan"
+    var property nombre = "pan"
     var property image = "pan-3.png"
 }
 
 class Queso inherits Listos{
-    var property nombre = "Queso"
+    var property nombre = "queso"
     var property image = "queso.png"
 }
 
 class Paty inherits Carne {
     override method init() {
-        nombre = "Paty"
+        nombre = "paty"
         super()
     }
     
@@ -117,7 +121,7 @@ class Paty inherits Carne {
 
 class Panceta inherits Carne{
     override method init() {
-        nombre = "Panceta"
+        nombre = "panceta"
         super()
     }
     
@@ -129,7 +133,7 @@ class Panceta inherits Carne{
 
 class Tomate inherits Verdura {
     override method init() {
-        nombre = "Tomate"
+        nombre = "tomate"
         super()
     }
     
@@ -141,7 +145,7 @@ class Tomate inherits Verdura {
 
 class Lechuga inherits Verdura{
     override method init(){
-        nombre = "Lechuga"
+        nombre = "lechuga"
         super()
     }
 
@@ -153,7 +157,7 @@ class Lechuga inherits Verdura{
 
 class Cebolla inherits Verdura {
     override method init() {
-        nombre = "Cebolla"
+        nombre = "cebolla"
         super()
         puedeCocinarse = false  // Sobreescribimos porque la cebolla sí se puede freír
     }
@@ -166,14 +170,25 @@ class Cebolla inherits Verdura {
     
     override method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
-            self.cambiarEstado(cortado)
+            sonidos.cortar()
+            game.onTick(2000, "cortar", {
+                self.cambiarEstado(cortado)
+                game.removeTickEvent("cortar")
+            })
             puedeCocinarse = true
+            
         }
     }
     
     method freir() {
         if (puedeCocinarse && estadoActual == cortado) {
-            self.cambiarEstado(listo)
+            sonidos.freir()
+            game.onTick(2000, "freir", {
+                self.cambiarEstado(listo)
+                game.removeTickEvent("freir")
+            })
+            puedeCocinarse = false
+            
         }
     }
     

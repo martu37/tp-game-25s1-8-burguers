@@ -174,15 +174,33 @@ class IslasConHornalla inherits Islas {
 
 //objetos de cocina
 class Plato {
-    const property image = "plato3.png"
+    var property image = "plato4.png"
     var property position
     const property ingredientes = #{}
-    const property nombre = "Plato"
+    const property nombre = "plato"
+    const property ordenIngredientes = ["pan", "paty", "queso", "lechuga", "tomate", "cebolla"]
+
+    method ingredientesNombres() = ingredientes.map({ing => ing.nombre()}) 
 
     method esEmplatable() = false
-    method agregarIngrediente(ingrediente){ingredientes.add(ingrediente) self.removerVisual(ingrediente)} //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
+    method agregarIngrediente(ingrediente){
+        listasGlobales.objetos().remove(ingrediente)
+        ingredientes.add(ingrediente) 
+        self.removerVisual(ingrediente)
+        self.actualizarImagen()
+    } //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
     method agregarse(){listasGlobales.objetos().add(self)}
     method removerVisual(ingrediente) {game.removeVisual(ingrediente)}
+    method cortar() {}
+
+    method actualizarImagen() {
+        const presentes = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
+        if (presentes.isEmpty()) {
+            image = "plato4.png"
+        } else {
+            image = "plato_" + presentes.join("_") + ".png"
+        }
+    }
 }
 
 class Sartenes {
