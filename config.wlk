@@ -39,7 +39,7 @@ object musicaFondo{
 object enManoAuxiliar{
 
 	method enMano(agarrando){
-		agarrando.position(game.at(14,1))
+		agarrando.position(game.at(16,1))
 		game.addVisual(agarrando)
 	}
 }
