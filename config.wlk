@@ -35,3 +35,11 @@ object musicaFondo{
         cancion.play()
 	}
 }
+
+object enManoAuxiliar{
+
+	method enMano(agarrando){
+		agarrando.position(game.at(14,1))
+		game.addVisual(agarrando)
+	}
+}

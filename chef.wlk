@@ -34,6 +34,7 @@ object chef1 {
         if(self.buscarIngrediente() != null){
             agarrando = self.buscarIngrediente()
             self.eliminarVisual(self.buscarIngrediente())
+            enManoAuxiliar.enMano(agarrando)
             return null
         } else self.sacarItem()
         if(not self.hayCaja()){
@@ -55,15 +56,18 @@ object chef1 {
 
     method soltar() {
         if(self.buscarIsla1() and self.cercaIsla()){
-                    agarrando.position(orientacion.siguiente(position)) 
+                    agarrando.position(orientacion.siguiente(position))
+                    self.eliminarVisual(agarrando) 
                     self.agregarVisual(agarrando)
                     agarrando = null
             } else if(self.buscarIsla2() and self.cercaIsla()){
                 agarrando.position(orientacion.sigDoble(position)) 
+                self.eliminarVisual(agarrando) 
                 self.agregarVisual(agarrando)
                 agarrando = null
                 } else {
-                        agarrando.position(position) 
+                        agarrando.position(position)
+                        self.eliminarVisual(agarrando)  
                         self.agregarVisual(agarrando)
                         agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
                     }
@@ -89,11 +93,13 @@ object chef1 {
         if(self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){
             agarrando = self.buscarIngredienteEnIsla1()
             self.eliminarVisual(self.buscarIngredienteEnIsla1())
+            enManoAuxiliar.enMano(agarrando)
         }
         else{
             if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){
                 agarrando = self.buscarIngredienteEnIsla2()
                 self.eliminarVisual(self.buscarIngredienteEnIsla2())
+                enManoAuxiliar.enMano(agarrando)
             }
         }
     }

@@ -89,6 +89,8 @@ class Listos {
     method agregarse() {
         listasGlobales.objetos().add(self)
     }
+
+    method init(){}
 }
 
 class Pan inherits Listos{

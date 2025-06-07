@@ -170,7 +170,8 @@ class IslasConHornalla inherits Islas {
 class Plato {
     const property image = "plato3.png"
     var property position
-    const ingredientes = #{}
+    const property ingredientes = #{}
+    const property nombre = "Plato"
 
     method esEmplatable() = false
     method agregarIngrediente(ingrediente){ingredientes.add(ingrediente) self.removerVisual(ingrediente)} //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
@@ -196,6 +197,8 @@ class Sartenes {
             enSarten.freir()
         }
     } 
+
+    method cortar(){}
 
     method inicializar() {
         listasGlobales.objetos().add(self)
