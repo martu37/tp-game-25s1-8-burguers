@@ -13,6 +13,7 @@ object chef1 {
     var property orientacion = null
     var property agarrando = null 
     var property image = "chef1_base_abajo.png" // "chef1_base_abajo_null.png"
+    const property puedeCocinarse = false 
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
@@ -25,7 +26,7 @@ object chef1 {
 
     method cortar() {
         if (self.IngredienteEnTablaCorte() != null){
-            self.IngredienteEnTablaCorte().cortar()
+            game.onTick(2000, "cortar", {self.IngredienteEnTablaCorte().cortar() game.removeTickEvent("cortar")})
             
         }
     }
@@ -55,22 +56,31 @@ object chef1 {
     }
 
     method soltar() {
-        if(self.buscarIsla1() and self.cercaIsla()){
+        if(self.buscarIsla1() and self.cercaIsla() /*and self.buscarIngredienteEnIsla1() == null*/){
                     agarrando.position(orientacion.siguiente(position))
                     self.eliminarVisual(agarrando) 
                     self.agregarVisual(agarrando)
-                    agarrando = null
-            } else if(self.buscarIsla2() and self.cercaIsla()){
-                agarrando.position(orientacion.sigDoble(position)) 
-                self.eliminarVisual(agarrando) 
-                self.agregarVisual(agarrando)
-                agarrando = null
-                } else {
-                        agarrando.position(position)
-                        self.eliminarVisual(agarrando)  
-                        self.agregarVisual(agarrando)
-                        agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
+                    if(self.soltarSarten()){
+                        agarrando.freir()
                     }
+                    agarrando = null
+        } else if(self.buscarIsla2() and self.cercaIsla() /*and self.buscarIngredienteEnIsla2() == null*/){
+                    agarrando.position(orientacion.sigDoble(position)) 
+                    self.eliminarVisual(agarrando) 
+                    self.agregarVisual(agarrando)
+                    if(self.soltarSarten()){
+                        agarrando.freir()
+                    }
+                    agarrando = null
+        } else /*if(self.buscarIngrediente()==null)*/{
+                    agarrando.position(position)
+                    self.eliminarVisual(agarrando)  
+                    self.agregarVisual(agarrando)
+                    if(self.soltarSarten()){
+                        agarrando.freir()
+                    }
+                    agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
+        }
     } 
 
     method sacarItem() {
@@ -105,6 +115,7 @@ object chef1 {
     }
 
     //Metodos auxiliares
+    method soltarSarten() = agarrando.nombre() == "Sarten" and listasGlobales.hornallas().any({hornalla => hornalla == agarrando.position()})
     method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => (orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})) and self.cercaIsla()},{null})
     method buscarCaja() = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null}) 
     method hayCaja() = self.buscarCaja() != null

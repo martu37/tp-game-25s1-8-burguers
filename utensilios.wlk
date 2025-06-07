@@ -102,7 +102,7 @@ class Islas {
     var property position
     var property posicionesReales = []
     
-    method image() = "prueba-isla-4.png"
+    method image() = "prueba-isla-7.png"
 
     method inicializar() {
         celdasOcupadas.ocupar(position)
@@ -141,7 +141,7 @@ class IslaAbajo inherits Islas {
 class IslasConTabla inherits Islas{
     const property posicionTabla = position.up(1).right(1)
 
-    override method image() = "prueba-isla-tabla-2.png"
+    override method image() = "prueba-isla-tabla-3.png"
 
     override method inicializar() {
         super()
@@ -161,6 +161,12 @@ class IslasConHornalla inherits Islas {
         const sarten2 = new Sartenes(position = position.up(1).right(2))
         sarten1.inicializar()
         sarten2.inicializar()
+        game.whenCollideDo(sarten1, {ingr => 
+            sarten1.agregarIngrediente(ingr)
+        })
+        game.whenCollideDo(sarten2, {ingr => 
+            sarten2.agregarIngrediente(ingr)
+        })
     }
 }
 
@@ -180,29 +186,42 @@ class Plato {
 }
 
 class Sartenes {
-    const property image = "prueba-sarten-4.png"
+    const property image = "prueba-sarten-7.png"
     var property position
     var property enSarten = null
+    const property nombre = "Sarten"
 
     method esEmplatable() = false
 
-    method agregarIngrediente(ingrediente) { 
+    method agregarIngrediente(ingrediente) {
+        if(ingrediente.puedeCocinarse() and enSarten == null){ // verifica que el ingrediente se pueda cocinar y que este en la sarten
             enSarten = ingrediente
             game.removeVisual(ingrediente)
-            listasGlobales.objetos().remove(ingrediente)        
+            listasGlobales.objetos().remove(ingrediente)
+            self.enHornalla()    
+        }
     }
 
     method freir() {
-        if(enSarten.puedeCocinarse()){
-            enSarten.freir()
+        if(enSarten != null){
+            if(enSarten.puedeCocinarse()){
+                enSarten.freir()
+                enSarten.position(position.down(2))
+                game.addVisual(enSarten)
+                listasGlobales.objetos().add(enSarten)
+                enSarten = null
+            }
         }
     } 
 
     method cortar(){}
 
+    
+
     method inicializar() {
         listasGlobales.objetos().add(self)
         game.addVisual(self)
     }
-    
+    //funcion aux
+    method enHornalla() = if(listasGlobales.hornallas().any({hornalla => hornalla == position})) {self.freir()}
 }

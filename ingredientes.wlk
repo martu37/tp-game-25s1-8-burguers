@@ -155,18 +155,19 @@ class Cebolla inherits Verdura {
     override method init() {
         nombre = "Cebolla"
         super()
-        puedeCocinarse = true  // Sobreescribimos porque la cebolla sí se puede freír
+        puedeCocinarse = false  // Sobreescribimos porque la cebolla sí se puede freír
     }
     
     override method inicializarEstados() {
         estadoImagenes.put(crudo, "cebollaCruda.png")
         estadoImagenes.put(cortado, "cebollaCortada.png")
-        estadoImagenes.put(listo, "cebollaFrita.png")
+        estadoImagenes.put(listo, "cebollaCocinada.png")
     }
     
     override method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             self.cambiarEstado(cortado)
+            puedeCocinarse = true
         }
     }
     
