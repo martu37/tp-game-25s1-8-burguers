@@ -29,7 +29,7 @@ object listasGlobales {
 
 object musicaFondo{
 	method play(){
-        const cancion = game.sound("fondoOvercooked2.mp3")
+        const cancion = game.sound("fondoOvercooked.mp3")
         cancion.shouldLoop(true)
         cancion.volume(0.15)
         cancion.play()
@@ -40,6 +40,11 @@ object enManoAuxiliar{
 
 	method enMano(agarrando){
 		agarrando.position(game.at(16,1))
+		
 		game.addVisual(agarrando)
+
 	}
+
+	
 }
+

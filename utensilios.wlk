@@ -25,7 +25,7 @@ class Cajas {
 }
 
 class CajaPlato inherits Cajas {
-    override method image() = "caja_plato.jpeg"
+    override method image() = null
 
     override method generar(personaje) {
         const plato = new Plato(position = personaje.position())
