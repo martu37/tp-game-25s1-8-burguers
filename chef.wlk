@@ -12,8 +12,8 @@ object chef1 {
     var property position = game.at(4,5)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "chef1_base_izquierda_lechuga-3.png" // "chef1_base_abajo_null.png"
-    const property puedeCocinarse = false
+    var property image = "chef1_base_abajo.png" // "chef1_base_abajo_null.png"
+    const property puedeCocinarse = false 
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
