@@ -224,6 +224,17 @@ class IslaAbajo inherits Islas {
     }
 }
 
+class IslaAbajoTabla inherits IslaAbajo {
+    const property posicionTabla = position.right(1)
+
+    override method image() = "prueba-isla-abajo-tabla-1.png"
+
+    override method inicializar(){
+        super()
+        listasGlobales.tablasCortar().add(posicionTabla)
+    }
+}
+
 class IslaAbajoHornalla inherits IslaAbajo {
     const property posicionHornallas = [position,position.right(2)]
 

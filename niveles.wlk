@@ -29,7 +29,7 @@ object nivelPrueba {
         mesas.add(mesa3)
         const mesa4 = new IslasConHornalla(position = game.at(11,10))
         mesas.add(mesa4)
-        const mesa5 = new IslaAbajoHornalla(position = game.at(5,6))
+        const mesa5 = new IslaAbajoTabla(position = game.at(5,6))
         mesas.add(mesa5)
 
 
