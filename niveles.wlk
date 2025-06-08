@@ -33,7 +33,7 @@ object nivelPrueba {
 
         // Crear recetas disponibles durante el nivel
         const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
-        const receta_2 = new Receta(ingredientes = #{"Pan", "Cebolla", "Queso", "Paty"})
+        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
         // Agregar recetas disponibles al menu del nivel
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
@@ -55,10 +55,20 @@ object nivelPrueba {
         cajas.add(cajaT)
         cajas.add(cajaC)
         cajas.add(cajaQ)
+        const basurero1 = new CestoBasura(position = game.at(14, 14))
+        mesas.add(basurero1)
         self.agregarCajas()
         self.mostrarCajas()
         self.agregarMesas()
         game.addVisual(textoEnMano)
+
+        //Tirar a la basura
+        
+        
+       
+        
+        
+        
     }
 
     method inicializar(){

@@ -80,6 +80,7 @@ object chef1 {
     }
 
     method soltar() {
+
         if(self.buscarIsla1() and self.cercaIsla() /*and self.buscarIngredienteEnIsla1() == null*/){
                     agarrando.position(orientacion.siguiente(position))
                     self.eliminarVisual(agarrando) 
@@ -158,6 +159,4 @@ object chef1 {
     method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)})
     method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
     method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
-
-    
 }

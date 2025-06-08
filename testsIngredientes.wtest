@@ -54,13 +54,11 @@ describe "Test distintos ingredientes"{
 
     const tomate = new Tomate()
     const lechuga = new Lechuga()
-    const panceta = new Panceta()
     const paty = new Paty()
     
     method initialize(){
         tomate.init()
         lechuga.init()
-        panceta.init()
         paty.init()
     }
 
@@ -81,11 +79,4 @@ describe "Test distintos ingredientes"{
         assert.equals(lechuga.estadoActual(), listo)
     }
 
-    test "Panceta"{
-        assert.equals(panceta.estadoActual(), crudo)
-        panceta.freir()
-        assert.equals(panceta.estadoActual(), listo)
-        panceta.freir() // no debería cambiar nada porque ya está lista
-        assert.equals(panceta.estadoActual(), listo)
-    }
 }

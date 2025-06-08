@@ -63,7 +63,7 @@ class Verdura inherits Ingrediente {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
             //image = nombre + "_cortandose.gif"
-            game.onTick(2000, "cortar", {
+            game.onTick(2500, "cortar", {
                 self.cambiarEstado(listo)
                 game.removeTickEvent("cortar")
             })
@@ -131,6 +131,10 @@ class Paty inherits Carne {
     }
 }
 
+<<<<<<< HEAD
+=======
+
+>>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class Tomate inherits Verdura {
     override method init() {
         nombre = "tomate"
@@ -197,7 +201,7 @@ class Cebolla inherits Verdura {
     method freir() {
         if (puedeCocinarse && estadoActual == cortado) {
             sonidos.freir()
-            game.onTick(2000, "freir", {
+            game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
                 dentroDe.actImagen()
