@@ -401,16 +401,20 @@ class CestoBasura {
     
 
     method tirarBasura(objeto) { 
-        // Si el objeto es un plato, le quita todos los ingredientes
         if(self.esPlato(objeto)) {
-            objeto.ingredientes().clear()
-            objeto.actualizarImagen()
-        } else {
-            // Para otros objetos, los elimina completamente
-            game.removeVisual(objeto)
-            listasGlobales.objetos().remove(objeto)
-        }
+        objeto.ingredientes().clear()
+        objeto.actualizarImagen()
+    } else if (objeto.nombre() == "sarten") {
+        // Si es una sartén, limpia su contenido
+        objeto.enSarten(null)
+        objeto.actImagen()
+    } else {
+        // Para otros objetos, los elimina completamente
+        game.removeVisual(objeto)
+        listasGlobales.objetos().remove(objeto)
+    }
     }
     
-    method esPlato(objeto) = !objeto.esEmplatable()
+    method puedeCocinarse() = false
+    method esPlato(objeto) = objeto.nombre() == "plato"
 }

@@ -62,10 +62,10 @@ class Verdura inherits Ingrediente {
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
-            //image = nombre + "_cortandose.gif"
-            game.onTick(2500, "cortar", {
+            
+            game.onTick(2500, "cortar_" + self, {
                 self.cambiarEstado(listo)
-                game.removeTickEvent("cortar")
+                game.removeTickEvent("cortar_" + self)
             })
         }
     }
@@ -81,10 +81,16 @@ class Carne inherits Ingrediente {
     }
     
     method freir() {
-        if (puedeCocinarse && estadoActual == crudo) {
-            self.cambiarEstado(listo)
-            nombreAgarrando = "paty_cocido"
+        if (puedeCocinarse) {
             sonidos.freir()
+            game.onTick(6000, "freir", {
+                self.cambiarEstado(listo)
+                nombreAgarrando = "paty_cocido"
+                dentroDe.actImagen()
+                game.removeTickEvent("freir")
+            })
+            puedeCocinarse = false
+            
         }
     }
 }
