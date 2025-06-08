@@ -258,7 +258,49 @@ class IslaAbajoHornalla inherits IslaAbajo {
     }
 }
 
+class CodoArribaDerecha inherits Islas {
+    override method image() = "prueba-codo-arriba-derecha-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        posicionesReales = [position, position.up(1), position.right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
 
+class CodoArribaIzquierda inherits Islas {
+    override method image() = "prueba-codo-arriba-izquierda-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.left(1))
+        posicionesReales = [position, position.up(1), position.left(1)]
+        listasGlobales.islas().add(self)
+    }
+}
+
+class CodoAbajoDerecha inherits Islas {
+    override method image() = "prueba-codo-abajo-derecha-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.up(1).right(1))
+        posicionesReales = [position, position.up(1), position.up(1).right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
+
+class CodoAbajoIzquierda inherits Islas {
+    override method image() = "prueba-codo-abajo-izquierda-3.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        celdasOcupadas.ocupar(position.up(1).right(1))
+        posicionesReales = [position.right(1), position.up(1), position.up(1).right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
 
 //Fin clases islas
 
@@ -278,10 +320,12 @@ class Plato {
 
     method esEmplatable() = false
     method agregarIngrediente(ingrediente){
-        listasGlobales.objetos().remove(ingrediente)
-        ingredientes.add(ingrediente) 
-        self.removerVisual(ingrediente)
-        self.actualizarImagen()
+        if(ingrediente.estadoActual() == listo){
+            listasGlobales.objetos().remove(ingrediente)
+            ingredientes.add(ingrediente) 
+            self.removerVisual(ingrediente)
+            self.actualizarImagen()
+        }
     } //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
     method agregarse(){listasGlobales.objetos().add(self)}
     method removerVisual(ingrediente) {game.removeVisual(ingrediente)}

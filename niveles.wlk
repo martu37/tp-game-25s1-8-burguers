@@ -31,6 +31,14 @@ object nivelPrueba {
         mesas.add(mesa4)
         const mesa5 = new IslaAbajoTabla(position = game.at(5,6))
         mesas.add(mesa5)
+        const codo1 = new CodoAbajoDerecha(position = game.at(12,7))
+        const codo2 = new CodoArribaDerecha(position = game.at(12, 5))
+        const codo3 = new CodoArribaIzquierda(position = game.at(14,5))
+        const codo4 = new CodoAbajoIzquierda(position = game.at(14,7))
+        mesas.add(codo1)
+        mesas.add(codo2)
+        mesas.add(codo3)
+        mesas.add(codo4)
 
 
         // Crear recetas disponibles durante el nivel

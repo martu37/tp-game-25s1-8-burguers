@@ -96,6 +96,7 @@ class Listos {
     const property puedeCortarse = false
     var property esEmplatable = true
     var property position = null
+    const property estadoActual = listo 
 
     method agregarse() {
         listasGlobales.objetos().add(self)
@@ -108,6 +109,7 @@ class Pan inherits Listos{
     var property nombre = "pan"
     var property image = "pan-3.png"
     var property nombreAgarrando = "pan"
+    
 }
 
 class Queso inherits Listos{
