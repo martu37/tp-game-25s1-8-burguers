@@ -5,7 +5,7 @@ object sonidos{
     }
 
     method freir(){
-        game.sound("frituraEffect").play()
+        game.sound("frituraEffect.mp3").play()
     }
 
     
