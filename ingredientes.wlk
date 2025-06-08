@@ -81,10 +81,16 @@ class Carne inherits Ingrediente {
     }
     
     method freir() {
-        if (puedeCocinarse && estadoActual == crudo) {
-            self.cambiarEstado(listo)
-            nombreAgarrando = "paty_cocido"
+        if (puedeCocinarse) {
             sonidos.freir()
+            game.onTick(6000, "freir", {
+                self.cambiarEstado(listo)
+                nombreAgarrando = "paty_cocido"
+                dentroDe.actImagen()
+                game.removeTickEvent("freir")
+            })
+            puedeCocinarse = false
+            
         }
     }
 }
