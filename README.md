@@ -3,9 +3,9 @@
 
 ## Equipo de desarrollo
 
-- Persona
-- Cetáceos
-- etc.
+- Martina Cornejo
+- Emanuel Fiorelli
+- Bruno Coria
 
 ## Capturas
 

@@ -25,10 +25,12 @@ object nivelPrueba {
         mesas.add(mesa1)
         const mesa2 = new IslasConTabla(position = game.at(5, 10))
         mesas.add(mesa2)
-        const mesa3 = new IslaCostado(position = game.at(4, 8))
+        const mesa3 = new IslaCostadoHornalla(position = game.at(4, 8))
         mesas.add(mesa3)
         const mesa4 = new IslasConHornalla(position = game.at(11,10))
         mesas.add(mesa4)
+        const mesa5 = new IslaAbajoTabla(position = game.at(5,6))
+        mesas.add(mesa5)
 
 
         // Crear recetas disponibles durante el nivel
@@ -39,9 +41,9 @@ object nivelPrueba {
         menu.agregarRecetas(receta_2)
         // Agregar spawns de ingredientes
         const cajaPan = new CajaPan(position = game.at(8,15))
-        const pilaPlato1 = new CajaPlato(position = game.at(9,17))
-        const pilaPlato2 = new CajaPlato(position = game.at(15,17))
-        const pilaPlato3 = new CajaPlato(position = game.at(3,4))
+        const pilaPlato1 = new CajaPlato(position = game.at(9,18))
+        const pilaPlato2 = new CajaPlato(position = game.at(15,18))
+        const pilaPlato3 = new CajaPlato(position = game.at(3,3))
         const cajaL = new CajaLechuga(position = game.at(11,15))
         const cajaT = new CajaTomate(position=game.at(12,15))
         const cajaC = new CajaCebolla(position=game.at(13,15))
@@ -76,6 +78,10 @@ object nivelPrueba {
     method inicializar(){
         config.configurarTeclas()
         game.addVisual(chef1)
+
+        //hacer que las mesas del fondo tengan colisiones y sean "usables"
+        const mesaFondo = new IslasFondo(position = game.at(1, 3))
+        mesaFondo.inicializar()
     }
 
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
