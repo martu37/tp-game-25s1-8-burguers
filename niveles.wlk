@@ -58,6 +58,7 @@ object nivelPrueba {
         self.agregarCajas()
         self.mostrarCajas()
         self.agregarMesas()
+        game.addVisual(textoEnMano)
     }
 
     method inicializar(){

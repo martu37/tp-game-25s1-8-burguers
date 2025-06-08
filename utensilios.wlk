@@ -182,6 +182,8 @@ class Plato {
 
     method ingredientesNombres() = ingredientes.map({ing => ing.nombre()}) 
 
+    method nombresEnPlato() = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
+
     method esEmplatable() = false
     method agregarIngrediente(ingrediente){
         listasGlobales.objetos().remove(ingrediente)
