@@ -20,8 +20,20 @@ object chef1 {
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
             position = direccion.siguiente(position) // Cambia la posicion
         }
-        image = "chef1_" + direccion.orientacion() + "_" + self.checkAgarrando() + ".png" // Cambia la imagen por otra con la nueva orientacion
         orientacion = direccion
+        self.actImagen()
+    }
+
+    method actImagen() {image = "chef1_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}// Cambia la imagen por otra con la nueva orientacion
+
+    method checkAgarrando() { 
+        if(agarrando == null){
+            return agarrando
+        } else if(agarrando.nombre() != "sarten") {
+                return agarrando.nombreAgarrando()
+            } else{
+                return agarrando.nombreAgarrando()
+            }
     }
 
     method cortar() {
@@ -36,11 +48,13 @@ object chef1 {
             agarrando = self.buscarIngrediente()
             self.eliminarVisual(self.buscarIngrediente())
             enManoAuxiliar.enMano(agarrando)
+            self.actImagen()
             return null
         } else self.sacarItem()
         if(not self.hayCaja()){
             self.agarrarDeIsla()
         }
+        self.actImagen()
     }
 
     method agarrarConPlato() {
@@ -62,6 +76,7 @@ object chef1 {
                 } else{
                         self.soltar()
                     }
+        self.actImagen()
     }
 
     method soltar() {
@@ -94,6 +109,7 @@ object chef1 {
                     }
                     agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
         }
+        self.actImagen()
     } 
 
     method sacarItem() {
@@ -125,11 +141,11 @@ object chef1 {
                 enManoAuxiliar.enMano(agarrando)
             }
         }
+        self.actImagen()
     }
 
     //Metodos auxiliares
-    method checkAgarrando() = if(agarrando == null){agarrando} else {agarrando.nombre()}
-    method soltarSarten() = agarrando.nombre() == "Sarten" and listasGlobales.hornallas().any({hornalla => hornalla == agarrando.position()})
+    method soltarSarten() = agarrando.nombre() == "sarten" and listasGlobales.hornallas().any({hornalla => hornalla == agarrando.position()})
     method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => (orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})) and self.cercaIsla()},{null})
     method buscarCaja() = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null}) 
     method hayCaja() = self.buscarCaja() != null
