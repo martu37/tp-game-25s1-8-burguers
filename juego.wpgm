@@ -10,7 +10,7 @@ program Burgers{
     game.title("8-Burgers")
     game.height(20)
     game.width(20)
-    game.boardGround("prueba-fondo-10.jpg") //cuadricula.jpg
+    game.boardGround("prueba-fondo-11.jpg") //cuadricula.jpg
   
     
     musicaFondo.play()

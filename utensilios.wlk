@@ -62,14 +62,6 @@ class CajaPaty inherits Cajas {
     }
 }
 
-class CajaPanceta inherits Cajas {
-    override method image() = "caja_panceta.jpeg"
-
-    override method generar(personaje){
-        ingrediente = new Panceta(position = personaje.position())
-        super(personaje)
-    }  
-}
 
 class CajaTomate inherits Cajas {
     override method image() = "caja_tomate.jpeg"
@@ -244,4 +236,31 @@ class Sartenes {
     }
     //funcion aux
     method enHornalla() = if(listasGlobales.hornallas().any({hornalla => hornalla == position})) {self.freir()}
+}
+
+class CestoBasura {
+    const property image = "basurero.png" // Falta imagen
+    const property position // Despues se puede cambiar a Var
+    const property posicionesReales = #{position}
+
+    method inicializar() {
+        celdasOcupadas.ocupar(position)
+        listasGlobales.islas().add(self)
+        game.onCollideDo(self, {aux => self.tirarBasura(aux)})
+    }
+    
+
+    method tirarBasura(objeto) { 
+        // Si el objeto es un plato, le quita todos los ingredientes
+        if(self.esPlato(objeto)) {
+            objeto.ingredientes().clear()
+            objeto.actualizarImagen()
+        } else {
+            // Para otros objetos, los elimina completamente
+            game.removeVisual(objeto)
+            listasGlobales.objetos().remove(objeto)
+        }
+    }
+    
+    method esPlato(objeto) = !objeto.esEmplatable()
 }
