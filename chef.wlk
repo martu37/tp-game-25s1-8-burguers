@@ -12,7 +12,7 @@ object chef1 {
     var property position = game.at(4,5)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "chef1_base_izquierda_lechuga-3.png" // "chef1_base_abajo_null.png"
+    var property image = "chef1_base_abajo.png" // "chef1_base_abajo_null.png"
     const property puedeCocinarse = false 
 
     // Metodo para cambiar la posicion del personaje
@@ -46,9 +46,9 @@ object chef1 {
     method agarrarConPlato() {
         if(self.buscarIngrediente() != null){
             if(self.buscarIngrediente().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngrediente())}
-        } else if (self.buscarIngredienteEnIsla1() != null){
+        } else if (self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){
                 if(self.buscarIngredienteEnIsla1().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())}
-            } else if(self.buscarIngredienteEnIsla2() != null){
+            } else if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){
                     if(self.buscarIngredienteEnIsla2().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())}
                 } else{
                         self.soltar()
