@@ -31,8 +31,8 @@ object listasGlobales {
 
 object musicaFondo{
 	method play(){
-        const cancion = game.sound("fondoOvercooked.mp3")
-        cancion.shouldLoop(true)
+        const cancion = game.sound("overcookednivel146.wav")
+        cancion.shouldLoop(false)
         cancion.volume(0.15)
         cancion.play()
 	}
@@ -62,4 +62,47 @@ object textoEnMano{
 	}
 	
 	var property text = " "
+}
+
+object contador {
+        const digito_1 = new digito(position=game.at(1,1))
+        const digito_2 = new digito_dinamico(position=game.at(2,1))
+        const digito_3 = new digito_dinamico(position=game.at(3,1))
+        const digito_4 = new digito_dinamico(position=game.at(4,1))
+
+        method inicializar() {
+            game.addVisual(digito_1)
+            game.addVisual(digito_2)
+            game.addVisual(digito_3)
+            game.addVisual(digito_4)
+            self.iniciar()
+        }
+
+    var property cantidad = 108
+    method aumentar(){cantidad -= 1}
+
+    method minutos() = self.dividir_y_truncar(cantidad, 60)
+    method segundos_unidad() = cantidad%10
+    method segundos_decenas() = self.dividir_y_truncar(cantidad, 10) % 6
+
+
+    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
+    method iniciar() {game.onTick(1000, "aumentar cantidad", {
+        self.aumentar()
+        digito_4.cambiarImagen(self.segundos_unidad())
+        digito_3.cambiarImagen(self.segundos_decenas())
+        digito_2.cambiarImagen(self.minutos())
+    })}
+
+
+}
+
+class digito {
+    const property position
+    var property image = "cero_1.png"
+}
+
+class digito_dinamico inherits digito {
+    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
+    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
 }

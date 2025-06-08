@@ -38,14 +38,15 @@ object nivelPrueba {
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
         // Agregar spawns de ingredientes
-        const cajaPan = new CajaPan(position = game.at(5,14))
+        const cajaPan = new CajaPan(position = game.at(8,15))
         const pilaPlato1 = new CajaPlato(position = game.at(9,17))
         const pilaPlato2 = new CajaPlato(position = game.at(15,17))
         const pilaPlato3 = new CajaPlato(position = game.at(3,4))
-        const cajaL = new CajaLechuga(position = game.at(17,7))
-        const cajaT = new CajaTomate(position=game.at(17,9))
-        const cajaC = new CajaCebolla(position=game.at(17,11))
-        const cajaQ = new CajaQueso(position=game.at(17,6))
+        const cajaL = new CajaLechuga(position = game.at(11,15))
+        const cajaT = new CajaTomate(position=game.at(12,15))
+        const cajaC = new CajaCebolla(position=game.at(13,15))
+        const cajaQ = new CajaQueso(position=game.at(14,15))
+        const cajaP = new CajaPaty(position=game.at(10, 15))
         // Mostrar cajas
         cajas.add(pilaPlato1)
         cajas.add(pilaPlato2)
@@ -55,14 +56,15 @@ object nivelPrueba {
         cajas.add(cajaT)
         cajas.add(cajaC)
         cajas.add(cajaQ)
-        const basurero1 = new CestoBasura(position = game.at(14, 14))
+        cajas.add(cajaP)
+        const basurero1 = new CestoBasura(position = game.at(4, 7))
         mesas.add(basurero1)
         self.agregarCajas()
         self.mostrarCajas()
         self.agregarMesas()
         game.addVisual(textoEnMano)
 
-        //Tirar a la basura
+        contador.inicializar()
         
         
        
