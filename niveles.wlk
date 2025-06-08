@@ -38,11 +38,11 @@ object nivelPrueba {
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
         // Agregar spawns de ingredientes
-        const cajaPan = new CajaPan(position = game.at(18,3))
-        const cajaPlato = new CajaPlato(position = game.at(18,5))
-        const cajaL = new CajaLechuga(position = game.at(18,7))
-        const cajaT = new CajaTomate(position=game.at(18,9))
-        const cajaC = new CajaCebolla(position=game.at(18,11))
+        const cajaPan = new CajaPan(position = game.at(15,6))
+        const cajaPlato = new CajaPlato(position = game.at(15,4))
+        const cajaL = new CajaLechuga(position = game.at(15,7))
+        const cajaT = new CajaTomate(position=game.at(15,9))
+        const cajaC = new CajaCebolla(position=game.at(15,11))
         // Mostrar cajas
         cajas.add(cajaPlato)
         cajas.add(cajaPan)
