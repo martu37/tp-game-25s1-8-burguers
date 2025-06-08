@@ -1,3 +1,4 @@
+import chef.*
 // Clases de ingredientes y sus estados
 import config.*
 import sonidos.*
@@ -17,6 +18,9 @@ class Ingrediente {
     var property estadoActual = null
     var property image = null
     const property esEmplatable = true
+    //nuevo
+    var property nombreAgarrando = null // se usa para poder actualizar el chef agarrando cosas, y las sartenes
+    var property dentroDe = null // se usa para saber dentro de que sarten o plato esta el ingrediente. 
     
     method init() {
         self.inicializarEstados()
@@ -79,12 +83,14 @@ class Carne inherits Ingrediente {
     method freir() {
         if (puedeCocinarse && estadoActual == crudo) {
             self.cambiarEstado(listo)
+            nombreAgarrando = "paty_cocido"
             sonidos.freir()
         }
     }
 }
 
 class Listos {
+     // se usa para poder actualizar el chef agarrando cosas, y las sartenes
     var property estado = listo
     const property puedeCocinarse = false
     const property puedeCortarse = false
@@ -101,16 +107,21 @@ class Listos {
 class Pan inherits Listos{
     var property nombre = "pan"
     var property image = "pan-3.png"
+    var property nombreAgarrando = "pan"
 }
 
 class Queso inherits Listos{
     var property nombre = "queso"
     var property image = "queso.png"
+    var property nombreAgarrando = "queso"
 }
 
 class Paty inherits Carne {
+    
+
     override method init() {
         nombre = "paty"
+        nombreAgarrando = "paty_crudo"
         super()
     }
     
@@ -120,22 +131,16 @@ class Paty inherits Carne {
     }
 }
 
-class Panceta inherits Carne{
-    override method init() {
-        nombre = "panceta"
-        super()
-    }
-    
-    override method inicializarEstados() {
-        estadoImagenes.put(crudo, "pancetaCruda.png")
-        estadoImagenes.put(listo, "pancetCocinada.png")
-    }
-}
-
 class Tomate inherits Verdura {
     override method init() {
         nombre = "tomate"
+        nombreAgarrando = "tomate"
         super()
+    }
+
+    override method cortar(){
+        super()
+        nombreAgarrando = "tomate_cortado"
     }
     
     override method inicializarEstados() {
@@ -147,6 +152,7 @@ class Tomate inherits Verdura {
 class Lechuga inherits Verdura{
     override method init(){
         nombre = "lechuga"
+        nombreAgarrando = "lechuga"
         super()
     }
 
@@ -154,18 +160,24 @@ class Lechuga inherits Verdura{
         estadoImagenes.put(crudo, "lechugaCruda-1.png")
         estadoImagenes.put(listo, "lechugaCortada-1.png")
     }
+
+    override method cortar() {
+        super()
+        nombreAgarrando = "lechuga_cortada"
+    }
 }
 
 class Cebolla inherits Verdura {
     override method init() {
         nombre = "cebolla"
+        nombreAgarrando = "cebolla"
         super()
         puedeCocinarse = false  // Sobreescribimos porque la cebolla sí se puede freír
     }
     
     override method inicializarEstados() {
-        estadoImagenes.put(crudo, "cebollaCruda.png")
-        estadoImagenes.put(cortado, "cebollaCortada.png")
+        estadoImagenes.put(crudo, "cebollaCruda-1.png")
+        estadoImagenes.put(cortado, "cebollaCortada-1.png")
         estadoImagenes.put(listo, "cebollaCocinada.png")
     }
     
@@ -174,6 +186,7 @@ class Cebolla inherits Verdura {
             sonidos.cortar()
             game.onTick(2000, "cortar", {
                 self.cambiarEstado(cortado)
+                nombreAgarrando = "cebolla_crudo"
                 game.removeTickEvent("cortar")
             })
             puedeCocinarse = true
@@ -186,6 +199,8 @@ class Cebolla inherits Verdura {
             sonidos.freir()
             game.onTick(2000, "freir", {
                 self.cambiarEstado(listo)
+                nombreAgarrando = "cebolla_cocido"
+                dentroDe.actImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false

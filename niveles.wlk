@@ -42,7 +42,7 @@ object nivelPrueba {
         const pilaPlato1 = new CajaPlato(position = game.at(9,17))
         const pilaPlato2 = new CajaPlato(position = game.at(15,17))
         const pilaPlato3 = new CajaPlato(position = game.at(3,4))
-        const cajaL = new CajaLechuga(position = game.at(17,7))
+        const cajaL = new CajaPaty(position = game.at(17,7))
         const cajaT = new CajaTomate(position=game.at(17,9))
         const cajaC = new CajaCebolla(position=game.at(17,11))
         const cajaQ = new CajaQueso(position=game.at(17,6))

@@ -1,3 +1,4 @@
+import chef.*
 import config.*
 // Sartén, islas, cajas, tabla, plato, mostrador
 import wollok.game.*
@@ -60,15 +61,6 @@ class CajaPaty inherits Cajas {
         ingrediente = new Paty(position = personaje.position())
         super(personaje)
     }
-}
-
-class CajaPanceta inherits Cajas {
-    override method image() = "caja_panceta.jpeg"
-
-    override method generar(personaje){
-        ingrediente = new Panceta(position = personaje.position())
-        super(personaje)
-    }  
 }
 
 class CajaTomate inherits Cajas {
@@ -180,6 +172,8 @@ class Plato {
     const property nombre = "plato"
     const property ordenIngredientes = ["pan", "paty", "queso", "lechuga", "tomate", "cebolla"]
 
+    const property nombreAgarrando = "plato" //se usa para las actualizaciones de imagen del chef 
+
     method ingredientesNombres() = ingredientes.map({ing => ing.nombre()}) 
 
     method nombresEnPlato() = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
@@ -206,30 +200,36 @@ class Plato {
 }
 
 class Sartenes {
-    const property image = "prueba-sarten-7.png"
+    var property image = "sarten_null.png"
     var property position
     var property enSarten = null
     const property nombre = "sarten"
+    
+    method nombreAgarrando() = "sarten_" + self.checkEnSarten()
+
+    method checkEnSarten() = if(enSarten == null){enSarten} else {enSarten.nombreAgarrando()} 
 
     method esEmplatable() = false
 
     method agregarIngrediente(ingrediente) {
         if(ingrediente.puedeCocinarse() and enSarten == null){ // verifica que el ingrediente se pueda cocinar y que este en la sarten
             enSarten = ingrediente
+            ingrediente.dentroDe(self)
             game.removeVisual(ingrediente)
             listasGlobales.objetos().remove(ingrediente)
+            self.actImagen()
+            chef1.actImagen()
             self.enHornalla()    
         }
     }
+
+    method actImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
+    
 
     method freir() {
         if(enSarten != null){
             if(enSarten.puedeCocinarse()){
                 enSarten.freir()
-                enSarten.position(position.down(2))
-                game.addVisual(enSarten)
-                listasGlobales.objetos().add(enSarten)
-                enSarten = null
             }
         }
     } 
