@@ -63,10 +63,6 @@ class CajaPaty inherits Cajas {
     }
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class CajaTomate inherits Cajas {
     override method image() = "caja_tomate.jpeg"
     

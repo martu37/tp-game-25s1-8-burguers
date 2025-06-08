@@ -131,10 +131,6 @@ class Paty inherits Carne {
     }
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class Tomate inherits Verdura {
     override method init() {
         nombre = "tomate"

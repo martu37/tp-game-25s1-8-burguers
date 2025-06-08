@@ -79,7 +79,13 @@ object contador {
         }
 
     var property cantidad = 108
-    method aumentar(){cantidad -= 1}
+    method aumentar(){
+        cantidad -= 1
+        if (cantidad <= 0) {
+            cantidad = 0  // Asegurarnos que no muestre números negativos
+            game.stop()
+        }
+    }
 
     method minutos() = self.dividir_y_truncar(cantidad, 60)
     method segundos_unidad() = cantidad%10
