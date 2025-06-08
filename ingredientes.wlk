@@ -62,10 +62,10 @@ class Verdura inherits Ingrediente {
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
-            //image = nombre + "_cortandose.gif"
-            game.onTick(2500, "cortar", {
+            
+            game.onTick(2500, "cortar_" + self, {
                 self.cambiarEstado(listo)
-                game.removeTickEvent("cortar")
+                game.removeTickEvent("cortar_" + self)
             })
         }
     }

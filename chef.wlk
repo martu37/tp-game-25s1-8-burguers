@@ -14,14 +14,18 @@ object chef1 {
     var property agarrando = null 
     var property image = "chef1_abajo_null.png" // "chef1_base_abajo_null.png"
     const property puedeCocinarse = false 
+    var property estaCortando = false
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
-        if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
+        if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position)) and !estaCortando){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
             position = direccion.siguiente(position) // Cambia la posicion
         }
-        orientacion = direccion
-        self.actImagen()
+        //if(!estaCortando){                // Si se descomenta ya no da vueltas mientras corta
+            orientacion = direccion
+            self.actImagen()
+        //}
+        
     }
 
     method actImagen() {image = "chef1_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}// Cambia la imagen por otra con la nueva orientacion
@@ -37,9 +41,15 @@ object chef1 {
     }
 
     method cortar() {
-        if (self.IngredienteEnTablaCorte() != null){
+        if (self.IngredienteEnTablaCorte() != null && !estaCortando) {
+            estaCortando = true
             self.IngredienteEnTablaCorte().cortar()
             
+            // Temporizador para liberar al chef después de 3 segundos
+            game.onTick(3000, "liberarChef", {
+                estaCortando = false
+                game.removeTickEvent("liberarChef")
+            })
         }
     }
 
