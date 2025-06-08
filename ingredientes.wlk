@@ -79,6 +79,7 @@ class Carne inherits Ingrediente {
     method freir() {
         if (puedeCocinarse && estadoActual == crudo) {
             self.cambiarEstado(listo)
+            sonidos.freir()
         }
     }
 }

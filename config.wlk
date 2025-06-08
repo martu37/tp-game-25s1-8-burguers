@@ -1,6 +1,8 @@
 import chef.*
 import colisiones.*
 import niveles.*
+import utensilios.*
+import wollok.game.*
 
 object config {
 
@@ -40,11 +42,24 @@ object enManoAuxiliar{
 
 	method enMano(agarrando){
 		agarrando.position(game.at(16,1))
-		
 		game.addVisual(agarrando)
+		textoEnMano.actualizarTexto(agarrando)
 
 	}
-
-	
+		
 }
+object textoEnMano{
+	method position() = game.at(16,0)
+	method textColor() = "#ffffff00"
 
+	method actualizarTexto(receptor){
+		
+		if(receptor.nombre() == "plato" and !receptor.nombresEnPlato().isEmpty()){
+			text = "plato, " + receptor.nombresEnPlato().join(", ")
+		}else{
+		text = receptor.nombre()
+		}
+	}
+	
+	var property text = " "
+}

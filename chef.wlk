@@ -45,11 +45,20 @@ object chef1 {
 
     method agarrarConPlato() {
         if(self.buscarIngrediente() != null){
-            if(self.buscarIngrediente().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngrediente())}
-        } else if (self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){
-                if(self.buscarIngredienteEnIsla1().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())}
-            } else if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){
-                    if(self.buscarIngredienteEnIsla2().esEmplatable()){agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())}
+            if(self.buscarIngrediente().esEmplatable()){
+                agarrando.agregarIngrediente(self.buscarIngrediente())
+                textoEnMano.actualizarTexto(agarrando)
+                }
+        } else if (self.buscarIngredienteEnIsla1() != null){
+                if(self.buscarIngredienteEnIsla1().esEmplatable()){
+                    agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())
+                    textoEnMano.actualizarTexto(agarrando)
+                    }
+            } else if(self.buscarIngredienteEnIsla2() != null){
+                    if(self.buscarIngredienteEnIsla2().esEmplatable()){
+                        agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())
+                        textoEnMano.actualizarTexto(agarrando)
+                        }
                 } else{
                         self.soltar()
                     }
@@ -59,6 +68,7 @@ object chef1 {
         if(self.buscarIsla1() and self.cercaIsla() /*and self.buscarIngredienteEnIsla1() == null*/){
                     agarrando.position(orientacion.siguiente(position))
                     self.eliminarVisual(agarrando) 
+                    textoEnMano.text(" ")
                     self.agregarVisual(agarrando)
                     if(self.soltarSarten()){
                         agarrando.freir()
@@ -67,6 +77,7 @@ object chef1 {
         } else if(self.buscarIsla2() and self.cercaIsla() /*and self.buscarIngredienteEnIsla2() == null*/){
                     agarrando.position(orientacion.sigDoble(position)) 
                     self.eliminarVisual(agarrando) 
+                    textoEnMano.text(" ")
                     self.agregarVisual(agarrando)
                     if(self.soltarSarten()){
                         agarrando.freir()
@@ -74,7 +85,8 @@ object chef1 {
                     agarrando = null
         } else /*if(self.buscarIngrediente()==null)*/{
                     agarrando.position(position)
-                    self.eliminarVisual(agarrando)  
+                    self.eliminarVisual(agarrando)
+                    textoEnMano.text(" ")  
                     self.agregarVisual(agarrando)
                     if(self.soltarSarten()){
                         agarrando.freir()

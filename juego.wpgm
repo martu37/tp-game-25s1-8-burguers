@@ -12,6 +12,7 @@ program Burgers{
     game.width(20)
     game.boardGround("prueba-fondo-10.jpg") //cuadricula.jpg
   
+    
     musicaFondo.play()
     nivelPrueba.iniciar() //Agrega los chefs y sus respectiva distrubucion de teclas
     nivelPrueba.inicializar() //instancia las diferentes clases de elementos que hay en el escenario y las agrega a las listas
