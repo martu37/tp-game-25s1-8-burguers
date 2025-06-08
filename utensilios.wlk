@@ -201,7 +201,7 @@ class Sartenes {
     const property image = "prueba-sarten-7.png"
     var property position
     var property enSarten = null
-    const property nombre = "Sarten"
+    const property nombre = "sarten"
 
     method esEmplatable() = false
 
