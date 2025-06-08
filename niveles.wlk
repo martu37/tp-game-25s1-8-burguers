@@ -39,9 +39,9 @@ object nivelPrueba {
         menu.agregarRecetas(receta_2)
         // Agregar spawns de ingredientes
         const cajaPan = new CajaPan(position = game.at(8,15))
-        const pilaPlato1 = new CajaPlato(position = game.at(9,17))
-        const pilaPlato2 = new CajaPlato(position = game.at(15,17))
-        const pilaPlato3 = new CajaPlato(position = game.at(3,4))
+        const pilaPlato1 = new CajaPlato(position = game.at(9,18))
+        const pilaPlato2 = new CajaPlato(position = game.at(15,18))
+        const pilaPlato3 = new CajaPlato(position = game.at(3,3))
         const cajaL = new CajaLechuga(position = game.at(11,15))
         const cajaT = new CajaTomate(position=game.at(12,15))
         const cajaC = new CajaCebolla(position=game.at(13,15))
@@ -76,6 +76,10 @@ object nivelPrueba {
     method inicializar(){
         config.configurarTeclas()
         game.addVisual(chef1)
+
+        //hacer que las mesas del fondo tengan colisiones y sean "usables"
+        const mesaFondo = new IslasFondo(position = game.at(1, 3))
+        mesaFondo.inicializar()
     }
 
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}

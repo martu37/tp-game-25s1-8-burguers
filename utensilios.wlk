@@ -63,10 +63,6 @@ class CajaPaty inherits Cajas {
     }
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class CajaTomate inherits Cajas {
     override method image() = "caja_tomate.jpeg"
     
@@ -112,8 +108,40 @@ class Islas {
     }
 }
 
+class IslasFondo inherits Islas {
+    override method image() = null
+    //position = game.at(1, 3)
+    const posicionesY = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15] //Posicione en Y (-1) donde voy a tener la mesa incrustada en el fondo
+    const posicionesX = [1,2,3,4,5,6,7,8,9,10,11,12,13,14,15,16] //Posicione en X (-2) donde voy a tener la mesa incrustada en el fondo
+    override method inicializar(){
+        celdasOcupadas.ocupar(position) //ocupo donde nace, siempre debe ser (1,3)
+        self.ocuparColumna() // ocupo la columna izquierda de mesadas
+        self.ocuparFila() // Ocupo la fila de abajo de mesadas
+        position = game.at(18,3) //Me muevo abajo a la derecha
+        celdasOcupadas.ocupar(position) // ocupo esa posicion
+        self.ocuparColumna() // Ocupo la columna derecha de islas
+        position = game.at(1,18) // me muevo arriba a la izquierda
+        self.ocuparFila() // ocupo la fila de arriba de mesadas
+        listasGlobales.islas().add(self) // paso la isla del fondo a la lista donde se encuentran todas las islas del juego
+    }
+
+    method ocuparFila() {
+        posicionesX.forEach({pos => 
+        celdasOcupadas.ocupar(position.right(pos))
+        posicionesReales.add(position.right(pos))
+        }) // Recorro toda la lista de posiciones en X, ocupando las celdas, y agregandolas a las posicionesReales de islas
+    }
+
+    method ocuparColumna() {
+        posicionesY.forEach({pos =>
+        celdasOcupadas.ocupar(position.up(pos))
+        posicionesReales.add(position.up(pos))
+        }) // Recorro toda la lista de posiciones en Y, ocupando las celdas, y agregandolas a las posicionesReales de islas
+    }
+}
+
 class IslaCostado inherits Islas {
-    override method image() = "prueba-isla-izquierda-2.png"
+    override method image() = "prueba-isla-izquierda-3.png"
 
     override method inicializar() {
         celdasOcupadas.ocupar(position)

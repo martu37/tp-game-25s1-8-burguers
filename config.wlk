@@ -20,7 +20,7 @@ object listasGlobales {
     const property objetos = []
 	const property islas = []
     const property cajas = []
-	const property tablasCortar = []
+	const property tablasCortar = [game.at(1,11),game.at(18, 16)]
 	const property hornallas = []
 
     /*method inicializarColisiones() {
@@ -65,10 +65,10 @@ object textoEnMano{
 }
 
 object contador {
-        const digito_1 = new digito(position=game.at(1,1))
-        const digito_2 = new digito_dinamico(position=game.at(2,1))
-        const digito_3 = new digito_dinamico(position=game.at(3,1))
-        const digito_4 = new digito_dinamico(position=game.at(4,1))
+        const digito_1 = new Digito(position=game.at(1,1))
+        const digito_2 = new Digito_dinamico(position=game.at(2,1))
+        const digito_3 = new Digito_dinamico(position=game.at(3,1))
+        const digito_4 = new Digito_dinamico(position=game.at(4,1))
 
         method inicializar() {
             game.addVisual(digito_1)
@@ -97,12 +97,12 @@ object contador {
 
 }
 
-class digito {
+class Digito {
     const property position
     var property image = "cero_1.png"
 }
 
-class digito_dinamico inherits digito {
+class Digito_dinamico inherits Digito {
     const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
     method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
 }
