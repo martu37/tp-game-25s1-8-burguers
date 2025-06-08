@@ -12,7 +12,7 @@ object chef1 {
     var property position = game.at(4,5)
     var property orientacion = null
     var property agarrando = null 
-    var property image = "chef1_base_abajo.png" // "chef1_base_abajo_null.png"
+    var property image = "chef1_abajo_null.png" // "chef1_base_abajo_null.png"
     const property puedeCocinarse = false 
 
     // Metodo para cambiar la posicion del personaje
@@ -20,7 +20,7 @@ object chef1 {
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position))){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
             position = direccion.siguiente(position) // Cambia la posicion
         }
-        image = "chef1_base_" + direccion.orientacion() + /*"_" + agarrando +*/ ".png" // Cambia la imagen por otra con la nueva orientacion
+        image = "chef1_" + direccion.orientacion() + "_" + self.checkAgarrando() + ".png" // Cambia la imagen por otra con la nueva orientacion
         orientacion = direccion
     }
 
@@ -115,6 +115,7 @@ object chef1 {
     }
 
     //Metodos auxiliares
+    method checkAgarrando() = if(agarrando == null){agarrando} else {agarrando.nombre()}
     method soltarSarten() = agarrando.nombre() == "Sarten" and listasGlobales.hornallas().any({hornalla => hornalla == agarrando.position()})
     method IngredienteEnTablaCorte() = listasGlobales.objetos().findOrElse({vegetal => (orientacion.siguiente(position).distance(vegetal.position()) <= 1 and listasGlobales.tablasCortar().any({tabla => tabla == vegetal.position()})) and self.cercaIsla()},{null})
     method buscarCaja() = listasGlobales.cajas().findOrElse({box => position.distance(box.position()) <= 1},{null}) 
