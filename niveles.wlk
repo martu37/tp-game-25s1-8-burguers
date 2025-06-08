@@ -25,10 +25,12 @@ object nivelPrueba {
         mesas.add(mesa1)
         const mesa2 = new IslasConTabla(position = game.at(5, 10))
         mesas.add(mesa2)
-        const mesa3 = new IslaCostado(position = game.at(4, 8))
+        const mesa3 = new IslaCostadoHornalla(position = game.at(4, 8))
         mesas.add(mesa3)
         const mesa4 = new IslasConHornalla(position = game.at(11,10))
         mesas.add(mesa4)
+        const mesa5 = new IslaAbajoHornalla(position = game.at(5,6))
+        mesas.add(mesa5)
 
 
         // Crear recetas disponibles durante el nivel

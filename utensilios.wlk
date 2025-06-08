@@ -140,7 +140,39 @@ class IslasFondo inherits Islas {
     }
 }
 
-class IslaCostado inherits Islas {
+class IslasConTabla inherits Islas{
+    const property posicionTabla = position.up(1).right(1)
+
+    override method image() = "prueba-isla-tabla-3.png"
+
+    override method inicializar() {
+        super()
+        listasGlobales.tablasCortar().add(posicionTabla)
+    }
+}
+
+class IslasConHornalla inherits Islas {
+    const property posicionHornallas = [position.up(1),position.up(1).right(2)] 
+
+    override method image() = "prueba-isla-hornalla-1.png"
+
+    override method inicializar() {
+        super()
+        posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
+        const sarten1 = new Sartenes(position = posicionHornallas.get(0))
+        const sarten2 = new Sartenes(position = posicionHornallas.get(1))
+        sarten1.inicializar()
+        sarten2.inicializar()
+        game.whenCollideDo(sarten1, {ingr => 
+            sarten1.agregarIngrediente(ingr)
+        })
+        game.whenCollideDo(sarten2, {ingr => 
+            sarten2.agregarIngrediente(ingr)
+        })
+    }
+}
+
+class IslaCostado inherits Islas { //otra forma de crear una isla, en esta ocación son 4 celdas de largo, donde 3 son "reales" y 1 "relieve"
     override method image() = "prueba-isla-izquierda-3.png"
 
     override method inicializar() {
@@ -153,36 +185,57 @@ class IslaCostado inherits Islas {
     }
 }
 
-class IslaAbajo inherits Islas {
-    //override method image() = "prueba-isla-abajo.png"
+class IslaCostadoTabla inherits IslaCostado { // fundiona igual que una isla de costado, solo que con una tabla en el medio
+    const property posicionTabla = position.up(2)
 
-    override method inicializar() {
+    override method image() = "prueba-isla-costado-tabla-1.png"
+    
+    override method inicializar(){
         super()
-        posicionesReales = [position,position.right(1),position.right(2)]
+        listasGlobales.tablasCortar().add(posicionTabla)
     }
 }
 
-class IslasConTabla inherits Islas{
-    const property posicionTabla = position.up(1).right(1)
+class IslaCostadoHornalla inherits IslaCostado {
+    const property posicionHornallas = [position.up(2)] 
 
-    override method image() = "prueba-isla-tabla-3.png"
-
-    override method inicializar() {
-        super()
-        listasGlobales.tablasCortar().add(position.up(1).right(1))
-    }
-}
-
-class IslasConHornalla inherits Islas {
-    const property posicionHornallas = [position.up(1),position.up(1).right(2)] 
-
-    override method image() = "prueba-isla-7.png"
+    override method image() = "prueba-isla-costado-hornalla-1.png"
 
     override method inicializar() {
         super()
         posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
-        const sarten1 = new Sartenes(position = position.up(1))
-        const sarten2 = new Sartenes(position = position.up(1).right(2))
+        const sarten1 = new Sartenes(position = posicionHornallas.get(0))
+        sarten1.inicializar()
+        game.whenCollideDo(sarten1, {ingr => 
+            sarten1.agregarIngrediente(ingr)
+        })
+    }
+}
+
+class IslaAbajo inherits Islas {
+    //override method image() = "prueba-isla-abajo.png"
+
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.right(1))
+        celdasOcupadas.ocupar(position.right(2))
+        posicionesReales = [position,position.right(1),position.right(2)]
+        listasGlobales.islas().add(self)
+    }
+}
+
+class IslaAbajoHornalla inherits IslaAbajo {
+    const property posicionHornallas = [position,position.right(2)]
+
+    method puedeCocinarse() = false
+
+    override method image() = "prueba-isla-abajo-hornalla-1.png"
+
+    override method inicializar(){
+        super()
+        posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
+        const sarten1 = new Sartenes(position = posicionHornallas.get(0))
+        const sarten2 = new Sartenes(position = posicionHornallas.get(1))
         sarten1.inicializar()
         sarten2.inicializar()
         game.whenCollideDo(sarten1, {ingr => 
@@ -193,6 +246,8 @@ class IslasConHornalla inherits Islas {
         })
     }
 }
+
+
 
 //Fin clases islas
 
