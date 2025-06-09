@@ -86,7 +86,7 @@ class Carne inherits Ingrediente {
             game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "paty_cocido"
-                dentroDe.actImagen()
+                dentroDe.actualizarImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false
@@ -208,7 +208,7 @@ class Cebolla inherits Verdura {
             game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
-                dentroDe.actImagen()
+                dentroDe.actualizarImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false

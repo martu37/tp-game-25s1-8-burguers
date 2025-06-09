@@ -15,6 +15,7 @@ object chef1 {
     var property image = "chef1_abajo_null.png" // "chef1_base_abajo_null.png"
     const property puedeCocinarse = false 
     var property estaCortando = false
+    const property estadoActual = null
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa al pulsar W y recibe el objeto "arriba"
@@ -73,16 +74,25 @@ object chef1 {
                 agarrando.agregarIngrediente(self.buscarIngrediente())
                 textoEnMano.actualizarTexto(agarrando)
                 }
+            if(self.buscarIngrediente().nombre() == "plato" or self.buscarIngrediente().nombre() ==  "sarten"){
+                agarrando.agarrarCocinado(self.buscarIngrediente())
+            }
         } else if (self.buscarIngredienteEnIsla1() != null){
                 if(self.buscarIngredienteEnIsla1().esEmplatable()){
                     agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())
                     textoEnMano.actualizarTexto(agarrando)
+                    }
+                    if(self.buscarIngredienteEnIsla1().nombre() == "plato" or self.buscarIngredienteEnIsla1().nombre() ==  "sarten"){
+                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla1())
                     }
             } else if(self.buscarIngredienteEnIsla2() != null){
                     if(self.buscarIngredienteEnIsla2().esEmplatable()){
                         agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())
                         textoEnMano.actualizarTexto(agarrando)
                         }
+                    if(self.buscarIngredienteEnIsla2().nombre() == "plato" or self.buscarIngredienteEnIsla2().nombre() ==  "sarten"){
+                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla2())
+                    }
                 } else{
                         self.soltar()
                     }

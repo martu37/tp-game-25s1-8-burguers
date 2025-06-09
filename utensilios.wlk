@@ -32,6 +32,7 @@ class CajaPlato inherits Cajas {
         const plato = new Plato(position = personaje.position())
         game.addVisual(plato)
         plato.agregarse()
+        game.onCollideDo(plato, {ing => plato.agregarIngrediente(ing)})
     }
 }
 
@@ -320,7 +321,7 @@ class Plato {
 
     method esEmplatable() = false
     method agregarIngrediente(ingrediente){
-        if(ingrediente.estadoActual() == listo){
+        if(ingrediente.estadoActual() == listo and self.checkRepetido(ingrediente)){
             listasGlobales.objetos().remove(ingrediente)
             ingredientes.add(ingrediente) 
             self.removerVisual(ingrediente)
@@ -331,12 +332,24 @@ class Plato {
     method removerVisual(ingrediente) {game.removeVisual(ingrediente)}
     method cortar() {}
 
+    method checkRepetido(ingrediente) = !ingredientes.any({ing => ingrediente.nombre() == ing.nombre()})
+
     method actualizarImagen() {
         const presentes = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
         if (presentes.isEmpty()) {
             image = "plato4.png"
         } else {
             image = "plato_" + presentes.join("_") + ".png"
+        }
+    }
+
+    method agarrarCocinado(sarten) {
+        if(sarten.enSarten() != null){
+            if(self.checkRepetido(sarten.enSarten())){
+                self.agregarIngrediente(sarten.enSarten())
+                sarten.enSarten(null)
+                sarten.actImagen()
+            }
         }
     }
 }
@@ -359,14 +372,24 @@ class Sartenes {
             ingrediente.dentroDe(self)
             game.removeVisual(ingrediente)
             listasGlobales.objetos().remove(ingrediente)
-            self.actImagen()
+            self.actualizarImagen()
             chef1.actImagen()
             self.enHornalla()    
         }
     }
 
-    method actImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
+    method actualizarImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
     
+    method agarrarCocinado(plato) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
+        if(enSarten != null){
+            if(plato.checkRepetido(enSarten)){
+                plato.agregarIngrediente(enSarten)
+                plato.actualizarImagen()
+                enSarten = null
+                self.actualizarImagen()
+            }
+        }
+    }
 
     method freir() {
         if(enSarten != null){
