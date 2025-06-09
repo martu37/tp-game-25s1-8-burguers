@@ -345,12 +345,14 @@ class Plato {
     }
 
     method agarrarCocinado(sarten) {
-        if(sarten.enSarten() != null){
-            if(self.checkRepetido(sarten.enSarten())){
-                self.agregarIngrediente(sarten.enSarten())
-                sarten.enSarten(null)
-                sarten.actualizarImagen()
-                textoEnMano.actualizarTexto(self)
+        if(sarten.nombre() == "sarten"){
+            if(sarten.enSarten() != null){
+                if(self.checkRepetido(sarten.enSarten())){
+                    self.agregarIngrediente(sarten.enSarten())
+                    sarten.enSarten(null)
+                    sarten.actualizarImagen()
+                    textoEnMano.actualizarTexto(self)
+                }
             }
         }
     }
@@ -383,12 +385,14 @@ class Sartenes {
     method actualizarImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
     
     method agarrarCocinado(plato) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
-        if(enSarten != null){
-            if(plato.checkRepetido(enSarten)){
-                plato.agregarIngrediente(enSarten)
-                plato.actualizarImagen()
-                enSarten = null
-                self.actualizarImagen()
+        if(plato.nombre() == "plato"){
+            if(enSarten != null){
+                if(plato.checkRepetido(enSarten)){
+                    plato.agregarIngrediente(enSarten)
+                    plato.actualizarImagen()
+                    enSarten = null
+                    self.actualizarImagen()
+                }
             }
         }
     }

@@ -99,36 +99,43 @@ object chef1 {
 
     method soltar() {
 
-        if(self.buscarIsla1() and self.cercaIsla() /*and self.buscarIngredienteEnIsla1() == null*/){ //Busca una isla donde dejar un ingrediente, también verifica si esta parado frente a una isla
-                    agarrando.position(orientacion.siguiente(position)) //establece la posición de lo que esta agarrando a la misma distancia que la isla que encontro
-                    self.eliminarVisual(agarrando) //elimina la visual auxiliar de abajo a la izquierda
-                    textoEnMano.text(" ") // elimina el texto de la visual anteriormente nombrada
-                    self.agregarVisual(agarrando) // agrega la visual en la nueva posición (me di cuenta que no es necesario eliminarla y volver a agregarla, ya que lo unico que estamos haciendo es cambiar su posicion)
-                    if(self.soltarSarten()){  //verifica si lo que estoy soltando es una sarten
-                        agarrando.freir() //en caso de estar soltando una sarten, intento comenzar a freir
+        if(self.buscarIsla1() and self.cercaIsla()){ //Busca una isla donde dejar un ingrediente, también verifica si esta parado frente a una isla
+                if(self.buscarIngredienteEnIsla1() == null){
+                        agarrando.position(orientacion.siguiente(position))
+                        self.soltarAccion()
+                } else if(self.buscarPlatoSartenDist1()){
+                        agarrando.position(orientacion.siguiente(position)) //establece la posición de lo que esta agarrando a la misma distancia que la isla que encontro
+                        self.soltarAccion()
                     }
-                    agarrando = null //dejo de vincularme con el objeto que estaba agarrando
-        } else if(self.buscarIsla2() and self.cercaIsla() /*and self.buscarIngredienteEnIsla2() == null*/){ //idem anterior para una isla a 2 de distancia REAL
-                    agarrando.position(orientacion.sigDoble(position)) 
-                    self.eliminarVisual(agarrando) 
-                    textoEnMano.text(" ")
-                    self.agregarVisual(agarrando)
-                    if(self.soltarSarten()){
-                        agarrando.freir()
+        } else if(self.buscarIsla2() and self.cercaIsla()){ //idem anterior para una isla a 2 de distancia REAL
+                if(self.buscarIngredienteEnIsla2() == null){
+                        agarrando.position(orientacion.sigDoble(position)) 
+                        self.soltarAccion()
+                } else if(self.buscarPlatoSartenDist2()){
+                        agarrando.position(orientacion.sigDoble(position)) 
+                        self.soltarAccion()
                     }
-                    agarrando = null
-        } else /*if(self.buscarIngrediente()==null)*/{ //idem anterior en el lugar
-                    agarrando.position(position)
-                    self.eliminarVisual(agarrando)
-                    textoEnMano.text(" ")  
-                    self.agregarVisual(agarrando)
-                    if(self.soltarSarten()){
-                        agarrando.freir()
+        } else { //idem anterior en el lugar
+                    if(self.buscarIngrediente() == null){
+                        agarrando.position(position)
+                        self.soltarAccion()
+                    } else if(self.buscarPlatoSarten()){
+                        agarrando.position(position)
+                        self.soltarAccion()
                     }
-                    agarrando = null //Ver si se pueden combinar todos los agarrando == null al final del metodo
         }
         self.actualizarImagen() //pase lo que pase, actualizo la imagen del chef
-    } 
+    }
+    
+    method soltarAccion() {
+        self.eliminarVisual(agarrando) //elimina la visual auxiliar de abajo a la derecha
+        textoEnMano.text(" ") // elimina el texto de la visual anteriormente nombrada
+        self.agregarVisual(agarrando) // agrega la visual en la nueva posición (me di cuenta que no es necesario eliminarla y volver a agregarla, ya que lo unico que estamos haciendo es cambiar su posicion)
+        if(self.soltarSarten()){  //verifica si lo que estoy soltando es una sarten
+            agarrando.freir() //en caso de estar soltando una sarten, intento comenzar a freir
+        }
+        agarrando = null //dejo de vincularme con el objeto que estaba agarrando
+    }
 
     method sacarItem() {
         if(self.buscarCaja() != null){ //busco si tengo una caja cerca
