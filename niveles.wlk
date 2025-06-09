@@ -8,10 +8,12 @@ import recetas.*
 
 object nivelPrueba {
 
-    const cajas = #{}
-    const mesas = []
+    const property cajas = #{}
+    const property mesas = []
 
     method iniciar(){
+        cajas.clear()
+        mesas.clear()
         /*
         const mesa1 = new Islas(position = game.at(8,11))
         game.addVisual(mesa1)
@@ -95,4 +97,50 @@ object nivelPrueba {
     method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
     method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
     method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
+}
+
+object menuInicial {
+    var property activo = true 
+
+    method iniciar() {
+        activo = true
+        game.addVisual(menuImagen)
+        config.configurarTeclasMenu()
+        
+    }
+
+    method nivel1(){
+        activo = false
+        config.menuActivo(false)
+        game.removeVisual(menuImagen)
+        musicaFondo.play()
+        contador.cantidad(5)
+        nivelPrueba.iniciar()
+        nivelPrueba.inicializar()
+    }
+}
+
+
+
+object menuImagen {
+    const property image = "prueba-menu-1.jpg"
+    const property position = game.at(0,0) 
+}
+
+object tutorial {
+    const property image = "tutorial-2.gif"
+    const property position = game.at(0,0)
+    var property mostrando = false 
+
+    method mostrar() {
+        if (!mostrando){
+            game.addVisual(self)
+            mostrando = true
+        }
+    }
+
+    method ocultar() {
+        game.removeVisual(self)
+        mostrando = false
+    }
 }

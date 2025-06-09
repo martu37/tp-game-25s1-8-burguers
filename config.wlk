@@ -5,6 +5,7 @@ import utensilios.*
 import wollok.game.*
 
 object config {
+    var property menuActivo = true
 
 	method configurarTeclas() {
         keyboard.w().onPressDo({chef1.irA(arriba)})
@@ -14,6 +15,24 @@ object config {
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
 	}
+
+    method configurarTeclasMenu() {   
+            keyboard.y().onPressDo({
+                if(menuInicial.activo()){
+                    tutorial.mostrar()
+                }
+                })
+            keyboard.enter().onPressDo({
+                if(menuInicial.activo()){
+                        tutorial.ocultar()
+                    }
+                })
+            keyboard.num1().onPressDo({
+                if(menuInicial.activo()){
+                    menuInicial.nivel1()
+                }
+                })
+    }
 }
 
 object listasGlobales {
@@ -27,6 +46,20 @@ object listasGlobales {
         islas.forEach({isla => isla.inicializar()})
         cajas.forEach({caja => caja.agregarse()})
     }*/
+
+    method reset() {
+        objetos.forEach({obj => game.removeVisual(obj)})
+        objetos.clear()
+        islas.clear()
+        cajas.clear()
+        tablasCortar.clear()
+        hornallas.clear()
+        tablasCortar.add(game.at(1,11))
+        tablasCortar.add(game.at(18,16))
+        celdasOcupadas.posiciones().clear()
+        nivelPrueba.cajas().clear()
+        nivelPrueba.mesas().clear()
+    } 
 }
 
 object musicaFondo{
@@ -78,12 +111,15 @@ object contador {
             self.iniciar()
         }
 
-    var property cantidad = 108
+    var property cantidad = 10
     method aumentar(){
         cantidad -= 1
         if (cantidad <= 0) {
             cantidad = 0  // Asegurarnos que no muestre números negativos
-            //game.stop()
+            game.clear()//limpia todos los visuales
+            listasGlobales.reset()
+            
+            menuInicial.iniciar()
         }
     }
 
