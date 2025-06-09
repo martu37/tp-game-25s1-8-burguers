@@ -94,6 +94,7 @@ class CajaCebolla inherits Cajas {
 class Islas {
     var property position
     var property posicionesReales = []
+    const property estadoActual = null 
     
     method image() = "prueba-isla-7.png"
 
@@ -174,7 +175,7 @@ class IslasConHornalla inherits Islas {
 }
 
 class IslaCostado inherits Islas { //otra forma de crear una isla, en esta ocación son 4 celdas de largo, donde 3 son "reales" y 1 "relieve"
-    override method image() = "prueba-isla-izquierda-3.png"
+    override method image() = "prueba-isla-izquierda-4.png"
 
     override method inicializar() {
         celdasOcupadas.ocupar(position)
@@ -214,7 +215,7 @@ class IslaCostadoHornalla inherits IslaCostado {
 }
 
 class IslaAbajo inherits Islas {
-    //override method image() = "prueba-isla-abajo.png"
+    override method image() = "prueba-isla-abajo-1.png"
 
     override method inicializar() {
         celdasOcupadas.ocupar(position)
@@ -274,9 +275,9 @@ class CodoArribaIzquierda inherits Islas {
     override method image() = "prueba-codo-arriba-izquierda-1.png"
     override method inicializar() {
         celdasOcupadas.ocupar(position)
-        celdasOcupadas.ocupar(position.up(1))
-        celdasOcupadas.ocupar(position.left(1))
-        posicionesReales = [position, position.up(1), position.left(1)]
+        celdasOcupadas.ocupar(position.right(1).up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        posicionesReales = [position, position.right(1).up(1), position.right(1)]
         listasGlobales.islas().add(self)
     }
 }
@@ -348,7 +349,8 @@ class Plato {
             if(self.checkRepetido(sarten.enSarten())){
                 self.agregarIngrediente(sarten.enSarten())
                 sarten.enSarten(null)
-                sarten.actImagen()
+                sarten.actualizarImagen()
+                textoEnMano.actualizarTexto(self)
             }
         }
     }
@@ -373,7 +375,7 @@ class Sartenes {
             game.removeVisual(ingrediente)
             listasGlobales.objetos().remove(ingrediente)
             self.actualizarImagen()
-            chef1.actImagen()
+            chef1.actualizarImagen()
             self.enHornalla()    
         }
     }
@@ -400,8 +402,6 @@ class Sartenes {
     } 
 
     method cortar(){}
-
-    
 
     method inicializar() {
         listasGlobales.objetos().add(self)

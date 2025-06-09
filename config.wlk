@@ -83,7 +83,7 @@ object contador {
         cantidad -= 1
         if (cantidad <= 0) {
             cantidad = 0  // Asegurarnos que no muestre números negativos
-            game.stop()
+            //game.stop()
         }
     }
 
