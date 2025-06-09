@@ -22,10 +22,22 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(180)
-        nivelPrueba.iniciar()
-        nivelPrueba.inicializar()
+        contador.cantidad(140)
+        nivel1.iniciarNivel()
+        nivel1.inicializar()
     }
+
+    method nivel2(){
+        activo = false
+        config.menuActivo(false)
+        game.removeVisual(menuImagen)
+        musicaFondo.play()
+        contador.cantidad(160)
+        nivel2.iniciarNivel()
+        nivel2.inicializar()
+    }
+
+    
 }
 
 class Niveles{
@@ -35,6 +47,8 @@ class Niveles{
     
 
     method iniciarNivel(){
+        // Reinicia la posición del chef
+        chef1.position(game.at(2,4))
         //Se asegura que los atributos estén limpios cuando comienza el juego
         //cajas.clear()
         //mesas.clear()
@@ -52,7 +66,16 @@ class Niveles{
 
         //Tipos de cajas -> CajaPan, CajaPaty, CajaQueso, CajaTomate, CajaLechuga, CajaTomate
         // const cajaT = new CajaTomate(position=game.at(12,15))
-
+        //Estos están modelados ajustados a las mesas del boardGround
+        const pilaPlato1 = new CajaPlato(position = game.at(9,18))
+        const pilaPlato2 = new CajaPlato(position = game.at(15,18))
+        const pilaPlato3 = new CajaPlato(position = game.at(3,3))
+        cajas.add(pilaPlato1)
+        cajas.add(pilaPlato2)
+        cajas.add(pilaPlato3)
+        
+        listasGlobales.tablasCortar().add(game.at(1,11))
+        listasGlobales.tablasCortar().add(game.at(18,16))
 
         //Cestos de Basura -> se agrega a la lista de mesas
         //const basurero1 = new CestoBasura(position = game.at(4, 7))
@@ -95,10 +118,16 @@ object nivel1 inherits Niveles{
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
 
-
-        const Isla1 = new IslasConHornalla(position=game.at(5,13))
-        const Isla2 = new Islas(position=game.at(5,7))
-        const Isla3 = new IslasConTabla(position=game.at(8,7))
+        const isla4 = new Islas(position=game.at(8,13))
+        const isla1 = new Islas(position=game.at(5,13))
+        const isla2 = new Islas(position=game.at(5,7))
+        const isla3 = new IslasConTabla(position=game.at(8,7))
+        const isla5 = new IslasConHornalla(position=game.at(11,13))
+        mesas.add(isla1)
+        mesas.add(isla2)
+        mesas.add(isla3)
+        mesas.add(isla4)
+        mesas.add(isla5)
         
 
 
@@ -112,10 +141,7 @@ object nivel1 inherits Niveles{
         cajas.add(cajaPaty)
         cajas.add(cajaQueso)
 
-
-
-
-
+        super()
 
 
     }
@@ -125,100 +151,64 @@ object nivel1 inherits Niveles{
     
 }
 
-object nivel2{
+object nivel2 inherits Niveles{
 
-}
-
-
-object nivelPrueba {
-
-    const property cajas = #{}
-    const property mesas = []
-
-    method iniciar(){
+    override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        /*
-        const mesa1 = new Islas(position = game.at(8,11))
-        game.addVisual(mesa1)
-        listasGlobales.islas().add(mesa1)
-        const tabla1 = new IslasConTabla(position = game.at(5,11))
-        listasGlobales.islas().add(tabla1)
-        */
-        // Fin islas 
-        //Declaración de mesas
-        const mesa1 = new Islas(position = game.at(8, 10))
-        mesas.add(mesa1)
-        const mesa2 = new IslasConTabla(position = game.at(5, 10))
-        mesas.add(mesa2)
-        const mesa3 = new IslaCostado(position = game.at(4, 8))
-        mesas.add(mesa3)
-        const mesa4 = new IslasConHornalla(position = game.at(11,10))
-        mesas.add(mesa4)
-        const mesa5 = new IslaAbajo(position = game.at(5,6))
-        mesas.add(mesa5)
-        const codo1 = new CodoAbajoDerecha(position = game.at(12,7))
-        const codo2 = new CodoArribaDerecha(position = game.at(12, 5))
-        const codo3 = new CodoArribaIzquierda(position = game.at(14,5))
-        const codo4 = new CodoAbajoIzquierda(position = game.at(14,7))
-        mesas.add(codo1)
-        mesas.add(codo2)
-        mesas.add(codo3)
-        mesas.add(codo4)
+        menu.recetasDisponibles().clear()
 
-
-        // Crear recetas disponibles durante el nivel
-        const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
-        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
-        // Agregar recetas disponibles al menu del nivel
+        const receta_1 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate"})
+        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty", "Cebolla", "Queso"})
         menu.agregarRecetas(receta_1)
         menu.agregarRecetas(receta_2)
-        // Agregar spawns de ingredientes
-        const cajaPan = new CajaPan(position = game.at(8,15))
-        const pilaPlato1 = new CajaPlato(position = game.at(9,18))
-        const pilaPlato2 = new CajaPlato(position = game.at(15,18))
-        const pilaPlato3 = new CajaPlato(position = game.at(3,3))
-        const cajaL = new CajaLechuga(position = game.at(11,15))
-        const cajaT = new CajaTomate(position=game.at(12,15))
-        const cajaC = new CajaCebolla(position=game.at(13,15))
-        const cajaQ = new CajaQueso(position=game.at(14,15))
-        const cajaP = new CajaPaty(position=game.at(10, 15))
-        // Mostrar cajas
-        cajas.add(pilaPlato1)
-        cajas.add(pilaPlato2)
-        cajas.add(pilaPlato3)
+
+
+        const isla1 = new Islas(position=game.at(2,12))
+        const isla2 = new IslasConHornalla(position=game.at(5,12))
+        const isla3 = new IslasConTabla(position=game.at(7,7))
+        const isla4 = new Islas(position=game.at(10,7))
+        mesas.add(isla1)
+        mesas.add(isla2)
+        mesas.add(isla3)
+        mesas.add(isla4)
+
+        const cajaLechuga = new CajaLechuga (position=game.at(12,15))
+        const cajaTomate = new CajaTomate (position=game.at(13,15))
+        const cajaQueso = new CajaQueso (position=game.at(14,15))
+        const cajaPan = new CajaPan (position=game.at(11,3))
+        const cajaPan2 = new CajaPan (position=game.at(1,7))
+        const cajaPaty = new CajaPaty (position=game.at(4,18))
         cajas.add(cajaPan)
-        cajas.add(cajaL)
-        cajas.add(cajaT)
-        cajas.add(cajaC)
-        cajas.add(cajaQ)
-        cajas.add(cajaP)
-        const basurero1 = new CestoBasura(position = game.at(4, 7))
-        mesas.add(basurero1)
-        
-        game.addVisual(textoEnMano)
-        contador.inicializar()
-        
-        
-       
-        
-        
-        
+        cajas.add(cajaPan2)
+        cajas.add(cajaLechuga)
+        cajas.add(cajaQueso)
+        cajas.add(cajaTomate)
+        cajas.add(cajaPaty)
+
+        super()
     }
 
-    method inicializar(){
-        config.configurarTeclas()
-        game.addVisual(chef1)
 
-        //hacer que las mesas del fondo tengan colisiones y sean "usables"
-        const mesaFondo = new IslasFondo(position = game.at(1, 3))
-        mesaFondo.inicializar()
-    }
-
-    //method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
-    //method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
-    //method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
 }
+
+object nivel3 inherits Niveles{
+    
+    override method iniciarNivel(){
+        cajas.clear()
+        mesas.clear()
+        menu.recetasDisponibles().clear()
+
+
+        const receta_1 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate", "Queso"})
+        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate"})
+        const receta_3 = new Receta(ingredientes = #{"Pan", "Paty", "Cebolla", "Queso"})
+        menu.agregarRecetas(receta_1)
+        menu.agregarRecetas(receta_2)
+        menu.agregarRecetas(receta_3)
+    }
+}
+
 
 
 
