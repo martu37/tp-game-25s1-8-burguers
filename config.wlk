@@ -79,7 +79,7 @@ object contador {
         }
 
     var property cantidad = 108
-    method aumentar(){cantidad -= 1}
+    method disminuir(){cantidad -= 1}
 
     method minutos() = self.dividir_y_truncar(cantidad, 60)
     method segundos_unidad() = cantidad%10
@@ -87,8 +87,8 @@ object contador {
 
 
     method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
-    method iniciar() {game.onTick(1000, "aumentar cantidad", {
-        self.aumentar()
+    method iniciar() {game.onTick(1000, "disminuir cantidad", {
+        self.disminuir()
         digito_4.cambiarImagen(self.segundos_unidad())
         digito_3.cambiarImagen(self.segundos_decenas())
         digito_2.cambiarImagen(self.minutos())

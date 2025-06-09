@@ -63,10 +63,7 @@ class CajaPaty inherits Cajas {
     }
 }
 
-<<<<<<< HEAD
-=======
 
->>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class CajaTomate inherits Cajas {
     override method image() = "caja_tomate.jpeg"
     
@@ -275,4 +272,80 @@ class CestoBasura {
     }
     
     method esPlato(objeto) = !objeto.esEmplatable()
+}
+
+object contadorPedidos {
+    var property contador = 0
+    method aumentarContador() {
+        contador += 1
+        self.actualizar_digitos()
+    }
+    method calcularUnidades() = contador%10
+    method calcularDecenas() = self.dividir_y_truncar(contador, 10) 
+    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
+    method actualizar_digitos() {
+        cont_dig_2.cambiarImagen(self.calcularUnidades())
+        cont_dig_1.cambiarImagen(self.calcularDecenas())
+    }
+}
+
+object cont_dig_1 {
+    var property image = "cero_1.png"
+    var property position =  game.at(6,1)
+    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
+    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
+}
+
+object cont_dig_2 {
+    var property image = "cero_1.png"
+    var property position = game.at(7,1)
+    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
+    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
+}
+
+object listaPedidos {
+    const property cooldown = 10
+    const property pedidos = []
+    const posiciones = [game.at(3,10), game.at(2, 10), game.at(1, 10)]
+    method agregarPedido(pedido) {pedidos.add(pedido)}
+    method eliminarPedidoCompletado(plato) {
+        pedidos.forEach({pedido => if(pedido.ingredientes() == plato.ingredientes()) {pedidos.remove(pedido)}})
+    }
+    method eliminarPedidoIncompleto(pedido){
+        pedidos.remove(pedido)
+    }
+    method mostrarPedido(){
+        if(pedidos.first() != null){
+            pedidos.first().position(posiciones.first())
+            game.addVisual(pedidos.first())
+        }
+    }
+}
+
+class Entrega {
+    method verificarObjetoEntrega(objeto){
+        if(!objeto.esEmplatable()) {self.verificarPlato(objeto)}
+    }
+    method verificarPlato(plato) {
+        if(self.encontrarCoincidencia(plato)) {
+            listaPedidos.eliminarPedidoCompletado(plato)
+            contadorPedidos.aumentarContador()
+        }
+    }
+    method encontrarCoincidencia(plato) = listaPedidos.pedidos().any({pedido => plato.ingredientes() == pedido.ingredientes()})
+}
+
+class Pedido {
+    var property position
+    var property image
+    const property ingredientes = #{}
+    const puntaje = 10
+    method agregarse() {listaPedidos.pedidos().add(self)}
+    var property tiempo = 30
+    method reducirTiempo() {tiempo -= 1}
+    method verificarTiempo() {if(tiempo <= 0) {listaPedidos.eliminarPedidoIncompleto(self)}}
+    method iniciar() {game.onTick(1000, "restar tiempo de pedido", {
+        self.reducirTiempo()
+        self.verificarTiempo()
+    })}
 }
