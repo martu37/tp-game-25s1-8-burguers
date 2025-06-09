@@ -73,7 +73,8 @@ object nivelPrueba {
         self.mostrarCajas()
         self.agregarMesas()
         game.addVisual(textoEnMano)
-
+        game.addVisual(cont_dig_1)
+        game.addVisual(cont_dig_2)
         contador.inicializar()
         
         
