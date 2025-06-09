@@ -22,6 +22,7 @@ class Ingrediente {
     var property nombreAgarrando = null // se usa para poder actualizar el chef agarrando cosas, y las sartenes
     var property dentroDe = null // se usa para saber dentro de que sarten o plato esta el ingrediente. 
     
+
     method init() {
         self.inicializarEstados()
         estadoActual = crudo
@@ -132,6 +133,7 @@ class Paty inherits Carne {
     override method init() {
         nombre = "paty"
         nombreAgarrando = "paty_crudo"
+        puedeCortarse = false
         super()
     }
     

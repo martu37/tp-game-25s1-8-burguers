@@ -64,9 +64,9 @@ object listasGlobales {
 
 object musicaFondo{
 	method play(){
-        const cancion = game.sound("overcookednivel146.wav")
-        cancion.shouldLoop(false)
-        cancion.volume(0.15)
+        const cancion = game.sound("fondoGente.mp3")
+        cancion.shouldLoop(true)
+        cancion.volume(0.5)
         cancion.play()
 	}
 }
@@ -111,7 +111,14 @@ object contador {
             self.iniciar()
         }
 
+<<<<<<< HEAD
     var property cantidad = 10
+=======
+    var property cantidad = 108
+<<<<<<< HEAD
+    method disminuir(){cantidad -= 1}
+=======
+>>>>>>> 9f557d0d35fb785aa74e8ba9ff831786438a69bb
     method aumentar(){
         cantidad -= 1
         if (cantidad <= 0) {
@@ -122,6 +129,7 @@ object contador {
             menuInicial.iniciar()
         }
     }
+>>>>>>> a2c83f7a194866c1ba5723e9e3948db915d28fcc
 
     method minutos() = self.dividir_y_truncar(cantidad, 60)
     method segundos_unidad() = cantidad%10
@@ -129,8 +137,8 @@ object contador {
 
 
     method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
-    method iniciar() {game.onTick(1000, "aumentar cantidad", {
-        self.aumentar()
+    method iniciar() {game.onTick(1000, "disminuir cantidad", {
+        self.disminuir()
         digito_4.cambiarImagen(self.segundos_unidad())
         digito_3.cambiarImagen(self.segundos_decenas())
         digito_2.cambiarImagen(self.minutos())

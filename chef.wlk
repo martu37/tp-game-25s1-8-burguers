@@ -40,7 +40,7 @@ object chef1 {
     }
 
     method cortar() { 
-        if (self.IngredienteEnTablaCorte() != null && !estaCortando ) { //Revisa que este en la tabla de cortar
+        if (self.IngredienteEnTablaCorte() != null && !estaCortando && self.ingredienteCortable()) { //Revisa que este en la tabla de cortar
             estaCortando = true //indica que esta cortando algo, lo cual bloquea el movimiento
             self.IngredienteEnTablaCorte().cortar() //corta lo que encontro
             
@@ -187,4 +187,5 @@ object chef1 {
     method cercaIsla() = celdasOcupadas.posiciones().any({pos => pos == orientacion.siguiente(position)}) // verifico si estoy mirando una isla o no
     method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
     method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
+    method ingredienteCortable() = self.IngredienteEnTablaCorte().puedeCortarse()
 }
