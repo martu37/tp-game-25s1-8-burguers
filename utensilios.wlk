@@ -32,6 +32,7 @@ class CajaPlato inherits Cajas {
         const plato = new Plato(position = personaje.position())
         game.addVisual(plato)
         plato.agregarse()
+        game.onCollideDo(plato, {ing => plato.agregarIngrediente(ing)})
     }
 }
 
@@ -93,6 +94,7 @@ class CajaCebolla inherits Cajas {
 class Islas {
     var property position
     var property posicionesReales = []
+    const property estadoActual = null 
     
     method image() = "prueba-isla-7.png"
 
@@ -173,7 +175,7 @@ class IslasConHornalla inherits Islas {
 }
 
 class IslaCostado inherits Islas { //otra forma de crear una isla, en esta ocación son 4 celdas de largo, donde 3 son "reales" y 1 "relieve"
-    override method image() = "prueba-isla-izquierda-3.png"
+    override method image() = "prueba-isla-izquierda-4.png"
 
     override method inicializar() {
         celdasOcupadas.ocupar(position)
@@ -213,7 +215,7 @@ class IslaCostadoHornalla inherits IslaCostado {
 }
 
 class IslaAbajo inherits Islas {
-    //override method image() = "prueba-isla-abajo.png"
+    override method image() = "prueba-isla-abajo-1.png"
 
     override method inicializar() {
         celdasOcupadas.ocupar(position)
@@ -258,7 +260,49 @@ class IslaAbajoHornalla inherits IslaAbajo {
     }
 }
 
+class CodoArribaDerecha inherits Islas {
+    override method image() = "prueba-codo-arriba-derecha-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        posicionesReales = [position, position.up(1), position.right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
 
+class CodoArribaIzquierda inherits Islas {
+    override method image() = "prueba-codo-arriba-izquierda-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.right(1).up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        posicionesReales = [position, position.right(1).up(1), position.right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
+
+class CodoAbajoDerecha inherits Islas {
+    override method image() = "prueba-codo-abajo-derecha-1.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position)
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.up(1).right(1))
+        posicionesReales = [position, position.up(1), position.up(1).right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
+
+class CodoAbajoIzquierda inherits Islas {
+    override method image() = "prueba-codo-abajo-izquierda-3.png"
+    override method inicializar() {
+        celdasOcupadas.ocupar(position.up(1))
+        celdasOcupadas.ocupar(position.right(1))
+        celdasOcupadas.ocupar(position.up(1).right(1))
+        posicionesReales = [position.right(1), position.up(1), position.up(1).right(1)]
+        listasGlobales.islas().add(self)
+    }
+}
 
 //Fin clases islas
 
@@ -278,14 +322,18 @@ class Plato {
 
     method esEmplatable() = false
     method agregarIngrediente(ingrediente){
-        listasGlobales.objetos().remove(ingrediente)
-        ingredientes.add(ingrediente) 
-        self.removerVisual(ingrediente)
-        self.actualizarImagen()
+        if(ingrediente.estadoActual() == listo and self.checkRepetido(ingrediente)){
+            listasGlobales.objetos().remove(ingrediente)
+            ingredientes.add(ingrediente) 
+            self.removerVisual(ingrediente)
+            self.actualizarImagen()
+        }
     } //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
     method agregarse(){listasGlobales.objetos().add(self)}
     method removerVisual(ingrediente) {game.removeVisual(ingrediente)}
     method cortar() {}
+
+    method checkRepetido(ingrediente) = !ingredientes.any({ing => ingrediente.nombre() == ing.nombre()})
 
     method actualizarImagen() {
         const presentes = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
@@ -293,6 +341,17 @@ class Plato {
             image = "plato4.png"
         } else {
             image = "plato_" + presentes.join("_") + ".png"
+        }
+    }
+
+    method agarrarCocinado(sarten) {
+        if(sarten.enSarten() != null){
+            if(self.checkRepetido(sarten.enSarten())){
+                self.agregarIngrediente(sarten.enSarten())
+                sarten.enSarten(null)
+                sarten.actualizarImagen()
+                textoEnMano.actualizarTexto(self)
+            }
         }
     }
 }
@@ -315,14 +374,24 @@ class Sartenes {
             ingrediente.dentroDe(self)
             game.removeVisual(ingrediente)
             listasGlobales.objetos().remove(ingrediente)
-            self.actImagen()
-            chef1.actImagen()
+            self.actualizarImagen()
+            chef1.actualizarImagen()
             self.enHornalla()    
         }
     }
 
-    method actImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
+    method actualizarImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
     
+    method agarrarCocinado(plato) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
+        if(enSarten != null){
+            if(plato.checkRepetido(enSarten)){
+                plato.agregarIngrediente(enSarten)
+                plato.actualizarImagen()
+                enSarten = null
+                self.actualizarImagen()
+            }
+        }
+    }
 
     method freir() {
         if(enSarten != null){
@@ -333,8 +402,6 @@ class Sartenes {
     } 
 
     method cortar(){}
-
-    
 
     method inicializar() {
         listasGlobales.objetos().add(self)

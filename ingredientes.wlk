@@ -86,7 +86,7 @@ class Carne inherits Ingrediente {
             game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "paty_cocido"
-                dentroDe.actImagen()
+                dentroDe.actualizarImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false
@@ -102,6 +102,7 @@ class Listos {
     const property puedeCortarse = false
     var property esEmplatable = true
     var property position = null
+    const property estadoActual = listo 
 
     method agregarse() {
         listasGlobales.objetos().add(self)
@@ -116,6 +117,7 @@ class Pan inherits Listos{
     var property nombre = "pan"
     var property image = "pan-3.png"
     var property nombreAgarrando = "pan"
+    
 }
 
 class Queso inherits Listos{
@@ -208,7 +210,7 @@ class Cebolla inherits Verdura {
             game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
-                dentroDe.actImagen()
+                dentroDe.actualizarImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false
