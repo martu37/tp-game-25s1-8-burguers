@@ -36,8 +36,8 @@ class Niveles{
 
     method iniciarNivel(){
         //Se asegura que los atributos estén limpios cuando comienza el juego
-        cajas.clear()
-        mesas.clear()
+        //cajas.clear()
+        //mesas.clear()
 
 
         //Recetas del nivel
@@ -82,10 +82,43 @@ class Niveles{
         mesaFondo.inicializar()
     }
 }
-object nivel1{
+object nivel1 inherits Niveles{
     //Nivel 1 (facil)
     // burgas -> pan-paty , pan-paty-queso
+    override method iniciarNivel(){
+        cajas.clear()
+        mesas.clear()
+        menu.recetasDisponibles().clear()
 
+        const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
+        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
+        menu.agregarRecetas(receta_1)
+        menu.agregarRecetas(receta_2)
+
+
+        const Isla1 = new IslasConHornalla(position=game.at(5,13))
+        const Isla2 = new Islas(position=game.at(5,7))
+        const Isla3 = new IslasConTabla(position=game.at(8,7))
+        
+
+
+
+        const cajaPan = new CajaPan (position=game.at(1,6))
+        const cajaPaty = new CajaPaty (position=game.at(1,8))
+        const cajaQueso = new CajaQueso (position=game.at(1,14))
+        const cajaPan2 = new CajaPan (position=game.at(11,3))
+        cajas.add(cajaPan)
+        cajas.add(cajaPan2)
+        cajas.add(cajaPaty)
+        cajas.add(cajaQueso)
+
+
+
+
+
+
+
+    }
 
 
 
@@ -162,9 +195,7 @@ object nivelPrueba {
         cajas.add(cajaP)
         const basurero1 = new CestoBasura(position = game.at(4, 7))
         mesas.add(basurero1)
-        self.agregarCajas()
-        self.mostrarCajas()
-        self.agregarMesas()
+        
         game.addVisual(textoEnMano)
         contador.inicializar()
         
