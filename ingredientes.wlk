@@ -74,7 +74,7 @@ class Verdura inherits Ingrediente {
 
 class Carne inherits Ingrediente {
     var property tiempoDeCoccion = 6000
-    var property i = 0
+
 
     override method init() {
         puedeCocinarse = true
@@ -84,8 +84,8 @@ class Carne inherits Ingrediente {
     
     method freir() {
         if (puedeCocinarse) {
-            const eventoId = "freir" + self.toString() + i
-            i+=1
+            const eventoId = "freir" + self.toString() + listasGlobales.i()
+            listasGlobales.actI()
             sonidos.freir()
             game.onTick(tiempoDeCoccion, eventoId,{
                 self.cambiarEstado(listo)
@@ -211,11 +211,13 @@ class Cebolla inherits Verdura {
     method freir() {
         if (puedeCocinarse && estadoActual == cortado) {
             sonidos.freir()
-            game.onTick(6000, "freir", {
+            const eventoId = "freir" + self.toString() + listasGlobales.i()
+            listasGlobales.actI()
+            game.onTick(6000, eventoId, {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
                 dentroDe.actualizarImagen()
-                game.removeTickEvent("freir")
+                game.removeTickEvent(eventoId)
             })
             puedeCocinarse = false
             
