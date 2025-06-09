@@ -73,8 +73,9 @@ class Verdura inherits Ingrediente {
 }
 
 class Carne inherits Ingrediente {
-    var property tiempoDeCoccion = 10
-    
+    var property tiempoDeCoccion = 6000
+    var property i = 0
+
     override method init() {
         puedeCocinarse = true
         puedeCortarse = false
@@ -83,15 +84,16 @@ class Carne inherits Ingrediente {
     
     method freir() {
         if (puedeCocinarse) {
+            const eventoId = "freir" + self.toString() + i
+            i+=1
             sonidos.freir()
-            game.onTick(6000, "freir", {
+            game.onTick(tiempoDeCoccion, eventoId,{
                 self.cambiarEstado(listo)
                 nombreAgarrando = "paty_cocido"
                 dentroDe.actualizarImagen()
-                game.removeTickEvent("freir")
+                game.removeTickEvent(eventoId)
             })
             puedeCocinarse = false
-            
         }
     }
 }

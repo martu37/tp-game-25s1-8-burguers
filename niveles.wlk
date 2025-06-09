@@ -75,8 +75,6 @@ object nivelPrueba {
         self.mostrarCajas()
         self.agregarMesas()
         game.addVisual(textoEnMano)
-        game.addVisual(cont_dig_1)
-        game.addVisual(cont_dig_2)
         contador.inicializar()
         
         
@@ -115,7 +113,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(5)
+        contador.cantidad(180)
         nivelPrueba.iniciar()
         nivelPrueba.inicializar()
     }

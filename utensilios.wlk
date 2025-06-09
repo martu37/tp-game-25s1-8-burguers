@@ -441,3 +441,4 @@ class CestoBasura {
     method puedeCocinarse() = false
     method esPlato(objeto) = objeto.nombre() == "plato"
 }
+

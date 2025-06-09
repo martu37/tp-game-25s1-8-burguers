@@ -111,14 +111,8 @@ object contador {
             self.iniciar()
         }
 
-<<<<<<< HEAD
-    var property cantidad = 10
-=======
-    var property cantidad = 108
-<<<<<<< HEAD
-    method disminuir(){cantidad -= 1}
-=======
->>>>>>> 9f557d0d35fb785aa74e8ba9ff831786438a69bb
+    var property cantidad = 180
+
     method aumentar(){
         cantidad -= 1
         if (cantidad <= 0) {
@@ -129,7 +123,6 @@ object contador {
             menuInicial.iniciar()
         }
     }
->>>>>>> a2c83f7a194866c1ba5723e9e3948db915d28fcc
 
     method minutos() = self.dividir_y_truncar(cantidad, 60)
     method segundos_unidad() = cantidad%10
@@ -138,7 +131,7 @@ object contador {
 
     method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
     method iniciar() {game.onTick(1000, "disminuir cantidad", {
-        self.disminuir()
+        self.aumentar()
         digito_4.cambiarImagen(self.segundos_unidad())
         digito_3.cambiarImagen(self.segundos_decenas())
         digito_2.cambiarImagen(self.minutos())
@@ -156,3 +149,4 @@ class Digito_dinamico inherits Digito {
     const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
     method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
 }
+
