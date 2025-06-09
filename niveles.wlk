@@ -1,3 +1,4 @@
+import pedidos.*
 // Plantilla con metas y tiempo común (?
 import wollok.game.*
 import chef.*
@@ -9,6 +10,23 @@ import recetas.*
 
 object menuInicial {
     var property activo = true 
+    var property nivelActual = null
+
+    method elegirNivel1() {
+        nivelActual = nivel1
+    } 
+
+    method elegirNivel2() {
+        nivelActual = nivel2
+    } 
+
+    method elegirNivel3() {
+        nivelActual = nivel3
+    } 
+
+    method elegirNivel4() {
+        nivelActual = nivel4
+    } 
 
     method iniciar() {
         activo = true
@@ -18,16 +36,18 @@ object menuInicial {
     }
 
     method nivel1(){
+        self.elegirNivel1()
         activo = false
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(140)
+        contador.cantidad(120)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
 
     method nivel2(){
+        self.elegirNivel2()
         activo = false
         config.menuActivo(false)
         game.removeVisual(menuImagen)
@@ -37,6 +57,13 @@ object menuInicial {
         nivel2.inicializar()
     }
 
+    method nivel3() {
+        self.elegirNivel3()
+    }
+
+    method nivel4() {
+        self.elegirNivel4()
+    }
     
 }
 
@@ -44,7 +71,7 @@ class Niveles{
     const property cajas = #{}
     const property mesas = []
 
-    
+    method pedidos() 
 
     method iniciarNivel(){
         // Reinicia la posición del chef
@@ -106,6 +133,7 @@ class Niveles{
     }
 }
 object nivel1 inherits Niveles{
+    override method pedidos() = pedidosNivel1 // cambiar a 1
     //Nivel 1 (facil)
     // burgas -> pan-paty , pan-paty-queso
     override method iniciarNivel(){
@@ -113,11 +141,7 @@ object nivel1 inherits Niveles{
         mesas.clear()
         menu.recetasDisponibles().clear()
 
-        const receta_1 = new Receta(ingredientes = #{"Pan", "Queso", "Paty"})
-        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
-        menu.agregarRecetas(receta_1)
-        menu.agregarRecetas(receta_2)
-
+        pedidosNivel1.iniciar()
         const isla4 = new Islas(position=game.at(8,13))
         const isla1 = new Islas(position=game.at(5,13))
         const isla2 = new Islas(position=game.at(5,7))
@@ -152,16 +176,13 @@ object nivel1 inherits Niveles{
 }
 
 object nivel2 inherits Niveles{
-
+    override method pedidos() = pedidosNivel2
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
         menu.recetasDisponibles().clear()
 
-        const receta_1 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate"})
-        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty", "Cebolla", "Queso"})
-        menu.agregarRecetas(receta_1)
-        menu.agregarRecetas(receta_2)
+
 
 
         const isla1 = new Islas(position=game.at(2,12))
@@ -193,23 +214,20 @@ object nivel2 inherits Niveles{
 }
 
 object nivel3 inherits Niveles{
-    
+    override method pedidos() = pedidosNivel3
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
         menu.recetasDisponibles().clear()
 
 
-        const receta_1 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate", "Queso"})
-        const receta_2 = new Receta(ingredientes = #{"Pan", "Paty", "Lechuga", "Tomate"})
-        const receta_3 = new Receta(ingredientes = #{"Pan", "Paty", "Cebolla", "Queso"})
-        menu.agregarRecetas(receta_1)
-        menu.agregarRecetas(receta_2)
-        menu.agregarRecetas(receta_3)
+
     }
 }
 
-
+object nivel4 inherits Niveles {
+  override method pedidos() = pedidosNivel4
+}
 
 
 
@@ -245,11 +263,11 @@ object tutorial inherits Desplegables{
 }
 
 object resumenNilvel{
-    var property activo = true 
+    var property activo = null 
     var property mostrando = null 
 
     method iniciar() {
-        
+        activo = true
         config.configurarTeclasEntreNivel()
 
         if(contadorPedidos.contador() == 7){
@@ -265,6 +283,7 @@ object resumenNilvel{
         mostrando.ocultar()
         mostrando = null
         activo = false
+        menuInicial.iniciar()
     } 
 }
 

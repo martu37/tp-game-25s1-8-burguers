@@ -38,6 +38,14 @@ object config {
                 }
                 })
     }
+
+    method configurarTeclasEntreNivel() {
+        keyboard.any().onPressDo({
+            if(resumenNilvel.activo()){
+                resumenNilvel.presionarTecla()
+            }
+        })
+    }
 }
 
 object listasGlobales {
@@ -156,3 +164,47 @@ class Digito_dinamico inherits Digito {
     method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
 }
 
+class TemporizadorPedidos {
+    var property segundos = 30
+    var property image = "barra_estado_1.png"
+    var property position 
+    var property idPedido = null
+    var property pedido
+
+    method disminuir(){
+        segundos -= 1
+        if (segundos == 25){
+            image = "barra_estado_2.png"
+        }
+        if (segundos == 20){
+            image = "barra_estado_3.png"
+        }
+        if (segundos == 15){
+            image = "barra_estado_4.png"
+        }
+        if (segundos == 10){
+            image = "barra_estado_5.png"
+        }
+        if (segundos == 5){
+            image = "barra_estado_6.png"
+        }
+        if (segundos == 0){
+            image = "barra_estado_7.png"
+            game.removeVisual(self)
+            game.removeTickEvent(idPedido)
+            pedido.removerPedido()
+            //aca se termino el tiempo, por lo tanto debería eliminar mi pedido
+
+        }
+    }
+
+    method inicializar(id) {
+        idPedido = id
+        const id2 = "temporizador" + listasGlobales.i()
+        listasGlobales.actI()
+        game.addVisual(self)
+        game.onTick(1000, id2, {
+            self.disminuir()
+        })
+    }
+}
