@@ -219,10 +219,11 @@ object menuImagen {
     const property position = game.at(0,0) 
 }
 
-object tutorial {
-    const property image = "tutorial-2.gif"
-    const property position = game.at(0,0)
+class Desplegables {
+    const property position = game.at(0, 0) 
     var property mostrando = false 
+
+    method image() 
 
     method mostrar() {
         if (!mostrando){
@@ -235,4 +236,43 @@ object tutorial {
         game.removeVisual(self)
         mostrando = false
     }
+  
+}
+
+object tutorial inherits Desplegables{
+    override method image() = "tutorial-2.gif"
+    
+}
+
+object resumenNilvel{
+    var property activo = true 
+    var property mostrando = null 
+
+    method iniciar() {
+        
+        config.configurarTeclasEntreNivel()
+
+        if(contadorPedidos.contador() == 7){
+            mostrando = entreNivelSuperado
+            mostrando.mostrar()
+        } else {
+            mostrando = entreNivelFallido
+            mostrando.mostrar()
+            }
+    }
+
+    method presionarTecla() {
+        mostrando.ocultar()
+        mostrando = null
+        activo = false
+    } 
+}
+
+object entreNivelSuperado inherits Desplegables {
+    override method image() =  "prueba-entre-nivel-superado-1.jpg"
+}
+
+object entreNivelFallido inherits Desplegables {
+    override method image() = "prueba-entre-nivel-fallido-1.jpg"
+    
 }

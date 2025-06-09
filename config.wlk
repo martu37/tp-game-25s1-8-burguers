@@ -126,7 +126,7 @@ object contador {
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
             
-            menuInicial.iniciar()
+            resumenNilvel.iniciar()
         }
     }
 
