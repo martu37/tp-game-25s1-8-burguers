@@ -31,9 +31,9 @@ object listasGlobales {
 
 object musicaFondo{
 	method play(){
-        const cancion = game.sound("overcookednivel146.wav")
-        cancion.shouldLoop(false)
-        cancion.volume(0.15)
+        const cancion = game.sound("fondoGente.mp3")
+        cancion.shouldLoop(true)
+        cancion.volume(0.5)
         cancion.play()
 	}
 }

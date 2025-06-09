@@ -430,7 +430,7 @@ class CestoBasura {
     } else if (objeto.nombre() == "sarten") {
         // Si es una sartén, limpia su contenido
         objeto.enSarten(null)
-        objeto.actImagen()
+        objeto.actualizarImagen()
     } else {
         // Para otros objetos, los elimina completamente
         game.removeVisual(objeto)
