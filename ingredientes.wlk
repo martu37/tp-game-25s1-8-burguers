@@ -62,10 +62,10 @@ class Verdura inherits Ingrediente {
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
-            //image = nombre + "_cortandose.gif"
-            game.onTick(2500, "cortar", {
+            
+            game.onTick(2500, "cortar_" + self, {
                 self.cambiarEstado(listo)
-                game.removeTickEvent("cortar")
+                game.removeTickEvent("cortar_" + self)
             })
         }
     }
@@ -81,10 +81,16 @@ class Carne inherits Ingrediente {
     }
     
     method freir() {
-        if (puedeCocinarse && estadoActual == crudo) {
-            self.cambiarEstado(listo)
-            nombreAgarrando = "paty_cocido"
+        if (puedeCocinarse) {
             sonidos.freir()
+            game.onTick(6000, "freir", {
+                self.cambiarEstado(listo)
+                nombreAgarrando = "paty_cocido"
+                dentroDe.actualizarImagen()
+                game.removeTickEvent("freir")
+            })
+            puedeCocinarse = false
+            
         }
     }
 }
@@ -96,10 +102,13 @@ class Listos {
     const property puedeCortarse = false
     var property esEmplatable = true
     var property position = null
+    const property estadoActual = listo 
 
     method agregarse() {
         listasGlobales.objetos().add(self)
     }
+
+    
 
     method init(){}
 }
@@ -108,6 +117,7 @@ class Pan inherits Listos{
     var property nombre = "pan"
     var property image = "pan-3.png"
     var property nombreAgarrando = "pan"
+    
 }
 
 class Queso inherits Listos{
@@ -131,10 +141,6 @@ class Paty inherits Carne {
     }
 }
 
-<<<<<<< HEAD
-=======
-
->>>>>>> cb1e95e52db5bbdca4182158faf1054a3666e838
 class Tomate inherits Verdura {
     override method init() {
         nombre = "tomate"
@@ -204,7 +210,7 @@ class Cebolla inherits Verdura {
             game.onTick(6000, "freir", {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
-                dentroDe.actImagen()
+                dentroDe.actualizarImagen()
                 game.removeTickEvent("freir")
             })
             puedeCocinarse = false
