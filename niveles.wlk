@@ -97,10 +97,8 @@ object nivel2{
 }
 
 
-object nivelPrueba {
+object nivelPrueba inherits Niveles {
 
-    const property cajas = #{}
-    const property mesas = []
 
     method iniciar(){
         cajas.clear()
@@ -175,7 +173,7 @@ object nivelPrueba {
         
     }
 
-    method inicializar(){
+    override method inicializar(){
         config.configurarTeclas()
         game.addVisual(chef1)
 

@@ -41,11 +41,16 @@ object listasGlobales {
     const property cajas = []
 	const property tablasCortar = [game.at(1,11),game.at(18, 16)]
 	const property hornallas = []
+    var property i = 0 //solución parche a que no se pueda cocinar dos veces lo mismo 
 
     /*method inicializarColisiones() {
         islas.forEach({isla => isla.inicializar()})
         cajas.forEach({caja => caja.agregarse()})
     }*/
+
+    method actI() {
+        i += 1
+    }
 
     method reset() {
         objetos.forEach({obj => game.removeVisual(obj)})
