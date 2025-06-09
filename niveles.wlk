@@ -6,6 +6,97 @@ import utensilios.*
 import ingredientes.*
 import recetas.*
 
+
+object menuInicial {
+    var property activo = true 
+
+    method iniciar() {
+        activo = true
+        game.addVisual(menuImagen)
+        config.configurarTeclasMenu()
+        
+    }
+
+    method nivel1(){
+        activo = false
+        config.menuActivo(false)
+        game.removeVisual(menuImagen)
+        musicaFondo.play()
+        contador.cantidad(180)
+        nivelPrueba.iniciar()
+        nivelPrueba.inicializar()
+    }
+}
+
+class Niveles{
+    const property cajas = #{}
+    const property mesas = []
+
+    
+
+    method iniciarNivel(){
+        //Se asegura que los atributos estén limpios cuando comienza el juego
+        cajas.clear()
+        mesas.clear()
+
+
+        //Recetas del nivel
+        //const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
+        //menu.agregarRecetas(receta_2)
+
+
+        //Tipos de islas -> IslasConTabla , IslaCostado, IslaConHornalla, IslaAbajo, Codos
+        //const mesa1 = new Islas(position = game.at(8, 10))
+        // agregar con función add a lista de mesas
+
+
+        //Tipos de cajas -> CajaPan, CajaPaty, CajaQueso, CajaTomate, CajaLechuga, CajaTomate
+        // const cajaT = new CajaTomate(position=game.at(12,15))
+
+
+        //Cestos de Basura -> se agrega a la lista de mesas
+        //const basurero1 = new CestoBasura(position = game.at(4, 7))
+
+        
+
+
+
+        self.agregarCajas()
+        self.mostrarCajas()
+        self.agregarMesas()
+        game.addVisual(textoEnMano)
+        contador.inicializar()      
+    }
+
+
+    method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
+    method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
+    method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
+
+    method inicializar(){
+        config.configurarTeclas()
+        game.addVisual(chef1)
+
+        //hacer que las mesas del fondo tengan colisiones y sean "usables"
+        const mesaFondo = new IslasFondo(position = game.at(1, 3))
+        mesaFondo.inicializar()
+    }
+}
+object nivel1{
+    //Nivel 1 (facil)
+    // burgas -> pan-paty , pan-paty-queso
+
+
+
+
+    
+}
+
+object nivel2{
+
+}
+
+
 object nivelPrueba {
 
     const property cajas = #{}
@@ -93,31 +184,12 @@ object nivelPrueba {
         mesaFondo.inicializar()
     }
 
-    method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
-    method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
-    method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
+    //method agregarCajas(){cajas.forEach({caja => caja.agregarse()})}
+    //method mostrarCajas(){cajas.forEach({caja => game.addVisual(caja)})}
+    //method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
 }
 
-object menuInicial {
-    var property activo = true 
 
-    method iniciar() {
-        activo = true
-        game.addVisual(menuImagen)
-        config.configurarTeclasMenu()
-        
-    }
-
-    method nivel1(){
-        activo = false
-        config.menuActivo(false)
-        game.removeVisual(menuImagen)
-        musicaFondo.play()
-        contador.cantidad(180)
-        nivelPrueba.iniciar()
-        nivelPrueba.inicializar()
-    }
-}
 
 
 
