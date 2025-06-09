@@ -41,7 +41,7 @@ object chef1 {
     }
 
     method cortar() {
-        if (self.IngredienteEnTablaCorte() != null && !estaCortando) {
+        if (self.IngredienteEnTablaCorte() != null && !estaCortando ) {
             estaCortando = true
             self.IngredienteEnTablaCorte().cortar()
             

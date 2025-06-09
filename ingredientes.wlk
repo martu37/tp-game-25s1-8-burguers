@@ -107,6 +107,8 @@ class Listos {
         listasGlobales.objetos().add(self)
     }
 
+    
+
     method init(){}
 }
 

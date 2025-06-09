@@ -36,7 +36,7 @@ class CajaPlato inherits Cajas {
 }
 
 class CajaPan inherits Cajas {
-    override method image() = "caja_pan.jpeg"
+    override method image() = "caja-pan.jpg"
 
     override method generar(personaje){
         ingrediente = new Pan(position = personaje.position())
@@ -46,7 +46,7 @@ class CajaPan inherits Cajas {
 }
 
 class CajaQueso inherits Cajas {
-   override method image() = "caja_queso.jpeg"
+   override method image() = "caja-queso.jpg"
 
     override method generar(personaje){
         ingrediente = new Queso(position = personaje.position())
@@ -55,7 +55,7 @@ class CajaQueso inherits Cajas {
 }
 
 class CajaPaty inherits Cajas {
-    override method image() = "caja_paty.jpeg"
+    override method image() = "caja-paty.jpg"
 
     override method generar(personaje){
         ingrediente = new Paty(position = personaje.position())
@@ -64,7 +64,7 @@ class CajaPaty inherits Cajas {
 }
 
 class CajaTomate inherits Cajas {
-    override method image() = "caja_tomate.jpeg"
+    override method image() = "caja-tomate.jpg"
     
     override method generar(personaje){
         ingrediente = new Tomate(position = personaje.position())
@@ -73,7 +73,7 @@ class CajaTomate inherits Cajas {
 }
 
 class CajaLechuga inherits Cajas {
-    override method image() = "caja_lechuga.jpeg"
+    override method image() = "caja-lechuga.jpg"
 
     override method generar(personaje){
         ingrediente = new Lechuga(position = personaje.position())
@@ -82,7 +82,7 @@ class CajaLechuga inherits Cajas {
 }
 
 class CajaCebolla inherits Cajas {
-    override method image() = "caja_cebolla.jpeg"
+    override method image() = "caja-cebolla.jpg"
 
     override method generar(personaje){
         ingrediente = new Cebolla(position = personaje.position())
