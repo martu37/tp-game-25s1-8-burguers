@@ -32,6 +32,11 @@ object config {
                     menuInicial.nivel1()
                 }
                 })
+            keyboard.num2().onPressDo({
+                if(menuInicial.activo()){
+                    menuInicial.nivel2()
+                }
+                })
     }
 }
 
@@ -39,7 +44,7 @@ object listasGlobales {
     const property objetos = []
 	const property islas = []
     const property cajas = []
-	const property tablasCortar = [game.at(1,11),game.at(18, 16)]
+	const property tablasCortar = []
 	const property hornallas = []
     var property i = 0 //solución parche a que no se pueda cocinar dos veces lo mismo 
 
@@ -57,13 +62,9 @@ object listasGlobales {
         objetos.clear()
         islas.clear()
         cajas.clear()
-        tablasCortar.clear()
+        //tablasCortar.clear()
         hornallas.clear()
-        tablasCortar.add(game.at(1,11))
-        tablasCortar.add(game.at(18,16))
         celdasOcupadas.posiciones().clear()
-        nivelPrueba.cajas().clear()
-        nivelPrueba.mesas().clear()
     } 
 }
 
