@@ -12,7 +12,7 @@ class Recetas {
 
     method inicializar(y) {
         posY = y
-        menu.agregarRecetas(self)
+        menu.agregarPedido(self)
         game.addVisual(self)
         temporizador = new TemporizadorPedidos(position = position.down(1),pedido = self)
         const id = "remover_" + listasGlobales.i()
@@ -95,8 +95,32 @@ class Receta5 inherits Recetas {
 
 object menu{
     const property recetasDisponibles = []
-    method agregarRecetas(receta){recetasDisponibles.add(receta)}
+    method agregarPedido(receta){recetasDisponibles.add(receta)}
     method eliminarRecetas(receta) {recetasDisponibles.remove(receta)} 
+    method eliminarPedidoCompletado(plato) {
+        recetasDisponibles.forEach({pedido => if(pedido.ingredientes() == plato.ingredientes()) {recetasDisponibles.remove(pedido)}})
+        game.removeVisual(plato)
+    }
+}
+
+class Entrega {
+    var property position = game.at(18,10)
+    method inicializar() {
+        game.whenCollideDo(self, {objeto => self.verificarObjetoEntrega(objeto)})
+    }
+    method verificarObjetoEntrega(objeto){
+        if(!objeto.esEmplatable()) {game.removeVisual(objeto)}
+    }
+    /*
+    method verificarPlato(plato) {
+        if(self.encontrarCoincidencia(plato)) {
+            menu.eliminarPedidoCompletado(plato)
+            contadorPedidos.aumentarContador()
+            game.removeVisual(plato)
+        }
+    }
+    */
+    method encontrarCoincidencia(plato) = menu.recetasDisponibles().any({pedido => plato.ingredientes().difference(pedido.ingredientes())})
 }
 
 
