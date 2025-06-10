@@ -3,6 +3,10 @@ import colisiones.*
 import niveles.*
 import utensilios.*
 import wollok.game.*
+import recetas.*
+import pedidos.*
+
+
 
 object config {
     var property menuActivo = true
@@ -40,7 +44,7 @@ object config {
     }
 
     method configurarTeclasEntreNivel() {
-        keyboard.any().onPressDo({
+        keyboard.alt().onPressDo({
             if(resumenNilvel.activo()){
                 resumenNilvel.presionarTecla()
             }
@@ -73,6 +77,9 @@ object listasGlobales {
         //tablasCortar.clear()
         hornallas.clear()
         celdasOcupadas.posiciones().clear()
+        chef1.reiniciar()
+        pedidosActivos.recetasDisponibles().clear()
+        pedidosNivel1.y(16)
     } 
 }
 
@@ -218,7 +225,7 @@ object contadorPedidos {
     var property contador = 0
     method aumentarContador() {
         contador += 1
-        self.actualizar_digitos()
+        cont_dig_1.cambiarImagen(contador)
     }
     method calcularUnidades() = contador%10
     method calcularDecenas() = self.dividir_y_truncar(contador, 10) 

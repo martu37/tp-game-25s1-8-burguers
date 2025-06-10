@@ -17,6 +17,11 @@ object chef1 {
     var property estaCortando = false // auxiliar para mantener polimorfismo
     const property estadoActual = null // auxiliar para mantener polimorfismo
 
+    method reiniciar() {
+        self.agarrando(null)
+        self.image("chef1_abajo_null.png")
+    }
+
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa, por ejemplo, al pulsar W y recibe el objeto "arriba"
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position)) and !estaCortando){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion

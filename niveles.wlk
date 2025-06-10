@@ -12,6 +12,24 @@ object menuInicial {
     var property activo = true 
     var property nivelActual = null
 
+    method siguienteNivel() {
+        game.addVisual(menuImagen) // aux
+        if(nivelActual.className() == "niveles.nivel1"){
+            self.nivel2()
+        }
+        if(nivelActual.className() == "niveles.nivel2"){
+            nivelActual = nivel3
+            self.nivel3()
+        }
+        if(nivelActual.className() == "niveles.nivel3"){
+            nivelActual = nivel4
+            self.nivel4()
+        }
+        if(nivelActual.className() == "niveles.nivel4"){
+            nivelActual = self
+            self.iniciar()
+        }
+    }
     method elegirNivel1() {
         nivelActual = nivel1
     } 
@@ -41,7 +59,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(120)
+        contador.cantidad(40)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -140,7 +158,7 @@ object nivel1 inherits Niveles{
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
         pedidosNivel1.iniciar()
         const isla4 = new Islas(position=game.at(8,13))
@@ -183,7 +201,7 @@ object nivel2 inherits Niveles{
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
 
 
@@ -221,7 +239,7 @@ object nivel3 inherits Niveles{
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
 
 
@@ -276,9 +294,13 @@ object resumenNilvel{
         if(contadorPedidos.contador() == 7){
             mostrando = entreNivelSuperado
             mostrando.mostrar()
+            contadorPedidos.contador(0)
+            cont_dig_1.cambiarImagen(0)
         } else {
             mostrando = entreNivelFallido
             mostrando.mostrar()
+            contadorPedidos.contador(0)
+            cont_dig_1.cambiarImagen(0)
             }
     }
 
