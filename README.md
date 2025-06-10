@@ -23,7 +23,6 @@
 ## Otros
 
 - Algoritmos I/ Universidad de San Martín
-- 
 
 ## Code inicial
 wollok init --project juego-pepita --game
