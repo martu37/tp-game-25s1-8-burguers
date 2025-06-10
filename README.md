@@ -10,6 +10,7 @@
 ## Capturas
 ![menu](https://github.com/user-attachments/assets/1f7fa6ab-2d17-4936-bea3-24d4fd75e7a8)
 ![nivel1](https://github.com/user-attachments/assets/bf32c671-801f-4f84-8046-f6c5a2a13638)
+![fin_nivel](https://github.com/user-attachments/assets/83a8f3f0-c223-45a9-b722-7c3d5d57c735)
 
 ## Reglas de Juego / Instrucciones
 
