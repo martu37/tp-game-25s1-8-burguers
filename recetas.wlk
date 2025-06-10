@@ -30,7 +30,7 @@ class Recetas {
     method removerPedido() {
         game.removeVisual(self)
         pedidoActivo = false
-        menu.eliminarPedidoCompletado(self)
+        menu.recetasDisponibles().remove(self)
         menuInicial.nivelActual().pedidos().y(menuInicial.nivelActual().pedidos().y() + 4)
         game.schedule(5000, {menuInicial.nivelActual().pedidos().generarPedido(menuInicial.nivelActual().pedidos().platosXnivel(),posY)})
     } 
@@ -99,8 +99,7 @@ object menu{
     method agregarPedido(receta){recetasDisponibles.add(receta)}
     method eliminarRecetas(receta) {recetasDisponibles.remove(receta)} 
     method eliminarPedidoCompletado(pedido) {
-        self.recetasDisponibles().remove(pedido)
-        game.removeVisual(pedido)
+        pedido.temporizador().eliminarTemporizador()
     }
 }
 

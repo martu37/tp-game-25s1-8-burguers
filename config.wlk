@@ -170,6 +170,7 @@ class TemporizadorPedidos {
     var property position 
     var property idPedido = null
     var property pedido
+    var property idTemporizador = null 
 
     method disminuir(){
         segundos -= 1
@@ -190,20 +191,24 @@ class TemporizadorPedidos {
         }
         if (segundos == 0){
             image = "barra_estado_7.png"
-            game.removeVisual(self)
-            game.removeTickEvent(idPedido)
-            pedido.removerPedido()
+            self.eliminarTemporizador()
             //aca se termino el tiempo, por lo tanto debería eliminar mi pedido
 
         }
     }
 
+    method eliminarTemporizador(){
+        game.removeVisual(self)
+        game.removeTickEvent(idPedido)
+        pedido.removerPedido()
+    } 
+
     method inicializar(id) {
         idPedido = id
-        const id2 = "temporizador" + listasGlobales.i()
+        idTemporizador = "temporizador" + listasGlobales.i()
         listasGlobales.actI()
         game.addVisual(self)
-        game.onTick(1000, id2, {
+        game.onTick(1000, idTemporizador, {
             self.disminuir()
         })
     }
