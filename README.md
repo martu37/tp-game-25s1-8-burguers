@@ -1,20 +1,44 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/YjGR6I4h)
-![titulo](https://github.com/user-attachments/assets/f16fb05e-cce4-4a0c-a7e6-1e0641c3a54c)
+![titulo](assets/readmeTitulo.png)
 
 ## Equipo de desarrollo
 
-- Martina Cornejo ![chef1](https://github.com/user-attachments/assets/47535556-04c0-4f14-8e4c-bb5ba40720e3)        
-- Emanuel Fiorelli ![chef2](https://github.com/user-attachments/assets/8e954a36-d7d2-451f-8221-f6e1a78dc59b)
-- Bruno Coria ![chef3](https://github.com/user-attachments/assets/f8474e0d-e857-43f2-9e64-84d96e2d7fa5)
+- ![chef1](assets/readmeChef2.png)**Martina Cornejo**      
+- ![chef2](assets/readmeChef1.png)**Emanuel Fiorelli** 
+- ![chef3](assets/readmeChef1.png)**Bruno Coria** 
 
 ## Capturas
-![menu](https://github.com/user-attachments/assets/1f7fa6ab-2d17-4936-bea3-24d4fd75e7a8)
-![nivel1](https://github.com/user-attachments/assets/bf32c671-801f-4f84-8046-f6c5a2a13638)
-![fin_nivel](https://github.com/user-attachments/assets/83a8f3f0-c223-45a9-b722-7c3d5d57c735)
+![menu](assets/readmeSS2.jpg)
+![nivel1]
+![fin_nivel]
 
 ## Reglas de Juego / Instrucciones
 
-(Escribirlas)
+### Objetivo 🎯
+Prepará y entregá los platos que los clientes pidan lo más rápido posible, siguiendo los pasos correctos de preparación
+
+### Mecánicas Principales 🧩
+#### Cortar ingredientes 🔪
+Usá la tabla de cortar para preparar ingredientes crudos como la lechuga, el tomate o la cebolla
+#### Cocinar ingredientes 🍳
+Llevá ingredientes crudos a la sartén para cocinarlos. Ojo que la cebolla debe estar cortada antes de freirla
+#### Armar platos 🍽️
+Para armar un plato:
+- Primero agarrá un plato vacío de las pilas de plato en las mesadas
+- Luego sumá los ingredientes en su estado correcto (cortado, cocinado)
+- El orden no importa, pero todos deben estar listos
+
+💡 Si te equivocás, podés tirar el plato al tacho de basura y empezar de nuevo.
+
+ ![gifBasurero](assets/readmeBasura.gif)
+#### Entregar pedido 📦
+Una vez armado el plato correctamente, llevalo al mostrador de entrega. Si está correcto, ¡Sumás puntos!
+
+
+### Controles 🎮
+- **movimiento** [w, a, s, d] 
+- **agarrar** [h]
+- **cortar** [j]
 
 
 ## Otros
