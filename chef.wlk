@@ -8,6 +8,8 @@ import ingredientes.*
 import sonidos.*
 
 
+
+
 object chef1 {
     var property position = game.at(2,4) //posicion del chef
     var property orientacion = null // hacía donde esta mirando el chef
@@ -45,6 +47,7 @@ object chef1 {
     }
 
     method cortar() { 
+
         if (self.IngredienteEnTablaCorte() != null && !estaCortando && self.ingredienteCortable()) { //Revisa que este en la tabla de cortar
             estaCortando = true //indica que esta cortando algo, lo cual bloquea el movimiento
             self.IngredienteEnTablaCorte().cortar() //corta lo que encontro
@@ -55,6 +58,8 @@ object chef1 {
                 game.removeTickEvent("liberarChef")
             })
         }
+        
+        
     }
 
     method agarrar() { 

@@ -6,6 +6,7 @@ import config.*
 import utensilios.*
 import ingredientes.*
 import recetas.*
+import sonidos.*
 
 
 object menuInicial {
@@ -59,7 +60,11 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
+<<<<<<< HEAD
         contador.cantidad(40)
+=======
+        contador.cantidad(30)
+>>>>>>> 8055231ed298054d22bcddffe9eff378682d1e0e
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -119,6 +124,8 @@ class Niveles{
         cajas.add(pilaPlato2)
         cajas.add(pilaPlato3)
         
+        listasGlobales.tablasCortar().add(game.at(17,3))        // radio
+        radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
 
@@ -197,8 +204,10 @@ object nivel1 inherits Niveles{
 }
 
 object nivel2 inherits Niveles{
+    
     override method pedidos() = pedidosNivel2
     override method iniciarNivel(){
+        
         cajas.clear()
         mesas.clear()
         pedidosActivos.recetasDisponibles().clear()
@@ -313,10 +322,10 @@ object resumenNilvel{
 }
 
 object entreNivelSuperado inherits Desplegables {
-    override method image() =  "prueba-entre-nivel-superado-1.jpg"
+    override method image() =  "prueba-entre-nivel-superado.jpg"
 }
 
 object entreNivelFallido inherits Desplegables {
-    override method image() = "prueba-entre-nivel-fallido-1.jpg"
+    override method image() = "prueba-entre-nivel-fallido.jpg"
     
 }

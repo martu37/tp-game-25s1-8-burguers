@@ -3,10 +3,14 @@ import colisiones.*
 import niveles.*
 import utensilios.*
 import wollok.game.*
+<<<<<<< HEAD
 import recetas.*
 import pedidos.*
 
 
+=======
+import sonidos.*
+>>>>>>> 8055231ed298054d22bcddffe9eff378682d1e0e
 
 object config {
     var property menuActivo = true
@@ -16,8 +20,9 @@ object config {
 		keyboard.d().onPressDo({chef1.irA(derecha)})
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
-		keyboard.h().onPressDo({chef1.AoS()})
-		keyboard.j().onPressDo({chef1.cortar()})
+		keyboard.v().onPressDo({chef1.AoS()})
+		keyboard.b().onPressDo({chef1.cortar()})
+        keyboard.k().onPressDo({radio.cambiarEstacion()})
 	}
 
     method configurarTeclasMenu() {   
@@ -132,7 +137,7 @@ object contador {
             self.iniciar()
         }
 
-    var property cantidad = 180
+    var property cantidad = 5
 
     method aumentar(){
         cantidad -= 1
