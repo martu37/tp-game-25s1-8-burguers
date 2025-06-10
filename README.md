@@ -7,7 +7,7 @@
 
 
           
-- Emanuel Fiorelli
+- Emanuel Fiorelli ![chef2](https://github.com/user-attachments/assets/e0296155-a228-412f-b322-d90ec6996d6b)
 - Bruno Coria
 
 ## Capturas
