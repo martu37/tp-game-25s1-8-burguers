@@ -58,18 +58,6 @@ class Receta2 inherits Recetas {
 }
 
 class Receta3 inherits Recetas {
-    override method image() = "receta-paty-queso-cebolla.png"
-
-    override method inicializar(y){
-        ingredientes.add("paty")
-        ingredientes.add("pan")
-        ingredientes.add("queso")
-        ingredientes.add("cebolla")
-        super(y)
-    }
-}
-
-class Receta4 inherits Recetas {
     override method image() = "receta-paty-lechuga-tomate.png"
 
     override method inicializar(y){
@@ -77,6 +65,18 @@ class Receta4 inherits Recetas {
         ingredientes.add("pan")
         ingredientes.add("lechuga")
         ingredientes.add("tomate")
+        super(y)
+    }
+}
+
+class Receta4 inherits Recetas {
+    override method image() = "receta-paty-queso-cebolla.png"
+
+    override method inicializar(y){
+        ingredientes.add("paty")
+        ingredientes.add("pan")
+        ingredientes.add("queso")
+        ingredientes.add("cebolla")
         super(y)
     }
 }

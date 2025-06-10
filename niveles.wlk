@@ -17,16 +17,13 @@ object menuInicial {
         game.addVisual(menuImagen) // aux
         if(nivelActual.className() == "niveles.nivel1"){
             self.nivel2()
-        }
-        if(nivelActual.className() == "niveles.nivel2"){
+        } else if(nivelActual.className() == "niveles.nivel2"){
             nivelActual = nivel3
             self.nivel3()
-        }
-        if(nivelActual.className() == "niveles.nivel3"){
+        } else if(nivelActual.className() == "niveles.nivel3"){
             nivelActual = nivel4
             self.nivel4()
-        }
-        if(nivelActual.className() == "niveles.nivel4"){
+        } else if(nivelActual.className() == "niveles.nivel4"){
             nivelActual = self
             self.iniciar()
         }
@@ -60,7 +57,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(5)
+        contador.cantidad(210)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -71,7 +68,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(10)
+        contador.cantidad(210)
         nivel2.iniciarNivel()
         nivel2.inicializar()
     }
@@ -82,13 +79,21 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(240)
+        contador.cantidad(300)
         nivel3.iniciarNivel()
         nivel3.inicializar()
     }
 
     method nivel4() {
         self.elegirNivel4()
+        self.elegirNivel3()
+        activo = false
+        config.menuActivo(false)
+        game.removeVisual(menuImagen)
+        musicaFondo.play()
+        contador.cantidad(240)
+        nivel4.iniciarNivel()
+        nivel4.inicializar()
     }
     
 }
@@ -126,6 +131,17 @@ class Niveles{
         cajas.add(pilaPlato1)
         cajas.add(pilaPlato2)
         cajas.add(pilaPlato3)
+
+        //Agregar las zonas de entrega
+        const entrega = new Entrega(position=game.at(18,12))
+        game.addVisual(entrega)
+        entrega.inicializar()
+        const entrega2 = new Entrega(position = game.at(18,11))
+        game.addVisual(entrega2)
+        entrega2.inicializar()
+        const entrega3 = new Entrega(position = game.at(18,10))
+        game.addVisual(entrega3)
+        entrega3.inicializar()
         
         listasGlobales.tablasCortar().add(game.at(17,3))        // radio
         //radio.inicializar()
@@ -153,6 +169,7 @@ class Niveles{
     method agregarMesas(){mesas.forEach({mesa => game.addVisual(mesa) mesa.inicializar()})}
 
     method inicializar(){
+        self.pedidos().iniciar()
         config.configurarTeclas()
         game.addVisual(chef1)
 
@@ -170,20 +187,19 @@ object nivel1 inherits Niveles{
         mesas.clear()
         pedidosActivos.recetasDisponibles().clear()
 
-        pedidosNivel1.iniciar()
+        
         const isla4 = new Islas(position=game.at(8,13))
         const isla1 = new Islas(position=game.at(5,13))
         const isla2 = new Islas(position=game.at(5,7))
         const isla3 = new IslasConTabla(position=game.at(8,7))
         const isla5 = new IslasConHornalla(position=game.at(11,13))
-        const entrega = new Entrega(position=game.at(18,12))
+        
         mesas.add(isla1)
         mesas.add(isla2)
         mesas.add(isla3)
         mesas.add(isla4)
         mesas.add(isla5)
-        game.addVisual(entrega)
-        entrega.inicializar()
+        
 
 
 
@@ -264,6 +280,7 @@ object nivel3 inherits Niveles{
         const mesa6 = new IslaAbajo(position = game.at(11,14))
         const mesa7 = new IslaAbajo(position = game.at(8,14))
         const codo3 = new CodoAbajoDerecha(position = game.at(6,13))
+        const basura = new CestoBasura(position=game.at(7,13))
         const mesa8 = new IslaCostadoHornalla(position = game.at(12,10))
 
         //Activar Islas (el orden importa)
@@ -278,6 +295,7 @@ object nivel3 inherits Niveles{
         mesas.add(mesa7)
         mesas.add(codo3)
         mesas.add(mesa8)
+        mesas.add(basura)
 
         //Cajas
         const cajaCeb = new CajaCebolla(position = game.at(13,13))
@@ -285,6 +303,7 @@ object nivel3 inherits Niveles{
         const cajaLechu = new CajaLechuga(position = game.at(17,17))
         const cajaTomat = new CajaTomate(position = game.at(2,17))
         const cajaP = new CajaPan(position = game.at(2,8))
+        const cajaQ = new CajaQueso(position = game.at(3,17))
 
         //Activa cajas
         cajas.add(cajaCeb)
@@ -292,6 +311,7 @@ object nivel3 inherits Niveles{
         cajas.add(cajaLechu)
         cajas.add(cajaTomat)
         cajas.add(cajaP)
+        cajas.add(cajaQ)
 
 
 
@@ -301,6 +321,58 @@ object nivel3 inherits Niveles{
 
 object nivel4 inherits Niveles {
   override method pedidos() = pedidosNivel4
+  override method iniciarNivel(){
+        cajas.clear()
+        mesas.clear()
+        pedidosActivos.recetasDisponibles().clear()
+
+        //Islas
+        const mesa1 = new IslaAbajo(position = game.at(2,6))
+        const mesa2 = new IslaAbajo(position = game.at(5,6))
+        const mesa4 = new IslaCostadoHornalla(position = game.at(9,10))
+        const mesa3 = new IslaCostado(position = game.at(9,7))
+        const codo1 = new CodoArribaIzquierda(position = game.at(8,6))
+        const codo2 = new CodoAbajoIzquierda(position = game.at(8,16))
+        const basura = new CestoBasura(position = game.at(9,15))
+        const mesa5 = new IslaAbajoHornalla(position = game.at(5,17))
+        const mesa6 = new IslaAbajoTabla(position = game.at(2,17))
+        
+        
+        const mesa7 = new IslaAbajo(position = game.at(8,14))
+        const codo3 = new CodoAbajoDerecha(position = game.at(6,13))
+        const mesa8 = new IslaCostadoHornalla(position = game.at(12,10))
+
+        //Activar Islas (el orden importa)
+        mesas.add(mesa1)
+        mesas.add(mesa2)
+        mesas.add(mesa4)
+        mesas.add(mesa3)
+        mesas.add(codo1)
+        mesas.add(codo2)
+        mesas.add(basura)
+        mesas.add(mesa6)
+        mesas.add(mesa5)
+        
+
+        //Cajas
+        
+        const cajaCeb = new CajaCebolla(position = game.at(2,5))
+        const cajaPat = new CajaPaty(position = game.at(10,16))
+        const cajaLechu = new CajaLechuga(position = game.at(10,7))
+        const cajaTomat = new CajaTomate(position = game.at(8,7))
+        const cajaP = new CajaPan(position = game.at(17,9))
+        const cajaQ = new CajaQueso(position = game.at(2,7))
+
+        //Activa cajas
+        cajas.add(cajaCeb)
+        cajas.add(cajaPat)
+        cajas.add(cajaLechu)
+        cajas.add(cajaTomat)
+        cajas.add(cajaP)
+        cajas.add(cajaQ)
+        
+        super()
+    }
 }
 
 
@@ -338,7 +410,8 @@ object tutorial inherits Desplegables{
 
 object resumenNilvel{
     var property activo = null 
-    var property mostrando = null 
+    var property mostrando = null
+    var property nivelPasado = null
 
     method iniciar() {
         activo = true
@@ -349,11 +422,12 @@ object resumenNilvel{
         if(contadorPedidos.contador() == 7){
             mostrando = entreNivelSuperado
             mostrando.mostrar()
+            nivelPasado = true
         } else {
             mostrando = entreNivelFallido
             mostrando.mostrar()
-            
-            }
+            nivelPasado = false
+        }
         game.addVisual(cont_dig_1)
         cont_dig_1.position(game.at(12,12))
     }
@@ -366,7 +440,12 @@ object resumenNilvel{
         mostrando.ocultar()
         mostrando = null
         activo = false
-        menuInicial.iniciar()
+        if(nivelPasado){
+            menuInicial.siguienteNivel()
+        } else{
+            menuInicial.iniciar()
+        }
+        
     } 
 }
 

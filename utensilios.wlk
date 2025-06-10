@@ -93,6 +93,7 @@ class CajaCebolla inherits Cajas {
 }
 //Clases Islas con diferentes utensilios
 class Islas {
+    const property puedeCocinarse = false 
     var property position
     var property posicionesReales = []
     const property estadoActual = null 
@@ -166,10 +167,10 @@ class IslasConHornalla inherits Islas {
         const sarten2 = new Sartenes(position = posicionHornallas.get(1))
         sarten1.inicializar()
         sarten2.inicializar()
-        game.whenCollideDo(sarten1, {ingr => 
+        game.onCollideDo(sarten1, {ingr => 
             sarten1.agregarIngrediente(ingr)
         })
-        game.whenCollideDo(sarten2, {ingr => 
+        game.onCollideDo(sarten2, {ingr => 
             sarten2.agregarIngrediente(ingr)
         })
     }
@@ -209,7 +210,7 @@ class IslaCostadoHornalla inherits IslaCostado {
         posicionHornallas.forEach({hornalla => listasGlobales.hornallas().add(hornalla)})
         const sarten1 = new Sartenes(position = posicionHornallas.get(0))
         sarten1.inicializar()
-        game.whenCollideDo(sarten1, {ingr => 
+        game.onCollideDo(sarten1, {ingr => 
             sarten1.agregarIngrediente(ingr)
         })
     }
@@ -252,10 +253,10 @@ class IslaAbajoHornalla inherits IslaAbajo {
         const sarten2 = new Sartenes(position = posicionHornallas.get(1))
         sarten1.inicializar()
         sarten2.inicializar()
-        game.whenCollideDo(sarten1, {ingr => 
+        game.onCollideDo(sarten1, {ingr => 
             sarten1.agregarIngrediente(ingr)
         })
-        game.whenCollideDo(sarten2, {ingr => 
+        game.onCollideDo(sarten2, {ingr => 
             sarten2.agregarIngrediente(ingr)
         })
     }

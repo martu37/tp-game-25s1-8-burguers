@@ -48,6 +48,11 @@ object config {
                     menuInicial.nivel3()
                 }
                 })
+            keyboard.num4().onPressDo({
+                if(menuInicial.activo()){
+                    menuInicial.nivel4()
+                }
+                })
     }
 
     method configurarTeclasEntreNivel() {
@@ -87,7 +92,7 @@ object listasGlobales {
         celdasOcupadas.posiciones().clear()
         chef1.reiniciar()
         pedidosActivos.recetasDisponibles().clear()
-        pedidosNivel1.y(16)
+        menuInicial.nivelActual().pedidos().y(16)
     } 
 }
 
@@ -170,11 +175,15 @@ object contador {
 
 
     method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
-    method iniciar() {game.onTick(1000, "disminuir cantidad", {
-        self.aumentar()
+    method iniciar() {
         digito_4.cambiarImagen(self.segundos_unidad())
         digito_3.cambiarImagen(self.segundos_decenas())
         digito_2.cambiarImagen(self.minutos())
+        game.onTick(1000, "disminuir cantidad", {
+            self.aumentar()
+            digito_4.cambiarImagen(self.segundos_unidad())
+            digito_3.cambiarImagen(self.segundos_decenas())
+            digito_2.cambiarImagen(self.minutos())
     })}
 
 
