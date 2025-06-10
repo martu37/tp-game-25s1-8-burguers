@@ -63,11 +63,7 @@ class Verdura inherits Ingrediente {
     method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
-            
-            game.onTick(2500, "cortar_" + self, {
-                self.cambiarEstado(listo)
-                game.removeTickEvent("cortar_" + self)
-            })
+            game.schedule(2000, {self.cambiarEstado(listo)})
         }
     }
 }
@@ -82,16 +78,15 @@ class Carne inherits Ingrediente {
         super()
     }
     
+    method cortar() {}
+
     method freir() {
         if (puedeCocinarse) {
-            const eventoId = "freir" + self.toString() + listasGlobales.i()
-            listasGlobales.actI()
             sonidos.freir()
-            game.onTick(tiempoDeCoccion, eventoId,{
+            game.schedule(tiempoDeCoccion, {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "paty_cocido"
                 dentroDe.actualizarImagen()
-                game.removeTickEvent(eventoId)
             })
             puedeCocinarse = false
         }
@@ -111,7 +106,7 @@ class Listos {
         listasGlobales.objetos().add(self)
     }
 
-    
+    method cortar() {}
 
     method init(){}
 }
@@ -198,10 +193,9 @@ class Cebolla inherits Verdura {
     override method cortar() {
         if (puedeCortarse && estadoActual == crudo) {
             sonidos.cortar()
-            game.onTick(2000, "cortar", {
+            game.schedule(2000,{
                 self.cambiarEstado(cortado)
                 nombreAgarrando = "cebolla_crudo"
-                game.removeTickEvent("cortar")
             })
             puedeCocinarse = true
             
@@ -211,13 +205,10 @@ class Cebolla inherits Verdura {
     method freir() {
         if (puedeCocinarse && estadoActual == cortado) {
             sonidos.freir()
-            const eventoId = "freir" + self.toString() + listasGlobales.i()
-            listasGlobales.actI()
-            game.onTick(6000, eventoId, {
+            game.schedule(6000, {
                 self.cambiarEstado(listo)
                 nombreAgarrando = "cebolla_cocido"
                 dentroDe.actualizarImagen()
-                game.removeTickEvent(eventoId)
             })
             puedeCocinarse = false
             

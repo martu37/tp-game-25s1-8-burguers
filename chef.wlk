@@ -53,13 +53,8 @@ object chef1 {
             self.IngredienteEnTablaCorte().cortar() //corta lo que encontro
             
             // Temporizador para liberar al chef después de 3 segundos
-            game.onTick(3000, "liberarChef", {
-                estaCortando = false
-                game.removeTickEvent("liberarChef")
-            })
-        }
-        
-        
+            game.schedule(2000, {estaCortando = false})
+        }   
     }
 
     method agarrar() { 

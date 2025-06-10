@@ -32,7 +32,7 @@ class Recetas {
         pedidoActivo = false
         pedidosActivos.recetasDisponibles().remove(self)
         menuInicial.nivelActual().pedidos().y(menuInicial.nivelActual().pedidos().y() + 4)
-        game.schedule(5000, {menuInicial.nivelActual().pedidos().generarPedido(menuInicial.nivelActual().pedidos().platosPorNivel(),posY)})
+        game.schedule(5000, {menuInicial.nivelActual().pedidos().generarPedido(posY)})
     } 
 }
 

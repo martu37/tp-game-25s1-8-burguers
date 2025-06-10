@@ -1,4 +1,6 @@
 import ingredientes.*
+import wollok.game.*
+
 
 describe "Test de cebolla"{
     const cebolla = new Cebolla()
@@ -12,24 +14,21 @@ describe "Test de cebolla"{
     assert.notThat(cebolla.puedeCocinarse())
     assert.that(cebolla.puedeCortarse())
     assert.equals(crudo, cebolla.estadoActual())
-<<<<<<< HEAD
     assert.equals("cebollaCruda-1.png", cebolla.image())
-=======
-    assert.equals("cebolla_cruda.png", cebolla.estadoImagenes())
->>>>>>> 23f4a9a4efdfb530fa80295f86a298d25fa34d74
 }
 
     test "cebolla recién creada está cruda" {
     
     assert.equals(cebolla.estadoActual(), crudo)
-    assert.equals(cebolla.image(), "cebollaCruda-1.png")
+    assert.equals("cebollaCruda-1.png", cebolla.image())
     }
 
     test "cebolla se puede cortar cuando está cruda" {
         
         cebolla.cortar()
+        game.flushEvents(2000)
         assert.equals(cortado, cebolla.estadoActual())
-        assert.equals(cebolla.imagenActual(), "cebollaCortada-1")
+        assert.equals("cebollaCortada-1.png", cebolla.image())
     }
 
     test "cebolla no se puede freír sin cortar" {
@@ -39,17 +38,20 @@ describe "Test de cebolla"{
     }
 
     test "cebolla se puede freír después de cortar" {
-        
         cebolla.cortar()
+        cebolla.cambiarEstado(cortado)
         cebolla.freir()
-        assert.equals(cebolla.estadoActual(), listo)
-        assert.equals(cebolla.imagenActual(), "cebollaFrita.png")
+        game.flushEvents(7000)
+        assert.equals(listo, cebolla.estadoActual())
+        assert.equals( "cebollaCocinada.png", cebolla.image())
     }
 
     test "cebolla no se puede cortar dos veces" {
         
         cebolla.cortar()
+        game.flushEvents(2000)
         cebolla.cortar() // Segundo corte no debería hacer nada
+        game.flushEvents(2000)
         assert.equals(cebolla.estadoActual(), cortado)
     }
 }
@@ -67,20 +69,37 @@ describe "Test distintos ingredientes"{
     }
 
     test "Tomate"{
-        assert.equals("Tomate", tomate.nombre())
+        assert.equals("tomate", tomate.nombre())
         assert.notThat(tomate.puedeCocinarse())
         assert.that(tomate.puedeCortarse())
 
         tomate.cortar()
+        game.flushEvents(2000)
         
         assert.equals(tomate.estadoActual(), listo)
 
     }
 
     test "Lechuga"{
+        assert.equals("lechuga", lechuga.nombre())
+        assert.notThat(lechuga.puedeCocinarse())
+        assert.that(lechuga.puedeCortarse())
+
         lechuga.cortar()
-        lechuga.cortar()
+        game.flushEvents(2000)
+        
         assert.equals(lechuga.estadoActual(), listo)
     }
 
+    test "Paty"{
+        assert.equals("paty", paty.nombre())
+        assert.notThat(paty.puedeCortarse())
+        assert.that(paty.puedeCocinarse())
+
+        paty.freir()
+        game.flushEvents(6000)
+        
+        assert.equals(paty.estadoActual(), listo)
+
+    }
 }
