@@ -9,6 +9,7 @@ import recetas.*
 describe "hola" {
     test "classname" {
         const plato = new Plato(position=game.at(1,1))
-        assert.equals("utensilios.Plato", plato.className())
+        menuInicial.nivelActual(nivel1)
+        assert.equals("niveles.nivel1", menuInicial.nivelActual().className())
     }
 }

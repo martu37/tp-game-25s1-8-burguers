@@ -13,6 +13,24 @@ object menuInicial {
     var property activo = true 
     var property nivelActual = null
 
+    method siguienteNivel() {
+        game.addVisual(menuImagen) // aux
+        if(nivelActual.className() == "niveles.nivel1"){
+            self.nivel2()
+        }
+        if(nivelActual.className() == "niveles.nivel2"){
+            nivelActual = nivel3
+            self.nivel3()
+        }
+        if(nivelActual.className() == "niveles.nivel3"){
+            nivelActual = nivel4
+            self.nivel4()
+        }
+        if(nivelActual.className() == "niveles.nivel4"){
+            nivelActual = self
+            self.iniciar()
+        }
+    }
     method elegirNivel1() {
         nivelActual = nivel1
     } 
@@ -42,7 +60,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(30)
+        contador.cantidad(120)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -103,7 +121,7 @@ class Niveles{
         cajas.add(pilaPlato3)
         
         listasGlobales.tablasCortar().add(game.at(17,3))        // radio
-        radio.inicializar()
+        //radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
 
@@ -143,7 +161,7 @@ object nivel1 inherits Niveles{
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
         pedidosNivel1.iniciar()
         const isla4 = new Islas(position=game.at(8,13))
@@ -188,7 +206,7 @@ object nivel2 inherits Niveles{
         
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
 
 
@@ -226,7 +244,7 @@ object nivel3 inherits Niveles{
     override method iniciarNivel(){
         cajas.clear()
         mesas.clear()
-        menu.recetasDisponibles().clear()
+        pedidosActivos.recetasDisponibles().clear()
 
 
 
@@ -277,6 +295,8 @@ object resumenNilvel{
     method iniciar() {
         activo = true
         config.configurarTeclasEntreNivel()
+        
+        
 
         if(contadorPedidos.contador() == 7){
             mostrando = entreNivelSuperado
@@ -284,10 +304,17 @@ object resumenNilvel{
         } else {
             mostrando = entreNivelFallido
             mostrando.mostrar()
+            
             }
+        game.addVisual(cont_dig_1)
+        cont_dig_1.position(game.at(12,12))
     }
 
     method presionarTecla() {
+        cont_dig_1.position(game.at(6,1))
+        game.removeVisual(cont_dig_1)
+        contadorPedidos.contador(0)
+        cont_dig_1.cambiarImagen(0)
         mostrando.ocultar()
         mostrando = null
         activo = false
@@ -296,10 +323,10 @@ object resumenNilvel{
 }
 
 object entreNivelSuperado inherits Desplegables {
-    override method image() =  "prueba-entre-nivel-superado.jpg"
+    override method image() =  "prueba-entre-nivel-superado-2.jpg"
 }
 
 object entreNivelFallido inherits Desplegables {
-    override method image() = "prueba-entre-nivel-fallido.jpg"
+    override method image() = "prueba-entre-nivel-fallido-4.jpg"
     
 }
