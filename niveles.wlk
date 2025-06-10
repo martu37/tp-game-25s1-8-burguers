@@ -6,6 +6,7 @@ import config.*
 import utensilios.*
 import ingredientes.*
 import recetas.*
+import sonidos.*
 
 
 object menuInicial {
@@ -101,6 +102,8 @@ class Niveles{
         cajas.add(pilaPlato2)
         cajas.add(pilaPlato3)
         
+        listasGlobales.tablasCortar().add(game.at(17,3))        // radio
+        radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
 

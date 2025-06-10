@@ -3,6 +3,7 @@ import colisiones.*
 import niveles.*
 import utensilios.*
 import wollok.game.*
+import sonidos.*
 
 object config {
     var property menuActivo = true
@@ -14,6 +15,7 @@ object config {
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
+        keyboard.k().onPressDo({radio.cambiarEstacion()})
 	}
 
     method configurarTeclasMenu() {   
@@ -40,7 +42,7 @@ object config {
     }
 
     method configurarTeclasEntreNivel() {
-        keyboard.any().onPressDo({
+        keyboard.alt().onPressDo({
             if(resumenNilvel.activo()){
                 resumenNilvel.presionarTecla()
             }
