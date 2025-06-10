@@ -76,6 +76,7 @@ object listasGlobales {
         islas.clear()
         cajas.clear()
         //tablasCortar.clear()
+        musicaFondo.stop()
         hornallas.clear()
         celdasOcupadas.posiciones().clear()
         chef1.reiniciar()
@@ -85,12 +86,23 @@ object listasGlobales {
 }
 
 object musicaFondo{
+    const fondo = game.sound("fondoGente.mp3")
+    const musica = game.sound("cancion-1.mp3")
 	method play(){
-        const cancion = game.sound("fondoGente.mp3")
-        cancion.shouldLoop(true)
-        cancion.volume(0.5)
-        cancion.play()
+        
+        fondo.shouldLoop(true)
+        fondo.volume(0.5)
+        fondo.play()
+        
+        musica.shouldLoop(true)
+        musica.volume(0.4)
+        musica.play()
 	}
+
+    method stop(){
+        fondo.stop()
+        musica.stop()
+    }
 }
 
 object enManoAuxiliar{

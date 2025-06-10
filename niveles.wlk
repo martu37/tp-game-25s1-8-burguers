@@ -60,7 +60,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(120)
+        contador.cantidad(5)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -71,7 +71,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(160)
+        contador.cantidad(10)
         nivel2.iniciarNivel()
         nivel2.inicializar()
     }
