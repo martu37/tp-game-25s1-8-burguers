@@ -1,5 +1,5 @@
 [![Review Assignment Due Date](https://classroom.github.com/assets/deadline-readme-button-22041afd0340ce965d47ae6ef1cefeee28c7c493a6346c4f15d667ab976d596c.svg)](https://classroom.github.com/a/YjGR6I4h)
-8-Burguers
+![titulo](https://github.com/user-attachments/assets/f16fb05e-cce4-4a0c-a7e6-1e0641c3a54c)
 
 ## Equipo de desarrollo
 
