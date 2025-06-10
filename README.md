@@ -8,7 +8,7 @@
 - Bruno Coria
 
 ## Capturas
-https://github.com/user-attachments/assets/1f7fa6ab-2d17-4936-bea3-24d4fd75e7a8
+![hola](https://github.com/user-attachments/assets/1f7fa6ab-2d17-4936-bea3-24d4fd75e7a8)
 (agregar)
 
 ## Reglas de Juego / Instrucciones
