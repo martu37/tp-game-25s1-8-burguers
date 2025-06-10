@@ -8,11 +8,11 @@ describe "Test de cebolla"{
     }
 
     test "cebolla se instancia correctamente" {
-    assert.equals("Cebolla", cebolla.nombre())
-    assert.that(cebolla.puedeCocinarse())
+    assert.equals("cebolla", cebolla.nombre())
+    assert.notThat(cebolla.puedeCocinarse())
     assert.that(cebolla.puedeCortarse())
     assert.equals(crudo, cebolla.estadoActual())
-    assert.equals("cebollaCruda.png", cebolla.imagenActual())
+    assert.equals("cebolla_cruda.png", cebolla.estadoImagenes())
 }
 
     test "cebolla recién creada está cruda" {

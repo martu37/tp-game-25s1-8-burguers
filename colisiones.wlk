@@ -28,11 +28,11 @@ object zonaValida {
 }
 
 object arriba {
-	method siguiente(position) = position.up(1)
+	method siguiente(position) = position.up(1)	// Movimiento de 1 unidad
 
-	method sigDoble(position) = position.up(2) 
+	method sigDoble(position) = position.up(2) 	// Movimiento de 2 unidades
 	
-	method orientacion() = "arriba"
+	method orientacion() = "arriba"		// Devuelve string para sprites
 }
 
 object abajo {
