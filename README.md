@@ -3,9 +3,9 @@
 
 ## Equipo de desarrollo
 
-- Martina Cornejo
-- Emanuel Fiorelli
-- Bruno Coria
+- **Martina Cornejo**
+- **Emanuel Fiorelli**
+- **Bruno Coria**
 
 ## Capturas
 

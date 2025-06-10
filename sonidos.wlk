@@ -22,6 +22,24 @@ object sonidos{
 
 }
 
+object soundProducer {
+
+  var provider = game
+
+  method provider(_provider){
+    provider = _provider
+  }
+
+  method sound(audioFile) = provider.sound(audioFile)
+
+}
+
+object soundProviderMock {
+
+  method sound(audioFile) = soundMock
+
+}
+
 object radio{
     const property position = game.at(17,3)
     const property image = null
@@ -29,7 +47,7 @@ object radio{
     const property estaciones = ["cancion-1.mp3", "cancion-2.mp3", "cancion-3.mp3", "cancion-4.mp3", "cancion-5.mp3"]
     var property estacionActual = estaciones.first()
     const efectoRadio = game.sound("efectoRadio.mp3")
-    var property cancion = game.sound(estacionActual)
+    const property cancion = game.sound(estacionActual)
     
     method inicializar() {
         game.addVisual(self)
@@ -38,7 +56,7 @@ object radio{
         estacionActual = estaciones.first()
         game.sound(estacionActual).play()
     }
-    
+    method parar() = cancion.stop()
     method cambiarEstacion() {
         //cancion.pause()
         

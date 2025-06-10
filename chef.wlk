@@ -7,19 +7,17 @@ import niveles.*
 import ingredientes.*
 import sonidos.*
 
-class Chef{
-    // Atributos en común
-    var property position = null    //Posición que se inicializa en cada instancia
-    var property orientacion = null     // Hacia donde mira el chef
-    var property agarrando = null   // Qué está agarrando el chef
-    var property image = null   // Imagen del chef
+
+
+
+object chef1 {
+    var property position = game.at(2,4) //posicion del chef
+    var property orientacion = null // hacía donde esta mirando el chef
+    var property agarrando = null // que esta agarrando el chef
+    var property image = "chef1_abajo_null.png" // "chef1_base_abajo_null.png"
     const property puedeCocinarse = false //auxiliar para mantener polimorfirsmo
     var property estaCortando = false // auxiliar para mantener polimorfismo
     const property estadoActual = null // auxiliar para mantener polimorfismo
-
-
-
-    method inicializar(){}
 
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa, por ejemplo, al pulsar W y recibe el objeto "arriba"
@@ -195,26 +193,4 @@ class Chef{
     method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
     method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
     method ingredienteCortable() = self.IngredienteEnTablaCorte().puedeCortarse()
-
-
 }
-
-object chef1 inherits Chef{
-    
-
-    override method inicializar(){
-        image = "chef1_abajo_null.png"
-    }
-
-}
-
-object chef2 inherits Chef{
-
-    override method inicializar(){
-        image = "chef2_abajo_null.png"
-
-    }
-
-    override method actualizarImagen() {image = "chef2_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}// Cambia la imagen por otra con la nueva orientacion
-}
-

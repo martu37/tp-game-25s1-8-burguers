@@ -42,7 +42,7 @@ object menuInicial {
         config.menuActivo(false)
         game.removeVisual(menuImagen)
         musicaFondo.play()
-        contador.cantidad(120)
+        contador.cantidad(30)
         nivel1.iniciarNivel()
         nivel1.inicializar()
     }
@@ -77,7 +77,6 @@ class Niveles{
     method iniciarNivel(){
         // Reinicia la posición del chef
         chef1.position(game.at(2,4))
-        chef2.position(game.at(17,4))
         //Se asegura que los atributos estén limpios cuando comienza el juego
         //cajas.clear()
         //mesas.clear()
@@ -130,10 +129,7 @@ class Niveles{
 
     method inicializar(){
         config.configurarTeclas()
-        chef1.inicializar()
-        chef2.inicializar()
         game.addVisual(chef1)
-        game.addVisual(chef2)
 
         //hacer que las mesas del fondo tengan colisiones y sean "usables"
         const mesaFondo = new IslasFondo(position = game.at(1, 3))
@@ -300,10 +296,10 @@ object resumenNilvel{
 }
 
 object entreNivelSuperado inherits Desplegables {
-    override method image() =  "prueba-entre-nivel-superado-1.jpg"
+    override method image() =  "prueba-entre-nivel-superado.jpg"
 }
 
 object entreNivelFallido inherits Desplegables {
-    override method image() = "prueba-entre-nivel-fallido-1.jpg"
+    override method image() = "prueba-entre-nivel-fallido.jpg"
     
 }
