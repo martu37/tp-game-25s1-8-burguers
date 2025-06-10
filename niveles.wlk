@@ -78,6 +78,13 @@ object menuInicial {
 
     method nivel3() {
         self.elegirNivel3()
+        activo = false
+        config.menuActivo(false)
+        game.removeVisual(menuImagen)
+        musicaFondo.play()
+        contador.cantidad(240)
+        nivel3.iniciarNivel()
+        nivel3.inicializar()
     }
 
     method nivel4() {
@@ -242,12 +249,53 @@ object nivel2 inherits Niveles{
 object nivel3 inherits Niveles{
     override method pedidos() = pedidosNivel3
     override method iniciarNivel(){
+
         cajas.clear()
         mesas.clear()
         pedidosActivos.recetasDisponibles().clear()
+        //Islas
+        const mesa1 = new IslaAbajo(position = game.at(3,8))
+        const mesa2 = new IslaAbajoHornalla(position = game.at(5,8))
+        const mesa3 = new IslaAbajo(position = game.at(8,8))
+        const mesa4 = new IslaAbajoTabla(position = game.at(11,8))
+        const codo1 = new CodoArribaIzquierda(position = game.at(14,8))
+        const mesa5 = new IslaCostado(position = game.at(15,9))
+        const codo2 = new CodoAbajoIzquierda(position = game.at(14,13))
+        const mesa6 = new IslaAbajo(position = game.at(11,14))
+        const mesa7 = new IslaAbajo(position = game.at(8,14))
+        const codo3 = new CodoAbajoDerecha(position = game.at(6,13))
+        const mesa8 = new IslaCostadoHornalla(position = game.at(12,10))
+
+        //Activar Islas (el orden importa)
+        mesas.add(mesa1)
+        mesas.add(mesa3)
+        mesas.add(mesa2)
+        mesas.add(mesa4)
+        mesas.add(mesa5)
+        mesas.add(codo1)
+        mesas.add(codo2)
+        mesas.add(mesa6)
+        mesas.add(mesa7)
+        mesas.add(codo3)
+        mesas.add(mesa8)
+
+        //Cajas
+        const cajaCeb = new CajaCebolla(position = game.at(13,13))
+        const cajaPat = new CajaPaty(position = game.at(14,13))
+        const cajaLechu = new CajaLechuga(position = game.at(17,17))
+        const cajaTomat = new CajaTomate(position = game.at(2,17))
+        const cajaP = new CajaPan(position = game.at(2,8))
+
+        //Activa cajas
+        cajas.add(cajaCeb)
+        cajas.add(cajaPat)
+        cajas.add(cajaLechu)
+        cajas.add(cajaTomat)
+        cajas.add(cajaP)
 
 
 
+        super()
     }
 }
 
