@@ -210,3 +210,29 @@ class TemporizadorPedidos {
         })
     }
 }
+
+object contadorPedidos {
+    var property contador = 0
+    method aumentarContador() {
+        contador += 1
+        self.actualizar_digitos()
+    }
+    method calcularUnidades() = contador%10
+    method calcularDecenas() = self.dividir_y_truncar(contador, 10) 
+    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
+    method actualizar_digitos() {
+        cont_dig_1.cambiarImagen(self.calcularDecenas())
+    }
+}
+
+object cont_dig_1 {
+    var property image = "cero_1.png"
+    var property position =  game.at(6,1)
+    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
+    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
+}
+
+object cont_dig_2 {
+    var property image = "siete_1.png"
+    var property position = game.at(7,1)
+}

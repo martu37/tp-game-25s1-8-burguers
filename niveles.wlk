@@ -110,7 +110,8 @@ class Niveles{
         //Cestos de Basura -> se agrega a la lista de mesas
         //const basurero1 = new CestoBasura(position = game.at(4, 7))
 
-        
+        game.addVisual(cont_dig_1)
+        game.addVisual(cont_dig_2)
 
 
 
@@ -150,12 +151,14 @@ object nivel1 inherits Niveles{
         const isla2 = new Islas(position=game.at(5,7))
         const isla3 = new IslasConTabla(position=game.at(8,7))
         const isla5 = new IslasConHornalla(position=game.at(11,13))
+        const entrega = new Entrega(position=game.at(18,12))
         mesas.add(isla1)
         mesas.add(isla2)
         mesas.add(isla3)
         mesas.add(isla4)
         mesas.add(isla5)
-        
+        game.addVisual(entrega)
+        entrega.inicializar()
 
 
 

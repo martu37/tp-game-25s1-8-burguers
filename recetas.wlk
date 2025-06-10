@@ -1,6 +1,7 @@
 import ingredientes.*
 import config.*
 import niveles.*
+import utensilios.*
 
 class Recetas {
     var property position
@@ -12,7 +13,7 @@ class Recetas {
 
     method inicializar(y) {
         posY = y
-        menu.agregarRecetas(self)
+        menu.agregarPedido(self)
         game.addVisual(self)
         temporizador = new TemporizadorPedidos(position = position.down(1),pedido = self)
         const id = "remover_" + listasGlobales.i()
@@ -29,7 +30,7 @@ class Recetas {
     method removerPedido() {
         game.removeVisual(self)
         pedidoActivo = false
-        menu.eliminarRecetas(self)
+        menu.eliminarPedidoCompletado(self)
         menuInicial.nivelActual().pedidos().y(menuInicial.nivelActual().pedidos().y() + 4)
         game.schedule(5000, {menuInicial.nivelActual().pedidos().generarPedido(menuInicial.nivelActual().pedidos().platosXnivel(),posY)})
     } 
@@ -80,7 +81,7 @@ class Receta4 inherits Recetas {
     }
 }
 
-class Receta5 inherits Recetas {
+class Receta5 inherits Recetas {    
     override method image() = "receta-paty-queso-lechuga-tomate-1.png"
 
     override method inicializar(y){
@@ -95,8 +96,41 @@ class Receta5 inherits Recetas {
 
 object menu{
     const property recetasDisponibles = []
-    method agregarRecetas(receta){recetasDisponibles.add(receta)}
+    method agregarPedido(receta){recetasDisponibles.add(receta)}
     method eliminarRecetas(receta) {recetasDisponibles.remove(receta)} 
+    method eliminarPedidoCompletado(pedido) {
+        self.recetasDisponibles().remove(pedido)
+        game.removeVisual(pedido)
+    }
+}
+
+class Entrega {
+    var property position
+    method estadoActual() = false
+    method inicializar() {
+        game.onCollideDo(self, {objeto => self.verificarObjetoEntrega(objeto)})
+    }
+    
+    method verificarObjetoEntrega(objeto){
+        if(objeto.className() == "utensilios.Plato") {self.verificarPlato(objeto)}
+    }
+    
+    method verificarPlato(plato) {
+            if(!self.encontrarCoincidencia(plato).isEmpty()){
+                menu.eliminarPedidoCompletado(self.encontrarCoincidencia(plato).first())
+                contadorPedidos.aumentarContador()
+                listasGlobales.objetos().remove(plato)
+                plato.image("tick.png")
+                game.schedule(2500, {game.removeVisual(plato)})
+
+            } else {
+                plato.image("error.png")
+                listasGlobales.objetos().remove(plato)
+            }
+    }
+    
+    //method encontrarCoincidencia(plato) = menu.recetasDisponibles().any({pedido => plato.ingredientes().difference(pedido.ingredientes())})
+    method encontrarCoincidencia(plato) = menu.recetasDisponibles().filter({receta => receta.ingredientes() == plato.ingredientesNombres()}).asList()
 }
 
 
