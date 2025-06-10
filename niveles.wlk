@@ -77,6 +77,7 @@ class Niveles{
     method iniciarNivel(){
         // Reinicia la posición del chef
         chef1.position(game.at(2,4))
+        chef2.position(game.at(17,4))
         //Se asegura que los atributos estén limpios cuando comienza el juego
         //cajas.clear()
         //mesas.clear()
@@ -129,7 +130,10 @@ class Niveles{
 
     method inicializar(){
         config.configurarTeclas()
+        chef1.inicializar()
+        chef2.inicializar()
         game.addVisual(chef1)
+        game.addVisual(chef2)
 
         //hacer que las mesas del fondo tengan colisiones y sean "usables"
         const mesaFondo = new IslasFondo(position = game.at(1, 3))
@@ -182,8 +186,10 @@ object nivel1 inherits Niveles{
 }
 
 object nivel2 inherits Niveles{
+    
     override method pedidos() = pedidosNivel2
     override method iniciarNivel(){
+        
         cajas.clear()
         mesas.clear()
         menu.recetasDisponibles().clear()

@@ -9,13 +9,24 @@ object config {
     var property menuActivo = true
 
 	method configurarTeclas() {
+        //Teclas Chef 1
         keyboard.w().onPressDo({chef1.irA(arriba)})
 		keyboard.d().onPressDo({chef1.irA(derecha)})
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
-		keyboard.h().onPressDo({chef1.AoS()})
-		keyboard.j().onPressDo({chef1.cortar()})
-        keyboard.k().onPressDo({radio.cambiarEstacion()})
+		keyboard.v().onPressDo({chef1.AoS()})
+		keyboard.b().onPressDo({chef1.cortar()})
+        //Teclas chef 2
+        keyboard.up().onPressDo({chef2.irA(arriba)})
+		keyboard.right().onPressDo({chef2.irA(derecha)})
+		keyboard.left().onPressDo({chef2.irA(izquierda)})
+		keyboard.down().onPressDo({chef2.irA(abajo)})
+		keyboard.k().onPressDo({chef2.AoS()})
+		keyboard.l().onPressDo({chef2.cortar()})
+
+
+
+        keyboard.p().onPressDo({radio.cambiarEstacion()})
 	}
 
     method configurarTeclasMenu() {   
@@ -90,7 +101,7 @@ object musicaFondo{
 object enManoAuxiliar{
 
 	method enMano(agarrando){
-		agarrando.position(game.at(16,1))
+		agarrando.position(game.at(15,1))
 		game.addVisual(agarrando)
 		textoEnMano.actualizarTexto(agarrando)
 
