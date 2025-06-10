@@ -6,7 +6,11 @@ class Pedidos{
 
     method platosPorNivel() 
 
-    method iniciar()
+    method iniciar(){
+        self.generarPedido(y)
+        game.schedule(10000, {self.generarPedido(y)})
+        game.schedule(20000, {self.generarPedido(y)})
+    }
 
     method generarPedido(yAct) {
         const indice = self.dificultadNivel().randomUpTo(self.platosPorNivel()).truncate(0) // 0 a 4 = 5 recetas posibles
@@ -28,43 +32,19 @@ class Pedidos{
 object pedidosNivel1 inherits Pedidos {
     override method platosPorNivel() = 2
     override method dificultadNivel() = 0 //hace que la minima receta que pueda aparecer sea la 0, la cual es muy facil
-
-    override method iniciar() {
-        self.generarPedido(y)
-        game.schedule(10000, {(y)})
-        game.schedule(20000, {(y)})
-    }
 }
 
 object pedidosNivel2 inherits Pedidos {
     override method platosPorNivel() = 3
-    override method dificultadNivel() = 2 //hace que la minima receta que pueda aparecer sea la 0, la cual es muy facil
-
-    override method iniciar() {
-        self.generarPedido(y)
-        game.schedule(10000, {self.generarPedido(y)})
-        game.schedule(20000, {self.generarPedido(y)})
-    }
+    override method dificultadNivel() = 0 //hace que la minima receta que pueda aparecer sea la 0, la cual es muy facil
 }
 
 object pedidosNivel3 inherits Pedidos {
     override method platosPorNivel() = 4
     override method dificultadNivel() = 1 //hace que la minima receta que pueda aparecer sea la 1, la cual es fácil
-
-    override method iniciar() {
-        self.generarPedido(y)
-        game.schedule(10000, {self.generarPedido(y)})
-        game.schedule(20000, {self.generarPedido(y)})
-    }
 }
 
 object pedidosNivel4 inherits Pedidos {
     override method platosPorNivel() = 5
     override method dificultadNivel() = 2 //hace que la minima receta que pueda aparecer sea la 2, la cual tiene su complejidad
-
-    override method iniciar() {
-        self.generarPedido(y)
-        game.schedule(10000, {self.generarPedido(y)})
-        game.schedule(20000, {self.generarPedido(y)})
-    }
 }
