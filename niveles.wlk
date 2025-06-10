@@ -408,7 +408,7 @@ object tutorial inherits Desplegables{
     
 }
 
-object resumenNilvel{
+object resumenNivel{
     var property activo = null 
     var property mostrando = null
     var property nivelPasado = null
@@ -433,6 +433,7 @@ object resumenNilvel{
     }
 
     method presionarTecla() {
+        musicaFondo.stop()
         cont_dig_1.position(game.at(6,1))
         game.removeVisual(cont_dig_1)
         contadorPedidos.contador(0)

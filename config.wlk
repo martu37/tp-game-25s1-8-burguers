@@ -57,8 +57,8 @@ object config {
 
     method configurarTeclasEntreNivel() {
         keyboard.alt().onPressDo({
-            if(resumenNilvel.activo()){
-                resumenNilvel.presionarTecla()
+            if(resumenNivel.activo()){
+                resumenNivel.presionarTecla()
             }
         })
     }
@@ -87,7 +87,6 @@ object listasGlobales {
         islas.clear()
         cajas.clear()
         //tablasCortar.clear()
-        musicaFondo.stop()
         hornallas.clear()
         celdasOcupadas.posiciones().clear()
         chef1.reiniciar()
@@ -98,15 +97,15 @@ object listasGlobales {
 
 object musicaFondo{
     const fondo = game.sound("fondoGente.mp3")
-    const musica = game.sound("cancion-1.mp3")
+    const musica = game.sound("fondoOvercooked.mp3")
 	method play(){
         
         fondo.shouldLoop(true)
-        fondo.volume(0.5)
+        fondo.volume(0.6)
         fondo.play()
         
         musica.shouldLoop(true)
-        musica.volume(0.4)
+        musica.volume(0.12)
         musica.play()
 	}
 
@@ -165,7 +164,7 @@ object contador {
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
             
-            resumenNilvel.iniciar()
+            resumenNivel.iniciar()
         }
     }
 
@@ -257,7 +256,7 @@ object contadorPedidos {
         if(contador == 7){
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
-            resumenNilvel.iniciar()
+            resumenNivel.iniciar()
         }
     }
 }

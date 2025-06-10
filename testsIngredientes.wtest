@@ -12,7 +12,11 @@ describe "Test de cebolla"{
     assert.notThat(cebolla.puedeCocinarse())
     assert.that(cebolla.puedeCortarse())
     assert.equals(crudo, cebolla.estadoActual())
+<<<<<<< HEAD
     assert.equals("cebollaCruda-1.png", cebolla.image())
+=======
+    assert.equals("cebolla_cruda.png", cebolla.estadoImagenes())
+>>>>>>> 23f4a9a4efdfb530fa80295f86a298d25fa34d74
 }
 
     test "cebolla recién creada está cruda" {
