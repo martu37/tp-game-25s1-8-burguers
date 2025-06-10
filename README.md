@@ -3,7 +3,7 @@
 
 ## Equipo de desarrollo
 
-- Martina Cornejo
+- Martina Cornejo ![chef1](https://github.com/user-attachments/assets/47535556-04c0-4f14-8e4c-bb5ba40720e3)
 - Emanuel Fiorelli
 - Bruno Coria
 
