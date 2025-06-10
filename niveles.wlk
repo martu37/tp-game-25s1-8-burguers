@@ -106,7 +106,6 @@ class Niveles{
 
     method iniciarNivel(){
         // Reinicia la posición del chef
-        chef1.position(game.at(2,4))
         //Se asegura que los atributos estén limpios cuando comienza el juego
         //cajas.clear()
         //mesas.clear()
@@ -159,7 +158,8 @@ class Niveles{
         self.agregarCajas()
         self.mostrarCajas()
         self.agregarMesas()
-        game.addVisual(textoEnMano)
+        game.addVisual(textoEnMano1)
+        game.addVisual(textoEnMano2)
         contador.inicializar()      
     }
 
@@ -171,8 +171,6 @@ class Niveles{
     method inicializar(){
         self.pedidos().iniciar()
         config.configurarTeclas()
-        game.addVisual(chef1)
-
         //hacer que las mesas del fondo tengan colisiones y sean "usables"
         const mesaFondo = new IslasFondo(position = game.at(1, 3))
         mesaFondo.inicializar()
@@ -214,7 +212,8 @@ object nivel1 inherits Niveles{
 
         super()
 
-
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 
 
@@ -257,6 +256,8 @@ object nivel2 inherits Niveles{
         cajas.add(cajaPaty)
 
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 
 
@@ -316,6 +317,8 @@ object nivel3 inherits Niveles{
 
 
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 }
 
@@ -372,6 +375,8 @@ object nivel4 inherits Niveles {
         cajas.add(cajaQ)
         
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 }
 

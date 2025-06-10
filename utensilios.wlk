@@ -346,13 +346,13 @@ class Plato {
         }
     }
 
-    method agarrarCocinado(sarten) {
+    method agarrarCocinado(sarten,chef) {
         if(sarten.enSarten() != null){
             if(self.checkRepetido(sarten.enSarten())){
                 self.agregarIngrediente(sarten.enSarten())
                 sarten.enSarten(null)
                 sarten.actualizarImagen()
-                textoEnMano.actualizarTexto(self)
+                chef.actualizarEnManoTexto(self)
             }
         }
     }

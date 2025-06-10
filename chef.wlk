@@ -10,14 +10,20 @@ import sonidos.*
 
 
 
-object chef1 {
-    var property position = game.at(2,4) //posicion del chef
+class Chef {
+    var property position = null //posicion del chef //PARA INIT
     var property orientacion = null // hacía donde esta mirando el chef
     var property agarrando = null // que esta agarrando el chef
-    var property image = "chef1_abajo_null.png" // "chef1_base_abajo_null.png"
+    var property image = null // "chef1_base_abajo_null.png" //PARA INIT
     const property puedeCocinarse = false //auxiliar para mantener polimorfirsmo
     var property estaCortando = false // auxiliar para mantener polimorfismo
     const property estadoActual = null // auxiliar para mantener polimorfismo
+
+    method init(pos) {
+        position = pos
+        game.addVisual(self)
+        celdasOcupadas.ocupar(position)
+    }
 
     method reiniciar() {
         self.agarrando(null)
@@ -27,7 +33,9 @@ object chef1 {
     // Metodo para cambiar la posicion del personaje
     method irA(direccion){ // Se activa, por ejemplo, al pulsar W y recibe el objeto "arriba"
         if(!celdasOcupadas.estaOcupada(direccion.siguiente(position)) and zonaValida.dentroDelLimite(direccion.siguiente(position)) and !estaCortando){  // Si la nueva celda no esta ocupada y esta dentro del rango permitido adopta la nueva posicion
+            celdasOcupadas.desocupar(position)
             position = direccion.siguiente(position) // Cambia la posicion
+            celdasOcupadas.ocupar(position)
         }
         //if(!estaCortando){                // Si se descomenta ya no da vueltas mientras corta
             orientacion = direccion //cambia la orientación hacía donde intento moverse, allá logrando moverse o no
@@ -36,7 +44,7 @@ object chef1 {
         
     }
 
-    method actualizarImagen() {image = "chef1_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}// Cambia la imagen por otra con la nueva orientacion
+    method actualizarImagen() // Cambia la imagen por otra con la nueva orientacion
 
     method checkAgarrando() { // Se usa para actualizar la imagen, devuelve el nombre del objeto que esta agarrando, en caso de que este agarrando algo.
         if(agarrando == null){
@@ -61,7 +69,7 @@ object chef1 {
         if(self.buscarIngrediente() != null){ //busca un ingrediente en su posición actual
             agarrando = self.buscarIngrediente() // agarra el objeto en su posición actual
             self.eliminarVisual(self.buscarIngrediente()) //elimina el visual del objeto que encontro
-            enManoAuxiliar.enMano(agarrando) // envia el visual al recuadro de la esquina inferior derecha
+            self.actualizarEnManoObjeto() // envia el visual al recuadro de la esquina inferior derecha
             self.actualizarImagen() // actualiza la imagen del chef para que se vea agarrando al objeto
             return null // sale del metodo para no activar el If(not self.hayCaja()) (se usa como un break)
         } else self.sacarItem() // en caso de no tener un objeto en su misma posicion, intenta sacarlo de una caja
@@ -75,26 +83,26 @@ object chef1 {
         if(self.buscarIngrediente() != null){ //busca si tiene un ingrediente en su posicion
             if(self.buscarIngrediente().esEmplatable()){ //en caso de encontrar un ingrediente, verifica si lo puede emplatar
                 agarrando.agregarIngrediente(self.buscarIngrediente()) // si es emplatable, lo guarda en el plato
-                textoEnMano.actualizarTexto(agarrando) //actualiza el texto que indica que hay en el plato, abajo del recuadro de la esquina inferior derecha
+                self.actualizarEnManoTexto() //actualiza el texto que indica que hay en el plato, abajo del recuadro de la esquina inferior derecha
                 }
             if(self.buscarIngrediente() != null and self.buscarPlatoSarten()){ // la primera verificacion se vuelve a hacer para evitar errores, luego se busca saber si lo que encontro, en lugar de ser un ingrediente es una sarten o un plato
-                agarrando.agarrarCocinado(self.buscarIngrediente()) //en caso de encontrar algo, intenta sacarlo de la sarten.
+                agarrando.agarrarCocinado(self.buscarIngrediente(),self) //en caso de encontrar algo, intenta sacarlo de la sarten.
             }
         } else if (self.buscarIngredienteEnIsla1() != null){ //idem anterior a 1 bloque de distancia
                 if(self.buscarIngredienteEnIsla1().esEmplatable()){
                     agarrando.agregarIngrediente(self.buscarIngredienteEnIsla1())
-                    textoEnMano.actualizarTexto(agarrando)
+                    self.actualizarEnManoTexto()
                     }
                     if(self.buscarIngredienteEnIsla1() != null and self.buscarPlatoSartenDist1()){
-                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla1())
+                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla1(),self)
                     }
             } else if(self.buscarIngredienteEnIsla2() != null){ // idem anterior a 2 bloques de distancia
                     if(self.buscarIngredienteEnIsla2().esEmplatable()){
                         agarrando.agregarIngrediente(self.buscarIngredienteEnIsla2())
-                        textoEnMano.actualizarTexto(agarrando)
+                        self.actualizarEnManoTexto()
                         }
                     if(self.buscarIngredienteEnIsla2() != null and self.buscarPlatoSartenDist2()){
-                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla2())
+                        agarrando.agarrarCocinado(self.buscarIngredienteEnIsla2(),self)
                     }
                 } else{
                         self.soltar()
@@ -134,7 +142,7 @@ object chef1 {
     
     method soltarAccion() {
         self.eliminarVisual(agarrando) //elimina la visual auxiliar de abajo a la derecha
-        textoEnMano.text(" ") // elimina el texto de la visual anteriormente nombrada
+        self.borrarEnManoTexto() // elimina el texto de la visual anteriormente nombrada
         self.agregarVisual(agarrando) // agrega la visual en la nueva posición (me di cuenta que no es necesario eliminarla y volver a agregarla, ya que lo unico que estamos haciendo es cambiar su posicion)
         if(self.soltarSarten()){  //verifica si lo que estoy soltando es una sarten
             agarrando.freir() //en caso de estar soltando una sarten, intento comenzar a freir
@@ -162,19 +170,22 @@ object chef1 {
         if(self.buscarIngredienteEnIsla1() != null and self.cercaIsla()){ //verifico si tengo una isla a un bloque de distancia
             agarrando = self.buscarIngredienteEnIsla1() // agarro lo que tengo a un bloque de distancia
             self.eliminarVisual(self.buscarIngredienteEnIsla1()) // elimino el visual de lo que agarre
-            enManoAuxiliar.enMano(agarrando) // agrego abajo a la derecha el visual de lo que estoy agarrando
+            self.actualizarEnManoObjeto() // agrego abajo a la derecha el visual de lo que estoy agarrando
         }
         else{
             if(self.buscarIngredienteEnIsla2() != null and self.cercaIsla()){ // idem anterior a 2 bloques
                 agarrando = self.buscarIngredienteEnIsla2()
                 self.eliminarVisual(self.buscarIngredienteEnIsla2())
-                enManoAuxiliar.enMano(agarrando)
+                self.actualizarEnManoObjeto()
             }
         }
         self.actualizarImagen()
     }
 
     //Metodos auxiliares
+    method actualizarEnManoObjeto()
+    method actualizarEnManoTexto()
+    method borrarEnManoTexto()
     method buscarPlatoSarten() = self.buscarIngrediente().nombre() == "plato" or self.buscarIngrediente().nombre() ==  "sarten" // verifico si el objeto que busque es un plato o una sarten
     method buscarPlatoSartenDist1() = self.buscarIngredienteEnIsla1().nombre() == "plato" or self.buscarIngredienteEnIsla1().nombre() ==  "sarten" //idem anterior a 1 bloque de distancia
     method buscarPlatoSartenDist2() = self.buscarIngredienteEnIsla2().nombre() == "plato" or self.buscarIngredienteEnIsla2().nombre() ==  "sarten" //idem anterior a 2 bloques de distancia 
@@ -193,4 +204,46 @@ object chef1 {
     method buscarIsla1() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.siguiente(position)})})// busca si tiene una isla a 1 celda de distancia de su orientacion actual
     method buscarIsla2() = listasGlobales.islas().any({isla => isla.posicionesReales().any({pos => pos == orientacion.sigDoble(position)})}) //Idem anterior a 2 celdas
     method ingredienteCortable() = self.IngredienteEnTablaCorte().puedeCortarse()
+}
+
+object chef1 inherits Chef {
+    override method init(pos){
+        image = "chef1_abajo_null.png"
+        super(pos)
+    }
+
+    override method actualizarImagen() {image = "chef1_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}
+
+    override method actualizarEnManoObjeto(){
+        enManoAuxiliar.enMano1(agarrando)
+    }
+
+    override method actualizarEnManoTexto(){
+        textoEnMano1.actualizarTexto(agarrando)
+    }
+
+    override method borrarEnManoTexto(){
+        textoEnMano1.text(" ")
+    }
+}
+
+object chef2 inherits Chef {
+    override method init(pos){
+        image = "chef2_abajo_null.png"
+        super(pos)
+    }
+
+    override method actualizarImagen() {image = "chef2_" + orientacion.orientacion() + "_" + self.checkAgarrando() + ".png"}
+
+    override method actualizarEnManoObjeto(){
+        enManoAuxiliar.enMano2(agarrando)
+    }
+
+    override method actualizarEnManoTexto(){
+        textoEnMano2.actualizarTexto(agarrando)
+    }
+
+    override method borrarEnManoTexto(){
+        textoEnMano2.text(" ")
+    }
 }

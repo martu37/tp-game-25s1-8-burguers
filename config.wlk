@@ -12,13 +12,21 @@ object config {
     var property menuActivo = true
 
 	method configurarTeclas() {
+        //Teclas chef 1
         keyboard.w().onPressDo({chef1.irA(arriba)})
 		keyboard.d().onPressDo({chef1.irA(derecha)})
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
-       // keyboard.k().onPressDo({radio.cambiarEstacion()})
+        // keyboard.k().onPressDo({radio.cambiarEstacion()})
+        //Teclas chef 2
+        keyboard.up().onPressDo({chef2.irA(arriba)})
+		keyboard.right().onPressDo({chef2.irA(derecha)})
+		keyboard.left().onPressDo({chef2.irA(izquierda)})
+		keyboard.down().onPressDo({chef2.irA(abajo)})
+		keyboard.o().onPressDo({chef2.AoS()})
+		keyboard.p().onPressDo({chef2.cortar()})
 	}
 
     method configurarTeclasMenu() {   
@@ -117,16 +125,23 @@ object musicaFondo{
 
 object enManoAuxiliar{
 
-	method enMano(agarrando){
-		agarrando.position(game.at(16,1))
+	method enMano1(agarrando){
+		agarrando.position(game.at(15,1))
 		game.addVisual(agarrando)
-		textoEnMano.actualizarTexto(agarrando)
+		textoEnMano1.actualizarTexto(agarrando)
+
+	}
+
+    method enMano2(agarrando){
+		agarrando.position(game.at(17,1))
+		game.addVisual(agarrando)
+		textoEnMano2.actualizarTexto(agarrando)
 
 	}
 		
 }
-object textoEnMano{
-	method position() = game.at(16,0)
+class TextoEnMano{
+	method position()
 	method textColor() = "#ffffff00"
 
 	method actualizarTexto(receptor){
@@ -139,6 +154,14 @@ object textoEnMano{
 	}
 	
 	var property text = " "
+}
+
+object textoEnMano1 inherits TextoEnMano {
+    override method position() = game.at(15,0)
+}
+
+object textoEnMano2 inherits TextoEnMano {
+    override method position() = game.at(17,0)
 }
 
 object contador {
