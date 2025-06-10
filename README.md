@@ -3,9 +3,9 @@
 
 ## Equipo de desarrollo
 
-- ![chef1](assets/readmechef2.png)**Martina Cornejo**      
-- ![chef2](assets/readmechef1.png)**Emanuel Fiorelli** 
-- ![chef3](assets/readmechef1.png)**Bruno Coria** 
+- ![chef1](assets/readmeChef2.png)**Martina Cornejo**      
+- ![chef2](assets/readmeChef1.png)**Emanuel Fiorelli** 
+- ![chef3](assets/readmeChef1.png)**Bruno Coria** 
 
 ## Capturas
 ![menu](assets/readmeSS2.jpg)
