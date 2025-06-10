@@ -42,6 +42,12 @@ object config {
                     menuInicial.nivel2()
                 }
                 })
+
+            keyboard.num3().onPressDo({
+                if(menuInicial.activo()){
+                    menuInicial.nivel3()
+                }
+                })
     }
 
     method configurarTeclasEntreNivel() {
@@ -223,7 +229,7 @@ class TemporizadorPedidos {
 }
 
 object contadorPedidos {
-    var property contador = 6
+    var property contador = 0
     method aumentarContador() {
         contador += 1
         cont_dig_1.cambiarImagen(contador)
