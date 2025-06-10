@@ -3,14 +3,10 @@ import colisiones.*
 import niveles.*
 import utensilios.*
 import wollok.game.*
-<<<<<<< HEAD
 import recetas.*
 import pedidos.*
 
 
-=======
-import sonidos.*
->>>>>>> 8055231ed298054d22bcddffe9eff378682d1e0e
 
 object config {
     var property menuActivo = true
@@ -20,9 +16,9 @@ object config {
 		keyboard.d().onPressDo({chef1.irA(derecha)})
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
-		keyboard.v().onPressDo({chef1.AoS()})
-		keyboard.b().onPressDo({chef1.cortar()})
-        keyboard.k().onPressDo({radio.cambiarEstacion()})
+		keyboard.h().onPressDo({chef1.AoS()})
+		keyboard.j().onPressDo({chef1.cortar()})
+       // keyboard.k().onPressDo({radio.cambiarEstacion()})
 	}
 
     method configurarTeclasMenu() {   
@@ -227,16 +223,15 @@ class TemporizadorPedidos {
 }
 
 object contadorPedidos {
-    var property contador = 0
+    var property contador = 6
     method aumentarContador() {
         contador += 1
         cont_dig_1.cambiarImagen(contador)
-    }
-    method calcularUnidades() = contador%10
-    method calcularDecenas() = self.dividir_y_truncar(contador, 10) 
-    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
-    method actualizar_digitos() {
-        cont_dig_1.cambiarImagen(self.calcularDecenas())
+        if(contador == 7){
+            game.clear()//limpia todos los visuales
+            listasGlobales.reset()
+            resumenNilvel.iniciar()
+        }
     }
 }
 
