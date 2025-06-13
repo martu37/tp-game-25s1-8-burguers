@@ -238,10 +238,12 @@ object nivel2 inherits Niveles{
         const isla2 = new IslasConHornalla(position=game.at(5,12))
         const isla3 = new IslasConTabla(position=game.at(7,7))
         const isla4 = new Islas(position=game.at(10,7))
+        const basura = new CestoBasura(position=game.at(6,7))
         mesas.add(isla1)
         mesas.add(isla2)
         mesas.add(isla3)
         mesas.add(isla4)
+        mesas.add(basura)
 
         const cajaLechuga = new CajaLechuga (position=game.at(12,15))
         const cajaTomate = new CajaTomate (position=game.at(13,15))
