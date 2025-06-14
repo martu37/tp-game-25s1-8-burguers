@@ -352,7 +352,7 @@ class Plato {
                 self.agregarIngrediente(sarten.enSarten())
                 sarten.enSarten(null)
                 sarten.actualizarImagen()
-                chef.actualizarEnManoTexto(self)
+                chef.actualizarEnManoTexto()
             }
         }
     }
@@ -384,7 +384,7 @@ class Sartenes {
 
     method actualizarImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
     
-    method agarrarCocinado(plato) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
+    method agarrarCocinado(plato,chef) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
         if(enSarten != null){
             if(plato.checkRepetido(enSarten)){
                 plato.agregarIngrediente(enSarten)
