@@ -257,6 +257,7 @@ class TemporizadorPedidos {
     method eliminarTemporizador(){
         game.removeVisual(self)
         game.removeTickEvent(idPedido)
+        game.removeTickEvent(idTemporizador)
         pedido.removerPedido()
     } 
 
