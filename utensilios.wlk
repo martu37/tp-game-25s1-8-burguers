@@ -242,7 +242,7 @@ class IslaAbajoTabla inherits IslaAbajo {
 class IslaAbajoHornalla inherits IslaAbajo {
     const property posicionHornallas = [position,position.right(2)]
 
-    method puedeCocinarse() = false
+    override method puedeCocinarse() = false
 
     override method image() = "prueba-isla-abajo-hornalla-1.png"
 
@@ -346,13 +346,13 @@ class Plato {
         }
     }
 
-    method agarrarCocinado(sarten) {
+    method agarrarCocinado(sarten,chef) {
         if(sarten.enSarten() != null){
             if(self.checkRepetido(sarten.enSarten())){
                 self.agregarIngrediente(sarten.enSarten())
                 sarten.enSarten(null)
                 sarten.actualizarImagen()
-                textoEnMano.actualizarTexto(self)
+                chef.actualizarEnManoTexto()
             }
         }
     }
@@ -384,7 +384,7 @@ class Sartenes {
 
     method actualizarImagen()  {image = "sarten_" + self.checkEnSarten() + ".png"}
     
-    method agarrarCocinado(plato) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
+    method agarrarCocinado(plato,chef) { //en este caso sería dejar cocinado pero para aplicar polimorfismo tiene el nombre agarrarCocinando()
         if(enSarten != null){
             if(plato.checkRepetido(enSarten)){
                 plato.agregarIngrediente(enSarten)
@@ -443,4 +443,6 @@ class CestoBasura {
     method puedeCocinarse() = false
     method esPlato(objeto) = objeto.nombre() == "plato"
 }
+
+
 

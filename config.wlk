@@ -5,6 +5,7 @@ import utensilios.*
 import wollok.game.*
 import recetas.*
 import pedidos.*
+import sonidos.*
 
 
 
@@ -12,13 +13,22 @@ object config {
     var property menuActivo = true
 
 	method configurarTeclas() {
+        //Teclas chef 1
         keyboard.w().onPressDo({chef1.irA(arriba)})
 		keyboard.d().onPressDo({chef1.irA(derecha)})
 		keyboard.a().onPressDo({chef1.irA(izquierda)})
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
-       // keyboard.k().onPressDo({radio.cambiarEstacion()})
+        keyboard.k().onPressDo({chef1.radio()})
+        //Teclas chef 2
+        keyboard.up().onPressDo({chef2.irA(arriba)})
+		keyboard.right().onPressDo({chef2.irA(derecha)})
+		keyboard.left().onPressDo({chef2.irA(izquierda)})
+		keyboard.down().onPressDo({chef2.irA(abajo)})
+		keyboard.o().onPressDo({chef2.AoS()})
+		keyboard.p().onPressDo({chef2.cortar()})
+        keyboard.k().onPressDo({chef2.radio()})
 	}
 
     method configurarTeclasMenu() {   
@@ -72,10 +82,6 @@ object listasGlobales {
 	const property hornallas = []
     var property i = 0 //solución parche a que no se pueda cocinar dos veces lo mismo 
 
-    /*method inicializarColisiones() {
-        islas.forEach({isla => isla.inicializar()})
-        cajas.forEach({caja => caja.agregarse()})
-    }*/
 
     method actI() {
         i += 1
@@ -97,36 +103,38 @@ object listasGlobales {
 
 object musicaFondo{
     const fondo = game.sound("fondoGente.mp3")
-    const musica = game.sound("fondoOvercooked.mp3")
 	method play(){
         
         fondo.shouldLoop(true)
-        fondo.volume(0.6)
+        fondo.volume(0.7)
         fondo.play()
         
-        musica.shouldLoop(true)
-        musica.volume(0.12)
-        musica.play()
 	}
 
     method stop(){
         fondo.stop()
-        musica.stop()
     }
 }
 
 object enManoAuxiliar{
 
-	method enMano(agarrando){
+	method enMano1(agarrando){
+		agarrando.position(game.at(11,1))
+		game.addVisual(agarrando)
+		textoEnMano1.actualizarTexto(agarrando)
+
+	}
+
+    method enMano2(agarrando){
 		agarrando.position(game.at(16,1))
 		game.addVisual(agarrando)
-		textoEnMano.actualizarTexto(agarrando)
+		textoEnMano2.actualizarTexto(agarrando)
 
 	}
 		
 }
-object textoEnMano{
-	method position() = game.at(16,0)
+class TextoEnMano{
+	method position()
 	method textColor() = "#ffffff00"
 
 	method actualizarTexto(receptor){
@@ -139,6 +147,14 @@ object textoEnMano{
 	}
 	
 	var property text = " "
+}
+
+object textoEnMano1 inherits TextoEnMano {
+    override method position() = game.at(11,0)
+}
+
+object textoEnMano2 inherits TextoEnMano {
+    override method position() = game.at(16,0)
 }
 
 object contador {
@@ -234,6 +250,7 @@ class TemporizadorPedidos {
     method eliminarTemporizador(){
         game.removeVisual(self)
         game.removeTickEvent(idPedido)
+        game.removeTickEvent(idTemporizador)
         pedido.removerPedido()
     } 
 

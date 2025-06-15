@@ -32,11 +32,23 @@ class Pedidos{
 object pedidosNivel1 inherits Pedidos {
     override method platosPorNivel() = 2
     override method dificultadNivel() = 0 //hace que la minima receta que pueda aparecer sea la 0, la cual es muy facil
+
+    override method iniciar() {
+        self.generarPedido(y)
+        game.schedule(10000, {self.generarPedido(y)})
+        game.schedule(20000, {self.generarPedido(y)})
+    }
 }
 
 object pedidosNivel2 inherits Pedidos {
     override method platosPorNivel() = 3
     override method dificultadNivel() = 0 //hace que la minima receta que pueda aparecer sea la 0, la cual es muy facil
+
+    override method iniciar() {
+        self.generarPedido(y)
+        game.schedule(10000, {self.generarPedido(y)})
+        game.schedule(20000, {self.generarPedido(y)})
+    }
 }
 
 object pedidosNivel3 inherits Pedidos {

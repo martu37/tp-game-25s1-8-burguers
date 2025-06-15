@@ -105,25 +105,9 @@ class Niveles{
     method pedidos() 
 
     method iniciarNivel(){
-        // Reinicia la posición del chef
-        chef1.position(game.at(2,4))
-        //Se asegura que los atributos estén limpios cuando comienza el juego
-        //cajas.clear()
-        //mesas.clear()
+        // radio
+        mesas.add(radio)
 
-
-        //Recetas del nivel
-        //const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
-        //menu.agregarRecetas(receta_2)
-
-
-        //Tipos de islas -> IslasConTabla , IslaCostado, IslaConHornalla, IslaAbajo, Codos
-        //const mesa1 = new Islas(position = game.at(8, 10))
-        // agregar con función add a lista de mesas
-
-
-        //Tipos de cajas -> CajaPan, CajaPaty, CajaQueso, CajaTomate, CajaLechuga, CajaTomate
-        // const cajaT = new CajaTomate(position=game.at(12,15))
         //Estos están modelados ajustados a las mesas del boardGround
         const pilaPlato1 = new CajaPlato(position = game.at(9,18))
         const pilaPlato2 = new CajaPlato(position = game.at(15,18))
@@ -143,13 +127,10 @@ class Niveles{
         game.addVisual(entrega3)
         entrega3.inicializar()
         
-        listasGlobales.tablasCortar().add(game.at(17,3))        // radio
-        //radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
+        listasGlobales.tablasCortar().add(game.at(17,3))
 
-        //Cestos de Basura -> se agrega a la lista de mesas
-        //const basurero1 = new CestoBasura(position = game.at(4, 7))
 
         game.addVisual(cont_dig_1)
         game.addVisual(cont_dig_2)
@@ -159,7 +140,8 @@ class Niveles{
         self.agregarCajas()
         self.mostrarCajas()
         self.agregarMesas()
-        game.addVisual(textoEnMano)
+        game.addVisual(textoEnMano1)
+        game.addVisual(textoEnMano2)
         contador.inicializar()      
     }
 
@@ -171,8 +153,6 @@ class Niveles{
     method inicializar(){
         self.pedidos().iniciar()
         config.configurarTeclas()
-        game.addVisual(chef1)
-
         //hacer que las mesas del fondo tengan colisiones y sean "usables"
         const mesaFondo = new IslasFondo(position = game.at(1, 3))
         mesaFondo.inicializar()
@@ -214,7 +194,8 @@ object nivel1 inherits Niveles{
 
         super()
 
-
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 
 
@@ -259,6 +240,8 @@ object nivel2 inherits Niveles{
         cajas.add(cajaPaty)
 
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 
 
@@ -318,6 +301,8 @@ object nivel3 inherits Niveles{
 
 
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 }
 
@@ -374,6 +359,8 @@ object nivel4 inherits Niveles {
         cajas.add(cajaQ)
         
         super()
+        chef1.init(game.at(2,4)) //inicializa al chef y le asigna su posición
+        chef2.init(game.at(3,4)) // idem arriba
     }
 }
 
@@ -406,7 +393,7 @@ class Desplegables {
 }
 
 object tutorial inherits Desplegables{
-    override method image() = "tutorial-2.gif"
+    override method image() = "tutorial-3.gif"
     
 }
 

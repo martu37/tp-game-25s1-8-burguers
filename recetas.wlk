@@ -31,7 +31,7 @@ class Recetas {
         game.removeVisual(self)
         pedidoActivo = false
         pedidosActivos.recetasDisponibles().remove(self)
-        menuInicial.nivelActual().pedidos().y(menuInicial.nivelActual().pedidos().y() + 4)
+        menuInicial.nivelActual().pedidos().y(menuInicial.nivelActual().pedidos().y() + 5)
         game.schedule(5000, {menuInicial.nivelActual().pedidos().generarPedido(posY)})
     } 
 }
@@ -130,7 +130,7 @@ class Entrega {
             }
     }
     
-    //method encontrarCoincidencia(plato) = menu.recetasDisponibles().any({pedido => plato.ingredientes().difference(pedido.ingredientes())})
+
     method encontrarCoincidencia(plato) = pedidosActivos.recetasDisponibles().filter({receta => receta.ingredientes() == plato.ingredientesNombres()}).asList()
 }
 
