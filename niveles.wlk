@@ -132,8 +132,7 @@ class Niveles{
         listasGlobales.tablasCortar().add(game.at(17,3))
 
 
-        game.addVisual(cont_dig_1)
-        game.addVisual(cont_dig_2)
+        contadorPedidos.inicializar()
 
 
 
@@ -417,16 +416,16 @@ object resumenNivel{
             mostrando.mostrar()
             nivelPasado = false
         }
-        game.addVisual(cont_dig_1)
-        cont_dig_1.position(game.at(12,12))
+        game.addVisual(contadorPedidos.digito_pedidos_1)
+        contadorPedidos.digito_pedidos_1.position(game.at(12,12))
     }
 
     method presionarTecla() {
         musicaFondo.stop()
-        cont_dig_1.position(game.at(6,1))
-        game.removeVisual(cont_dig_1)
+        contadorPedidos.digito_pedidos_1.position(game.at(6,1))
+        game.removeVisual(contadorPedidos.digito_pedidos_1)
         contadorPedidos.contador(0)
-        cont_dig_1.cambiarImagen(0)
+        contadorPedidos.digito_pedidos_1.cambiarImagen(0)
         mostrando.ocultar()
         mostrando = null
         activo = false
