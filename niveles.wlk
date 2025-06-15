@@ -409,7 +409,7 @@ class Desplegables {
 }
 
 object tutorial inherits Desplegables{
-    override method image() = "tutorial-2.gif"
+    override method image() = "tutorial-3.gif"
     
 }
 

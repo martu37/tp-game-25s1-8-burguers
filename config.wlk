@@ -126,14 +126,14 @@ object musicaFondo{
 object enManoAuxiliar{
 
 	method enMano1(agarrando){
-		agarrando.position(game.at(15,1))
+		agarrando.position(game.at(11,1))
 		game.addVisual(agarrando)
 		textoEnMano1.actualizarTexto(agarrando)
 
 	}
 
     method enMano2(agarrando){
-		agarrando.position(game.at(17,1))
+		agarrando.position(game.at(16,1))
 		game.addVisual(agarrando)
 		textoEnMano2.actualizarTexto(agarrando)
 
@@ -157,11 +157,11 @@ class TextoEnMano{
 }
 
 object textoEnMano1 inherits TextoEnMano {
-    override method position() = game.at(15,0)
+    override method position() = game.at(11,0)
 }
 
 object textoEnMano2 inherits TextoEnMano {
-    override method position() = game.at(17,0)
+    override method position() = game.at(16,0)
 }
 
 object contador {
