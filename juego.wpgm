@@ -14,12 +14,5 @@ program Burgers{
   
     menuInicial.iniciar()
     
-    /*
-    musicaFondo.play()
-    nivelPrueba.iniciar() //Agrega los chefs y sus respectiva distrubucion de teclas
-    nivelPrueba.inicializar() //instancia las diferentes clases de elementos que hay en el escenario y las agrega a las listas 
-    */
-    
-    
     game.start()
 }
