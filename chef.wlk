@@ -12,7 +12,7 @@ import sonidos.*
 
 class Chef {
     var property position = null //posicion del chef //PARA INIT
-    var property orientacion = null // hacía donde esta mirando el chef
+    var orientacion = null // hacía donde esta mirando el chef
     var property agarrando = null // que esta agarrando el chef
     var property image = null // "chef1_base_abajo_null.png" //PARA INIT
     const property puedeCocinarse = false //auxiliar para mantener polimorfirsmo

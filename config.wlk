@@ -105,21 +105,21 @@ object listasGlobales {
 
 object musicaFondo{
     const fondo = game.sound("fondoGente.mp3")
-    const musica = game.sound("fondoOvercooked.mp3")
+    const musica = game.sound("")
 	method play(){
         
         fondo.shouldLoop(true)
         fondo.volume(0.6)
         fondo.play()
         
-        musica.shouldLoop(true)
-        musica.volume(0.12)
-        musica.play()
+        //musica.shouldLoop(true)
+        //musica.volume(0.12)
+        //musica.play()
 	}
 
     method stop(){
         fondo.stop()
-        musica.stop()
+        //musica.stop()
     }
 }
 
