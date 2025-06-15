@@ -5,6 +5,7 @@ import utensilios.*
 import wollok.game.*
 import recetas.*
 import pedidos.*
+import sonidos.*
 
 
 
@@ -19,7 +20,7 @@ object config {
 		keyboard.s().onPressDo({chef1.irA(abajo)})
 		keyboard.h().onPressDo({chef1.AoS()})
 		keyboard.j().onPressDo({chef1.cortar()})
-        // keyboard.k().onPressDo({radio.cambiarEstacion()})
+        keyboard.k().onPressDo({chef1.radio()})
         //Teclas chef 2
         keyboard.up().onPressDo({chef2.irA(arriba)})
 		keyboard.right().onPressDo({chef2.irA(derecha)})
@@ -27,6 +28,7 @@ object config {
 		keyboard.down().onPressDo({chef2.irA(abajo)})
 		keyboard.o().onPressDo({chef2.AoS()})
 		keyboard.p().onPressDo({chef2.cortar()})
+        keyboard.k().onPressDo({chef2.radio()})
 	}
 
     method configurarTeclasMenu() {   
@@ -80,10 +82,6 @@ object listasGlobales {
 	const property hornallas = []
     var property i = 0 //solución parche a que no se pueda cocinar dos veces lo mismo 
 
-    /*method inicializarColisiones() {
-        islas.forEach({isla => isla.inicializar()})
-        cajas.forEach({caja => caja.agregarse()})
-    }*/
 
     method actI() {
         i += 1

@@ -12,7 +12,7 @@ import sonidos.*
 
 class Chef {
     var property position = null //posicion del chef //PARA INIT
-    var orientacion = null // hacía donde esta mirando el chef
+    var orientacion = abajo // hacía donde esta mirando el chef
     var property agarrando = null // que esta agarrando el chef
     var property image = null // "chef1_base_abajo_null.png" //PARA INIT
     const property puedeCocinarse = false //auxiliar para mantener polimorfirsmo
@@ -51,6 +51,12 @@ class Chef {
             return agarrando
         } else {
             return agarrando.nombreAgarrando()
+        }
+    }
+
+    method radio(){
+        if(orientacion.siguiente(position) == game.at(17,3)){
+            radio.aux()
         }
     }
 

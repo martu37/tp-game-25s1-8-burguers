@@ -444,3 +444,5 @@ class CestoBasura {
     method esPlato(objeto) = objeto.nombre() == "plato"
 }
 
+
+

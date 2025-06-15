@@ -105,24 +105,9 @@ class Niveles{
     method pedidos() 
 
     method iniciarNivel(){
-        // Reinicia la posición del chef
-        //Se asegura que los atributos estén limpios cuando comienza el juego
-        //cajas.clear()
-        //mesas.clear()
+        // radio
+        mesas.add(radio)
 
-
-        //Recetas del nivel
-        //const receta_2 = new Receta(ingredientes = #{"Pan", "Paty"})
-        //menu.agregarRecetas(receta_2)
-
-
-        //Tipos de islas -> IslasConTabla , IslaCostado, IslaConHornalla, IslaAbajo, Codos
-        //const mesa1 = new Islas(position = game.at(8, 10))
-        // agregar con función add a lista de mesas
-
-
-        //Tipos de cajas -> CajaPan, CajaPaty, CajaQueso, CajaTomate, CajaLechuga, CajaTomate
-        // const cajaT = new CajaTomate(position=game.at(12,15))
         //Estos están modelados ajustados a las mesas del boardGround
         const pilaPlato1 = new CajaPlato(position = game.at(9,18))
         const pilaPlato2 = new CajaPlato(position = game.at(15,18))
@@ -146,6 +131,7 @@ class Niveles{
         //radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
+        listasGlobales.tablasCortar().add(game.at(17,3))
 
         //Cestos de Basura -> se agrega a la lista de mesas
         //const basurero1 = new CestoBasura(position = game.at(4, 7))

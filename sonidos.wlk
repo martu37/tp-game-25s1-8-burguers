@@ -27,6 +27,8 @@ object radio{
     const property position = game.at(17, 3)
     const property image = null
     var property estacionActual = null
+    const property cambioEstacion = game.sound("efectoRadio.mp3")
+    var libre = true
 
     method inicializar(){
         estaciones.randomize()
@@ -35,12 +37,29 @@ object radio{
         estacionActual.play()
     }
 
-    method stop(){
-        estacionActual.stop()
+    method stop(cancion){
+        cancion.stop()
     }
 
     method cambiarEstacion(){
+        libre = false
+        self.stop(estacionActual)
+        estaciones.add(estaciones.first())
+        estaciones.remove(estaciones.first())
 
+        cambioEstacion.volume(0.2)
+        cambioEstacion.play()
+        game.schedule(2000, {
+            self.stop(cambioEstacion)
+            estacionActual = game.sound(estaciones.first())
+            estacionActual.volume(0.5)
+            estacionActual.play()
+            libre = true
+        })
+
+        
     }
+
+    method aux(){if(libre){self.cambiarEstacion()}}
 
 }
