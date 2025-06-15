@@ -127,14 +127,10 @@ class Niveles{
         game.addVisual(entrega3)
         entrega3.inicializar()
         
-        listasGlobales.tablasCortar().add(game.at(17,3))        // radio
-        //radio.inicializar()
         listasGlobales.tablasCortar().add(game.at(1,11))
         listasGlobales.tablasCortar().add(game.at(18,16))
         listasGlobales.tablasCortar().add(game.at(17,3))
 
-        //Cestos de Basura -> se agrega a la lista de mesas
-        //const basurero1 = new CestoBasura(position = game.at(4, 7))
 
         game.addVisual(cont_dig_1)
         game.addVisual(cont_dig_2)

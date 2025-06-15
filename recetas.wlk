@@ -130,7 +130,7 @@ class Entrega {
             }
     }
     
-    //method encontrarCoincidencia(plato) = menu.recetasDisponibles().any({pedido => plato.ingredientes().difference(pedido.ingredientes())})
+
     method encontrarCoincidencia(plato) = pedidosActivos.recetasDisponibles().filter({receta => receta.ingredientes() == plato.ingredientesNombres()}).asList()
 }
 

@@ -242,7 +242,7 @@ class IslaAbajoTabla inherits IslaAbajo {
 class IslaAbajoHornalla inherits IslaAbajo {
     const property posicionHornallas = [position,position.right(2)]
 
-    method puedeCocinarse() = false
+    override method puedeCocinarse() = false
 
     override method image() = "prueba-isla-abajo-hornalla-1.png"
 
