@@ -142,61 +142,59 @@ object textoEnMano{
 }
 
 object contador {
-        const digito_1 = new Digito(position=game.at(1,1))
-        const digito_2 = new Digito_dinamico(position=game.at(2,1))
-        const digito_3 = new Digito_dinamico(position=game.at(3,1))
-        const digito_4 = new Digito_dinamico(position=game.at(4,1))
+    var property cantidad = 0
 
-        method inicializar() {
-            game.addVisual(digito_1)
-            game.addVisual(digito_2)
-            game.addVisual(digito_3)
-            game.addVisual(digito_4)
-            self.iniciar()
-        }
+    const digito_1 = new Digito(position=game.at(1,1))
+    const digito_2 = new Digito_dinamico(position=game.at(2,1))
+    const digito_3 = new Digito_dinamico(position=game.at(3,1))
+    const digito_4 = new Digito_dinamico(position=game.at(4,1))
 
-    var property cantidad = 5
+    method inicializar() {
+        game.addVisual(digito_1)
+        game.addVisual(digito_2)
+        game.addVisual(digito_3)
+        game.addVisual(digito_4)
+        digito_4.cambiarImagen(self.calcular_segundos())
+        digito_3.cambiarImagen(self.calcular_decenas())
+        digito_2.cambiarImagen(self.calcular_minutos())
+        self.iniciar()
+    }
 
-    method aumentar(){
+    method disminuir_cantidad(){
         cantidad -= 1
         if (cantidad <= 0) {
             cantidad = 0  // Asegurarnos que no muestre números negativos
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
-            
             resumenNivel.iniciar()
         }
     }
-
-    method minutos() = self.dividir_y_truncar(cantidad, 60)
-    method segundos_unidad() = cantidad%10
-    method segundos_decenas() = self.dividir_y_truncar(cantidad, 10) % 6
-
-
-    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
+    
     method iniciar() {
-        digito_4.cambiarImagen(self.segundos_unidad())
-        digito_3.cambiarImagen(self.segundos_decenas())
-        digito_2.cambiarImagen(self.minutos())
-        game.onTick(1000, "disminuir cantidad", {
-            self.aumentar()
-            digito_4.cambiarImagen(self.segundos_unidad())
-            digito_3.cambiarImagen(self.segundos_decenas())
-            digito_2.cambiarImagen(self.minutos())
+        game.onTick(1000, "Disminuir contador", {
+        self.disminuir_cantidad()
+        digito_4.cambiarImagen(self.calcular_segundos())
+        digito_3.cambiarImagen(self.calcular_decenas())
+        digito_2.cambiarImagen(self.calcular_minutos())
     })}
 
-
+    method calcular_minutos() = self.dividir_y_truncar(cantidad, 60)
+    method calcular_segundos() = cantidad%10
+    method calcular_decenas() = self.dividir_y_truncar(cantidad, 10) % 6
+    method dividir_y_truncar(dividendo, divisor) = (dividendo/divisor).truncate(0)
 }
 
 class Digito {
     const property position
-    var property image = "cero_1.png"
+    var property image = "dig_cero_1.png"
 }
 
 class Digito_dinamico inherits Digito {
     const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
-    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
+    method cambiarImagen(pos) {image = "dig_" + self.imagenes().get(pos) + "_1.png"}
 }
+
+
 
 class TemporizadorPedidos {
     var property segundos = 30
@@ -250,9 +248,18 @@ class TemporizadorPedidos {
 
 object contadorPedidos {
     var property contador = 0
+
+    const digito_pedidos_2 = new Digito(position=game.at(7,1), image="dig_siete_1.png")
+    const digito_pedidos_1 = new Digito_dinamico(position=game.at(6,1))
+
+    method inicializar() {
+        game.addVisual(digito_pedidos_1)
+        game.addVisual(digito_pedidos_2)
+    }
+
     method aumentarContador() {
         contador += 1
-        cont_dig_1.cambiarImagen(contador)
+        digito_pedidos_1.cambiarImagen(contador)
         if(contador == 7){
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
@@ -261,14 +268,3 @@ object contadorPedidos {
     }
 }
 
-object cont_dig_1 {
-    var property image = "cero_1.png"
-    var property position =  game.at(6,1)
-    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
-    method cambiarImagen(pos) {image = self.imagenes().get(pos) + "_1.png"}
-}
-
-object cont_dig_2 {
-    var property image = "siete_1.png"
-    var property position = game.at(7,1)
-}
