@@ -320,6 +320,7 @@ class Plato {
 
     method ingredientesNombres() = ingredientes.map({ing => ing.nombre()}).asSet() 
 
+    // Toma todos los ingredientes en el plato y devuelve sus nombres como conjunto.
     method nombresEnPlato() = ordenIngredientes.filter({i => self.ingredientesNombres().contains(i)})
 
     method esEmplatable() = false
@@ -330,11 +331,12 @@ class Plato {
             self.removerVisual(ingrediente)
             self.actualizarImagen()
         }
-    } //Ver que hacer en el caso de que quieran ingresar dos veces el mismo ingrediente al plato
+    } 
     method agregarse(){listasGlobales.objetos().add(self)}
     method removerVisual(ingrediente) {game.removeVisual(ingrediente)}
     method cortar() {}
 
+    // Devuelve True si el ingrediente NO esta en el plato
     method checkRepetido(ingrediente) = !ingredientes.any({ing => ingrediente.nombre() == ing.nombre()})
 
     method actualizarImagen() {

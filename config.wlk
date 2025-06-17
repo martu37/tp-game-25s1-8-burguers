@@ -266,17 +266,14 @@ class TemporizadorPedidos {
 object contadorPedidos {
     var property contador = 0
 
-    const digito_pedidos_2 = new Digito(position=game.at(7,1), image="dig_siete_1.png")
-    const digito_pedidos_1 = new Digito_dinamico(position=game.at(6,1))
-
     method inicializar() {
-        game.addVisual(digito_pedidos_1)
-        game.addVisual(digito_pedidos_2)
+        game.addVisual(cont_dig_1)
+        game.addVisual(cont_dig_2)
     }
 
     method aumentarContador() {
         contador += 1
-        digito_pedidos_1.cambiarImagen(contador)
+        cont_dig_1.cambiarImagen(contador)
         if(contador == 7){
             game.clear()//limpia todos los visuales
             listasGlobales.reset()
@@ -285,3 +282,14 @@ object contadorPedidos {
     }
 }
 
+object cont_dig_1 {
+    var property image = "dig_cero_1.png"
+    var property position =  game.at(6,1)
+    const property imagenes = ["cero", "uno", "dos", "tres", "cuatro", "cinco", "seis", "siete", "ocho", "nueve"] 
+    method cambiarImagen(pos) {image = "dig_" + self.imagenes().get(pos) + "_1.png"}
+}
+
+object cont_dig_2 {
+    var property image = "dig_siete_1.png"
+    var property position = game.at(7,1)
+}
